@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+body { font-size: 16px; }
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+
+<title>linux-kernel - [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during reclaim</title>
+
+
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+
+<TABLE bgcolor="white" width="100%" border="0" cellspacing="0" cellpadding="0">
+<TR>
+<TD width="39%">
+<A HREF="https://lists.openwall.net">lists.openwall.net</A>
+<TD width="1%" rowspan="3">&nbsp;
+<TD width="60%" align="right" rowspan="3">
+<A HREF="/">lists</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/announce/">announce</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-users/">owl-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-dev/">owl-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-users/">john-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-dev/">john-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwdqc-users/">passwdqc-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/yescrypt/">yescrypt</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/popa3d-users/">popa3d-users</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/oss-security/">oss-security</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/kernel-hardening/">kernel-hardening</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/musl/">musl</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/sabotage/">sabotage</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/tlsify/">tlsify</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwords/">passwords</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/crypt-dev/">crypt-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/xvendor/">xvendor</A>&nbsp;
+/&nbsp;
+<A HREF="/bugtraq/">Bugtraq</A>&nbsp;
+<A HREF="/full-disclosure/">Full-Disclosure</A>&nbsp;
+<A HREF="/linux-kernel/">linux-kernel</A>&nbsp;
+linux-<A HREF="/netdev/">netdev</A>&nbsp;
+<A HREF="/linux-ext4/">linux-ext4</A>&nbsp;
+<a href="/linux-hardening/">linux-hardening</a>&nbsp;
+<a href="/linux-cve-announce/">linux-cve-announce</a>&nbsp;
+<a href="/phc-discussions/">PHC</a>&nbsp;
+<TR><TD>
+<DIV><FONT SIZE="-2"><I>Open Source and information security mailing list archives</I></FONT></DIV>
+<TR><TD>&nbsp;
+</TABLE>
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+
+<a href="https://hashsuite.openwall.net/android">
+Hash Suite for Android: free password hash cracker in your pocket</a>
+
+
+</TABLE>
+</TABLE>
+
+
+<a href="602">[&lt;prev]</a> <a href="604">[next&gt;]</a> <a href="../../../2026/07/31/184">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="../README.md">[month]</a> <a href="../../../../README.md">[year]</a> <a href="../../../../../repository-validation/reference-indexes/system-fb1bf14f.md">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;FEC04D5B1E58A204+20260728065512.59911-2-neil.zhong&#64;ugreen.com&gt;
+Date: Tue, 28 Jul 2026 14:55:12 +0800
+From: Neil Zhong &lt;neil.zhong&#64;...een.com&gt;
+To: intel-xe&#64;...ts.freedesktop.org
+Cc: matthew.brost&#64;...el.com,
+	thomas.hellstrom&#64;...ux.intel.com,
+	rodrigo.vivi&#64;...el.com,
+	airlied&#64;...il.com,
+	simona&#64;...ll.ch,
+	dri-devel&#64;...ts.freedesktop.org,
+	linux-kernel&#64;...r.kernel.org
+Subject: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during reclaim
+
+On x86, restoring a backed-up write-combined (WC) buffer object can be
+expensive. The restore path allocates WB pages and converts them with
+set_pages_array_wc(), which performs synchronous cache and TLB flushes.
+
+Xe currently allows its shrinker to back up the pages of a WC BO while
+the BO still has GPUVA mappings created by VM_BIND. A later validation
+restores the pages while holding the BO's dma-resv. The cache-attribute
+conversion then serializes EXEC, VM_BIND and dma-buf users on that
+reservation object.
+
+This was observed as intermittent HDR 4K60 playback stalls on two
+Panther Lake systems with 8 GiB of memory. In a pre-change reproducer,
+the maximum ioctl latencies were 549 ms for XE_EXEC, 291 ms for
+XE_VM_BIND and 343 ms for DMA-BUF IMPORT. ttm_tt_restore reached 80.6 ms.
+
+Keep a non-purgeable WC BO resident while it has at least one GPUVA
+mapping. Purgeable BOs are still discarded, and after the last
+VM_UNBIND the BO becomes reclaimable again. Add an A/B module parameter
+which can restore the old behavior.
+
+With the change, a 21-minute capture had no XE_EXEC, XE_VM_BIND or
+DMA-BUF ioctl over the 16.7 ms frame interval. Their respective maxima
+were 348 us, 136 us and 20 us. The ttm_tt_restore maximum was 8.33 ms,
+and the set_pages_array_wc call rate fell from 14.64/s to 0.179/s.
+
+The change intentionally trades reclaimable memory for latency while a
+WC BO remains mapped. It does not take an additional BO reference or
+change teardown: VM destruction and process exit remove the GPUVA
+mappings and drop their existing references. During testing,
+MemAvailable remained near 3 GiB and the dma-buf working set released
+five 24 MiB surfaces while playback continued.
+
+Signed-off-by: Neil Zhong &lt;neil.zhong&#64;...een.com&gt;
+---
+Changes in v2:
+- Call ttm_bo_shrink_suitable() before the Xe-specific WC predicate, so
+  ttm_bo-&gt;ttm is known to be non-NULL before checking its cache mode.
+
+ drivers/gpu/drm/xe/xe_defaults.h |  1 +
+ drivers/gpu/drm/xe/xe_module.c   |  6 ++++++
+ drivers/gpu/drm/xe/xe_module.h   |  2 +-
+ drivers/gpu/drm/xe/xe_shrinker.c | 28 ++++++++++++++++++++++++++++
+ 4 files changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_defaults.h b/drivers/gpu/drm/xe/xe_defaults.h
+index c8ae1d5f..645e289f 100644
+--- a/drivers/gpu/drm/xe/xe_defaults.h
++++ b/drivers/gpu/drm/xe/xe_defaults.h
+@@ -22,5 +22,6 @@
+ #define XE_DEFAULT_WEDGED_MODE			XE_WEDGED_MODE_UPON_CRITICAL_ERROR
+ #define XE_DEFAULT_WEDGED_MODE_STR		"upon-critical-error"
+ #define XE_DEFAULT_SVM_NOTIFIER_SIZE		512
++#define XE_DEFAULT_ALLOW_BOUND_WC_SHRINK	false
+ 
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_module.c b/drivers/gpu/drm/xe/xe_module.c
+index 848d6526..67bcaf54 100644
+--- a/drivers/gpu/drm/xe/xe_module.c
++++ b/drivers/gpu/drm/xe/xe_module.c
+@@ -22,6 +22,7 @@
+ #include "xe_sched_job.h"
+ 
+ struct xe_modparam xe_modparam = {
++	.allow_bound_wc_shrink = XE_DEFAULT_ALLOW_BOUND_WC_SHRINK,
+ 	.probe_display =	XE_DEFAULT_PROBE_DISPLAY,
+ 	.guc_log_level =	XE_DEFAULT_GUC_LOG_LEVEL,
+ 	.force_probe =		XE_DEFAULT_FORCE_PROBE,
+@@ -33,6 +34,11 @@ struct xe_modparam xe_modparam = {
+ 	/* the rest are 0 by default */
+ };
+ 
++module_param_named(allow_bound_wc_shrink, xe_modparam.allow_bound_wc_shrink,
++		   bool, 0600);
++MODULE_PARM_DESC(allow_bound_wc_shrink,
++		 "Permit reclaim of VM-bound write-combined BOs");
++
+ module_param_named(svm_notifier_size, xe_modparam.svm_notifier_size, uint, 0600);
+ MODULE_PARM_DESC(svm_notifier_size, "Set the svm notifier size in MiB, must be power of 2 "
+ 		 "[default=" __stringify(XE_DEFAULT_SVM_NOTIFIER_SIZE) "]");
+diff --git a/drivers/gpu/drm/xe/xe_module.h b/drivers/gpu/drm/xe/xe_module.h
+index a0eb7db0..bf2c49ce 100644
+--- a/drivers/gpu/drm/xe/xe_module.h
++++ b/drivers/gpu/drm/xe/xe_module.h
+@@ -12,6 +12,7 @@ struct work_struct;
+ 
+ /* Module modprobe variables */
+ struct xe_modparam {
++	bool allow_bound_wc_shrink;
+ 	bool probe_display;
+ 	int force_vram_bar_size;
+ 	int guc_log_level;
+@@ -32,4 +33,3 @@ bool xe_destroy_wq_queue(struct work_struct *work);
+ void xe_destroy_wq_flush(void);
+ 
+ #endif
+-
+diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shrinker.c
+index 83374cd5..edbc22b2 100644
+--- a/drivers/gpu/drm/xe/xe_shrinker.c
++++ b/drivers/gpu/drm/xe/xe_shrinker.c
+@@ -11,6 +11,7 @@
+ #include &lt;drm/ttm/ttm_tt.h&gt;
+ 
+ #include "xe_bo.h"
++#include "xe_module.h"
+ #include "xe_pm.h"
+ #include "xe_shrinker.h"
+ 
+@@ -54,6 +55,30 @@ xe_shrinker_mod_pages(struct xe_shrinker *shrinker, long shrinkable, long purgea
+ 	write_unlock(&amp;shrinker-&gt;lock);
+ }
+ 
++static bool xe_shrinker_skip_bound_wc(struct ttm_buffer_object *ttm_bo,
++				      const struct xe_bo_shrink_flags flags)
++{
++	struct xe_bo *bo;
++
++	if (flags.purge || xe_modparam.allow_bound_wc_shrink ||
++	    !xe_bo_is_xe_bo(ttm_bo))
++		return false;
++
++	bo = ttm_to_xe_bo(ttm_bo);
++
++	/*
++	 * Restoring a backed-up WC BO changes freshly allocated WB pages to WC.
++	 * On x86 that runs CPA cache/TLB flushes synchronously while validation
++	 * holds this BO's dma-resv. A VM-bound BO is also likely to be reused by
++	 * a following EXEC, so reclaiming it can turn moderate memory pressure
++	 * into a multi-client reservation-lock stall. Keep that working set
++	 * resident; purgeable objects and objects after VM_UNBIND remain
++	 * reclaimable.
++	 */
++	return ttm_bo-&gt;ttm-&gt;caching == ttm_write_combined &amp;&amp;
++		xe_bo_is_vm_bound(bo);
++}
++
+ static s64 __xe_shrinker_walk(struct xe_device *xe,
+ 			      struct ttm_operation_ctx *ctx,
+ 			      const struct xe_bo_shrink_flags flags,
+@@ -78,6 +103,9 @@ static s64 __xe_shrinker_walk(struct xe_device *xe,
+ 			if (!ttm_bo_shrink_suitable(ttm_bo, ctx))
+ 				continue;
+ 
++			if (xe_shrinker_skip_bound_wc(ttm_bo, flags))
++				continue;
++
+ 			lret = xe_bo_shrink(ctx, ttm_bo, flags, scanned);
+ 			if (lret &lt; 0)
+ 				return lret;
+-- 
+2.50.1 (Apple Git-155)
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+
+
+
+
+</body>
+</html>

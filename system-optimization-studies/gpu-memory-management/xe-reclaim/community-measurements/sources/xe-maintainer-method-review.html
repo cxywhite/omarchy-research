@@ -1,0 +1,323 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+body { font-size: 16px; }
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+
+<title>linux-kernel - Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
+ reclaim</title>
+
+
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+
+<TABLE bgcolor="white" width="100%" border="0" cellspacing="0" cellpadding="0">
+<TR>
+<TD width="39%">
+<A HREF="https://lists.openwall.net">lists.openwall.net</A>
+<TD width="1%" rowspan="3">&nbsp;
+<TD width="60%" align="right" rowspan="3">
+<A HREF="/">lists</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/announce/">announce</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-users/">owl-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-dev/">owl-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-users/">john-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-dev/">john-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwdqc-users/">passwdqc-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/yescrypt/">yescrypt</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/popa3d-users/">popa3d-users</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/oss-security/">oss-security</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/kernel-hardening/">kernel-hardening</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/musl/">musl</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/sabotage/">sabotage</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/tlsify/">tlsify</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwords/">passwords</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/crypt-dev/">crypt-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/xvendor/">xvendor</A>&nbsp;
+/&nbsp;
+<A HREF="/bugtraq/">Bugtraq</A>&nbsp;
+<A HREF="/full-disclosure/">Full-Disclosure</A>&nbsp;
+<A HREF="/linux-kernel/">linux-kernel</A>&nbsp;
+linux-<A HREF="/netdev/">netdev</A>&nbsp;
+<A HREF="/linux-ext4/">linux-ext4</A>&nbsp;
+<a href="/linux-hardening/">linux-hardening</a>&nbsp;
+<a href="/linux-cve-announce/">linux-cve-announce</a>&nbsp;
+<a href="/phc-discussions/">PHC</a>&nbsp;
+<TR><TD>
+<DIV><FONT SIZE="-2"><I>Open Source and information security mailing list archives</I></FONT></DIV>
+<TR><TD>&nbsp;
+</TABLE>
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+
+<a href="https://hashsuite.openwall.net/tutorial">
+Hash Suite: Windows password security audit tool. GUI, reports in PDF.</a>
+
+
+</TABLE>
+</TABLE>
+
+
+<a href="54">[&lt;prev]</a> <a href="56">[next&gt;]</a> <a href="../../../2026/08/12/2475">[&lt;thread-prev]</a> <a href="641">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="../README.md">[month]</a> <a href="../../../../README.md">[year]</a> <a href="../../../../../repository-validation/reference-indexes/system-fb1bf14f.md">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;an5t/XpRTAIuR6j5&#64;gsse-cloud1.jf.intel.com&gt;
+Date: Thu, 13 Aug 2026 18:23:09 -0700
+From: Matthew Brost &lt;matthew.brost&#64;...el.com&gt;
+To: Neil Zhong &lt;neil.zhong&#64;...een.com&gt;
+CC: &lt;intel-xe&#64;...ts.freedesktop.org&gt;, &lt;thomas.hellstrom&#64;...ux.intel.com&gt;,
+	&lt;rodrigo.vivi&#64;...el.com&gt;, &lt;airlied&#64;...il.com&gt;, &lt;simona&#64;...ll.ch&gt;,
+	&lt;dri-devel&#64;...ts.freedesktop.org&gt;, &lt;linux-kernel&#64;...r.kernel.org&gt;
+Subject: Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
+ reclaim
+
+On Wed, Aug 12, 2026 at 04:28:47PM +0800, Neil Zhong wrote:
+&gt; Hi Matt,
+&gt; 
+&gt; &gt; Can you give me instructions on how to recreate this on our end and your
+&gt; &gt; machine, memory details? I have a bunch of various reproducers which I
+&gt; &gt; have been using for shrinker work and the more the better.
+&gt; 
+&gt; Yes. The test system and workload are as follows.
+&gt; 
+&gt;   - Panther Lake iGPU using shared system memory
+&gt;   - 8 GiB installed memory; /proc/meminfo reports 7,723,392 KiB
+&gt;   - 4 KiB base pages
+&gt;   - four zram swap devices, 3,858,416 KiB in total
+&gt;   - Linux 6.18.15, x86_64, PREEMPT_DYNAMIC
+&gt;   - X11 fullscreen output at 3840x2160 and 60 Hz
+&gt;   - a 3840x2160, 60 fps, HEVC HDR video played continuously in a loop
+&gt; 
+&gt; The player uses hardware decoding. Each decoded frame is imported through
+&gt; DMA-BUF and processed by libplacebo/OpenGL for HDR tone mapping before
+&gt; presentation. It calls glFlush() for every rendered frame. During steady
+&gt; playback, the player accounts for about 1.85 GiB of logical Xe BO
+&gt; allocation, including about 672 MiB reported as shared.
+&gt; 
+&gt; The player is not currently public. However, an equivalent pipeline should
+
+This will become a problem if we introduce a uAPI, as we need an
+open-source consumer of that uAPI. Fortunately, it looks like we are
+already moving toward pinning uAPIs for several other reasons as well.
+
+&gt; reproduce the condition if it keeps the decoded surfaces, HDR intermediate
+&gt; render targets and presentation surfaces alive, rather than creating a
+&gt; small synthetic BO set. 
+&gt; 
+&gt; No additional memory-pressure tool was used for the first reproduction.
+&gt; I start the video, let its working set reach steady state, and then capture
+&gt; ten minutes while playback continues. On the 8 GiB system, the priority-only
+&gt; run had MemAvailable between 2.89 and 3.15 GiB, while 97.8% of kswapd wakeups
+&gt; were for order-10 allocations. Thus this reproduces without forcing an
+
+We have upstream fixes for the order-10 allocations to avoid triggering
+reclaim for anything other than order-0 or order-9 allocations. I shared
+that patch in a previous reply, and it is probably worth pulling in as a
+mitigation, plus the core MM series.
+
+&gt; order-0 shortage.
+&gt; 
+&gt; I collected the trace with:
+&gt; 
+&gt;   sudo ./capture_xe_memory_churn.sh \
+&gt;           -t 600 \
+&gt;           -s 0.2 \
+&gt;           -o ./xe-memory-churn
+&gt; 
+&gt; `-t 600` records ten minutes. `-t 0` can instead be used to record until
+&gt; Ctrl-C. The 0.2 second option is only the /proc and TTM-pool sampling
+&gt; interval; ftrace events are recorded continuously.
+&gt; 
+&gt; The player also logs one line after each frame submission in this form:
+&gt; 
+&gt;   gl_sw_submit_frame timing: ... Flush=123.456 ms
+&gt; 
+&gt; The log prefix contains the wall-clock timestamp. An equivalent reproducer
+&gt; can record the time immediately after glFlush() returns and the measured
+&gt; duration. The trace script inserts a wall-clock epoch marker into a
+&gt; mono_raw ftrace stream so that the two timelines can be aligned.
+&gt; 
+&gt; The figures in my previous email came from the 6.18.15 kernel with [9]-[13]
+&gt; backported, the fragmentation check applied to direct reclaim as well, and
+&gt; the high-plus-min watermark experiment described there. The default-device
+&gt; watermark capture used vm.min_free_kbytes=131072. The follow-up used 50000;
+&gt; the workload and trace procedure were otherwise unchanged.
+&gt; 
+&gt; &gt; Also a quick write up how you extracted these numbers from reproducer so
+&gt; &gt; I can recreate on my end.
+&gt; 
+&gt; The capture script creates temporary entry and return kprobes for:
+&gt; 
+&gt;   ttm_tt_backup()
+&gt;   ttm_tt_restore()
+&gt;   ttm_pool_alloc()
+&gt;   ttm_pool_free()
+&gt;   ttm_pool_shrink()
+&gt; 
+&gt; It also traces the Xe shrinker, TTM restore and cache-attribute functions,
+&gt; kswapd and direct-reclaim events, compaction, and allocation
+&gt; fragmentation.
+&gt; 
+&gt; At ttm_tt_backup() entry, the probe records the ttm_tt pointer and
+&gt; num_pages. At return, it records the positive return value, which is the
+&gt; number of pages actually backed up. I sum those successful return values,
+&gt; not the requested page count, when reporting backup volume. A later
+&gt; ttm_tt_restore() is matched to the most recent successful backup using the
+&gt; same ttm_tt pointer. That provides per-object backup-to-restore latency and
+&gt; repeated-cycle counts.
+&gt; 
+&gt; The byte-volume calculation is:
+&gt; 
+&gt;   backup bytes = sum(successful backup return pages) * PAGE_SIZE
+&gt;   restore bytes = sum(num_pages for matched restores) * PAGE_SIZE
+&gt; 
+&gt; The reported backup-plus-restore volume is the sum of those two values.
+&gt; It is cumulative migration/copy traffic, not resident memory and not net
+&gt; memory freed. A shmem backup remains resident system memory unless those
+&gt; shmem pages are subsequently swapped out.
+&gt; 
+&gt; &gt; This customer, in particular, utilizes priority bands to express this
+&gt; &gt; heuristic (e.g., the compositor is the highest priority, any
+&gt; &gt; non-privileged UI-related content is normal priority, and everything
+&gt; &gt; else is low priority).
+&gt; 
+&gt; I think priority bands are useful for relative reclaim ordering, but they
+&gt; do not by themselves express the guarantee needed here.
+&gt; 
+&gt; Consider a system with one large GPU workload. If nearly all reclaimable
+&gt; BOs belong to that client and are placed in the high-priority band, the low
+&gt; bands will contain few or no candidates. When enough memory is requested,
+&gt; the shrinker must eventually enter the high band. In that case, high
+&gt; priority delays reclaim but does not prevent it. The priority-only test
+&gt; showed exactly this limitation: over ten minutes there were 6,743
+&gt; successful backups and 6,693 restores, with 157 Flush calls over 16.667 ms
+&gt; and a maximum Flush of 494.434 ms.
+&gt; 
+&gt; I am not suggesting that every BO of a high-priority client should be
+&gt; unreclaimable. Whether reclaim is acceptable depends on the workload, and
+&gt; the kernel cannot infer that semantic from WC, VM-bound state, client count
+&gt; or BO size alone. For example, the driver-visible behavior of these two
+&gt; workloads can look very similar:
+&gt; 
+&gt;   1. Foreground 4K60 HDR playback. Its active decoded surfaces, HDR render
+&gt;      targets and presentation surfaces have a 16.667 ms deadline. Backing
+&gt;      them up and restoring them causes an immediate and clearly visible
+&gt;      product failure. These BOs should avoid eviction and shrinking while
+&gt;      they are part of the active visual pipeline.
+&gt; 
+&gt;   2. Background image recognition or classification. Its BOs have no
+&gt;      presentation deadline. Reclaiming them under system memory pressure
+&gt;      is reasonable, even if the job later has to reconstruct its working
+&gt;      set.
+
+In this case, do you have two VMs sharing BOs? If the foreground and
+background tasks share a single VM, it does not matter which BOs are
+shrunk or restored because, when a VM is validated during an exec IOCTL,
+all BOs mapped within that VM are restored.
+
+I assume that in this case you are using two VMs that share buffers as
+needed via dma-buf. Is that correct? If not, pinning is not going to
+help unless the pinned set includes everything.
+
+&gt; 
+&gt; Priority bands cannot distinguish those cases if both clients assign their
+
+Assuming there are two VMs here, set your foreground queue's priority to
+NORMAL and your background task queue's priority to LOW. (Alternatively,
+if the foreground task has CAP_SYS_ADMIN privileges, you could set it to
+HIGH, etc.) This should cause the background BOs to be shrunk rather
+than the foreground BOs.
+ 
+There is another problem in Xe when VMs share BOs. The way a VM is
+locked and validated during exec IOCTLs can cause cross-VM lock
+contention get stuck behing shrinking. This issue exists regardless of
+whether a priority-based solution or pinning is used.
+ 
+For example, assume there are two VMs, one for the foreground workload
+and one for the background workload. We correctly evict the background
+BOs when needed, and some set of dma-buf buffers is shared between the
+two VMs. Below a flow that shows a contention problem:
+
+1. a private BO from background is shrunk
+2. background exec IOCTL
+	2.1. grab all dma-resv locks (including some shared with
+	     foreground)
+	2.2. restore shunk BO
+	2.3. submit GPU job
+3. foreground exec IOCTL (in parallel with 2)
+	3.1 grab all dma-resv locks (including some shared with
+	    background)
+	3.2. submit GPU job
+
+In this example 3.1 can get stuck behind 2.2 (an unrelated restore),
+thus 3 can miss a presentation deadline.
+
+We likely need our Xe IOCTL and GPUVM code to be smart enough to perform
+multiple lock-and-validate passes. For example, we could initially lock
+only the eviction set, validate everything, and then repeat the process
+until the eviction set is empty. Only after that would we lock and
+validate everything else.
+
+This is an existing problem that really needs to be fixed. I'll probably
+take a look at addressing it.
+
+&gt; current working set a high relative priority. This is why I think the
+&gt; business semantic has to come from userspace. Priority bands can remain the
+&gt; general ordering mechanism, while a separate, explicit and bounded
+&gt; NO_SHRINK or latency-critical mark protects only the BOs in an active visual
+&gt; pipeline. The mark should be removed as soon as a surface leaves that
+&gt; working set.
+&gt; 
+&gt; &gt; To be clear - this would be an addition to fixes discussed above, right?
+&gt; 
+&gt; Yes. I see explicit workload-semantic protection as an addition to the
+&gt; core MM fragmentation/shrinker fixes and the Xe/TTM priority bands, not a
+&gt; replacement for either. I agree that testing series 168651 together with
+&gt; the priority bands is still useful for general working-set preservation.
+&gt; It can reduce accidental reclaim, while an accounted NO_SHRINK contract
+&gt; handles the smaller set for which a missed presentation deadline is not an
+&gt; acceptable reclaim tradeoff.
+
+I don't think anyone is opposed to pinning if we can get the right
+permission control in place (most likely cgroups).
+
+Matt
+
+&gt; 
+&gt; Thanks,
+&gt; Neil
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+
+
+
+
+</body>
+</html>
