@@ -1,0 +1,3400 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "OpenInference Authors <oss@arize.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15"
+    ],
+    "description": "# OpenInference Agno Instrumentation\n\n[![pypi](https://badge.fury.io/py/openinference-instrumentation-agno.svg)](https://pypi.org/project/openinference-instrumentation-agno/)\n\nPython auto-instrumentation library for Agno Agents\n\nThe following instrumentation is fully OpenTelemetry-compatible and can be sent to an OpenTelemetry collector for monitoring, such as [Arize Phoenix](https://github.com/Arize-ai/phoenix), [Arize AX](https://arize.com/products/ax?utm_source=docs&utm_medium=web&utm_content=openinference), or [Langfuse](https://langfuse.com).\n\n## Installation\n\n```shell\npip install openinference-instrumentation-agno\n```\n\n## Quickstart\n\nThis quickstart shows you how to instrument your Agno Agent application.\n\nYou've already installed openinference-instrumentation-agno. Next is to install packages for agno,\nPhoenix and `opentelemetry-instrument`, which exports traces to it.\n\n```shell\npip install agno arize-phoenix opentelemetry-sdk opentelemetry-exporter-otlp-proto-grpc opentelemetry-distro\n```\n\nStart the Phoenix app in the background as a collector:\n\n```shell\nphoenix serve\n```\n\nBy default, it listens on `http://localhost:6006`. You can visit the app via a browser at the same address.\n\nThe Phoenix app does not send data over the internet. It only operates locally on your machine.\n\nCreate a simple Agno agent:\n\n```python example.py\nfrom agno.agent import Agent\nfrom agno.models.openai import OpenAIChat\nfrom agno.tools.duckduckgo import DuckDuckGoTools\n\nfrom openinference.instrumentation.agno import AgnoInstrumentor\nfrom opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\nfrom opentelemetry.sdk import trace as trace_sdk\nfrom opentelemetry import trace as trace_api\nfrom opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor\n\nendpoint = \"http://127.0.0.1:6006/v1/traces\"\ntracer_provider = trace_sdk.TracerProvider()\ntracer_provider.add_span_processor(SimpleSpanProcessor(OTLPSpanExporter(endpoint)))\n# Optionally, you can also print the spans to the console.\ntracer_provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))\n\ntrace_api.set_tracer_provider(tracer_provider=tracer_provider)\n\n# Start instrumenting agno\nAgnoInstrumentor().instrument()\n\n\nagent = Agent(\n    model=OpenAIChat(id=\"gpt-4o-mini\"), \n    tools=[DuckDuckGoTools()],\n    markdown=True, \n    debug_mode=True,\n)\n\nagent.print_response(\"What is currently trending on Twitter?\")\n```\n\nFinally, run the example:\n\n```shell\npython example.py\n```\n\nFinally, browse for your trace in Phoenix at `http://localhost:6006`!\n\n## Isolating agno spans from the host context\n\nBy default, agno spans become the current span in OpenTelemetry's global context, so they nest under whatever span the host application has active. Pass `runtime_context` to keep them in a separate context instead:\n\n```python\nfrom opentelemetry.context.contextvars_context import ContextVarsRuntimeContext\n\nAgnoInstrumentor().instrument(\n    tracer_provider=tracer_provider,\n    runtime_context=ContextVarsRuntimeContext(),\n)\n```\n\nAny object with `attach`, `get_current` and `detach`, such as an OpenTelemetry `_RuntimeContext`, works. Agno spans then form their own trace and never replace the host's current span. Code that agno calls, such as a tool, still sees the host's span as current.\n\nOnly agno's own spans use the injected context. Spans from other instrumentors that run inside agno, such as `OpenAIInstrumentor`, still read the global context, so they parent to the host span rather than to the agno span that made the call.\n\n## More Info\n\n* [More info on OpenInference and Phoenix](https://docs.arize.com/phoenix)\n* [More info on OpenInference and Arize AX](https://arize.com/products/ax?utm_source=docs&utm_medium=web&utm_content=openinference)\n* [How to customize spans to track sessions, metadata, etc.](https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation#customizing-spans)\n* [How to account for private information and span payload customization](https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation#tracing-configuration)",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "Apache-2.0",
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "openinference-instrumentation-agno",
+    "package_url": "https://pypi.org/project/openinference-instrumentation-agno/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/openinference-instrumentation-agno/",
+    "project_urls": {
+      "Homepage": "https://github.com/Arize-ai/openinference/tree/main/python/instrumentation/openinference-instrumentation-agno"
+    },
+    "provides_extra": [
+      "instruments",
+      "test"
+    ],
+    "release_url": "https://pypi.org/project/openinference-instrumentation-agno/1.2.6/",
+    "requires_dist": [
+      "openinference-instrumentation>=0.1.83",
+      "openinference-semantic-conventions>=0.1.46",
+      "opentelemetry-api",
+      "opentelemetry-instrumentation",
+      "opentelemetry-semantic-conventions",
+      "typing-extensions",
+      "wrapt",
+      "agno>=2.7.2; extra == \"instruments\"",
+      "agno>=2.7.2; extra == \"test\"",
+      "brotli; extra == \"test\"",
+      "ddgs; extra == \"test\"",
+      "fastapi; extra == \"test\"",
+      "openai; extra == \"test\"",
+      "opentelemetry-sdk; extra == \"test\"",
+      "pytest-asyncio; extra == \"test\"",
+      "pytest-recording; extra == \"test\"",
+      "yfinance; extra == \"test\""
+    ],
+    "requires_python": "<3.16,>=3.10",
+    "summary": "OpenInference Agno Instrumentation",
+    "version": "1.2.6",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 44512573,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "arizeai"
+      }
+    ]
+  },
+  "releases": {
+    "0.1.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8648d6e6242c111775ae7ddde929755de5edb21dbd6ec0a106ebcec9174173f7"
+        },
+        "digests": {
+          "blake2b_256": "95639d8afca23f10181f8e05f9337c01b2d0607297b66f61e1cad1e496e1e4a1",
+          "md5": "3b636a819cdff4aac1e5f8d261ec1284",
+          "sha256": "686f96df7eabb93b18d97a503373565e172352f39c6c2b0a92888857d3b272a1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3b636a819cdff4aac1e5f8d261ec1284",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12845,
+        "upload_time": "2025-05-12T13:03:07",
+        "upload_time_iso_8601": "2025-05-12T13:03:07.214875Z",
+        "url": "https://files.pythonhosted.org/packages/95/63/9d8afca23f10181f8e05f9337c01b2d0607297b66f61e1cad1e496e1e4a1/openinference_instrumentation_agno-0.1.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "6b37d858e9eb9f0c3624f312c33294346cb628dd37a4811e2a5096e6a15284f1",
+          "md5": "e380042f760a8b1d6a9222a2e96ee7fc",
+          "sha256": "8671f6b40386ca8fb55519e3aa9b13de20881a198d5a5ba579469bba34299565"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e380042f760a8b1d6a9222a2e96ee7fc",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11178,
+        "upload_time": "2025-05-12T13:03:08",
+        "upload_time_iso_8601": "2025-05-12T13:03:08.331963Z",
+        "url": "https://files.pythonhosted.org/packages/6b/37/d858e9eb9f0c3624f312c33294346cb628dd37a4811e2a5096e6a15284f1/openinference_instrumentation_agno-0.1.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.10": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "0e1fe84555998652b4e8780105d9d5c40a886afd07a3352da1c3d6613470b08a"
+        },
+        "digests": {
+          "blake2b_256": "5b90486c08bfc2c6603b562114d62ba868cc6582f005062c9b61487870e70505",
+          "md5": "aae2ddb11af71f968f1c8023565581d5",
+          "sha256": "e548a235c1c8dc69ad21ffa34c476b948ec28a1c92d293130b8e92c15b0c9d7f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.10-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "aae2ddb11af71f968f1c8023565581d5",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13630,
+        "upload_time": "2025-07-24T16:55:40",
+        "upload_time_iso_8601": "2025-07-24T16:55:40.475788Z",
+        "url": "https://files.pythonhosted.org/packages/5b/90/486c08bfc2c6603b562114d62ba868cc6582f005062c9b61487870e70505/openinference_instrumentation_agno-0.1.10-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a37d2dce723563e58dd82bc49dedf97fb1490fa3ca1b37e768465623da8bbb0c",
+          "md5": "42ea21f328be27ce15bbd1f33e8bf888",
+          "sha256": "320718c62bc703c005723e93afb455204bee090f6d5e2f0ab91ca56bc40992db"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.10.tar.gz",
+        "has_sig": false,
+        "md5_digest": "42ea21f328be27ce15bbd1f33e8bf888",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11958,
+        "upload_time": "2025-07-24T16:55:41",
+        "upload_time_iso_8601": "2025-07-24T16:55:41.579810Z",
+        "url": "https://files.pythonhosted.org/packages/a3/7d/2dce723563e58dd82bc49dedf97fb1490fa3ca1b37e768465623da8bbb0c/openinference_instrumentation_agno-0.1.10.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.11": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c34afc7b320fd8a80b1ef72444219f59029b69a2f052e54412913e073e877066"
+        },
+        "digests": {
+          "blake2b_256": "8ad32175284307648a6406f303b541065c33ca09791d44a773c7e5f255d82afa",
+          "md5": "185c5d0c20c4e9d931c1c513e8a2d50c",
+          "sha256": "e79244cbfe87084b39995915a52066f53563bf109fbc53a4a64856d7777892ca"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.11-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "185c5d0c20c4e9d931c1c513e8a2d50c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13628,
+        "upload_time": "2025-08-13T15:57:40",
+        "upload_time_iso_8601": "2025-08-13T15:57:40.117545Z",
+        "url": "https://files.pythonhosted.org/packages/8a/d3/2175284307648a6406f303b541065c33ca09791d44a773c7e5f255d82afa/openinference_instrumentation_agno-0.1.11-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "bc5cb6592b89f8fac75702431bfaf258dee93f722b4e44691545255ab50d53d6",
+          "md5": "6384089152406a9840271f281cc41709",
+          "sha256": "8f40394117e5bc1eee94470801b907f6f78913d08de61cc83954b59cefacc340"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.11.tar.gz",
+        "has_sig": false,
+        "md5_digest": "6384089152406a9840271f281cc41709",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11958,
+        "upload_time": "2025-08-13T15:57:41",
+        "upload_time_iso_8601": "2025-08-13T15:57:41.169485Z",
+        "url": "https://files.pythonhosted.org/packages/bc/5c/b6592b89f8fac75702431bfaf258dee93f722b4e44691545255ab50d53d6/openinference_instrumentation_agno-0.1.11.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.12": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "910cd51d0029a77af30a2c5876e56feac55eb0c86f39db22be1f16cd199894d3"
+        },
+        "digests": {
+          "blake2b_256": "bb13c5595cd2d1ebcd62871a13d3904323086b70ca88c03e8855fa40b1c8d510",
+          "md5": "1ee19263ff5f5d85de053001c2c7ae51",
+          "sha256": "0658c4dcb60a968dd6388ac5445c700816732b6f09cffec45938536990a70ca4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.12-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1ee19263ff5f5d85de053001c2c7ae51",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13629,
+        "upload_time": "2025-08-18T18:12:59",
+        "upload_time_iso_8601": "2025-08-18T18:12:59.904419Z",
+        "url": "https://files.pythonhosted.org/packages/bb/13/c5595cd2d1ebcd62871a13d3904323086b70ca88c03e8855fa40b1c8d510/openinference_instrumentation_agno-0.1.12-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b9f819786bc3420864fe97b967bdffa306e29c64eda663f11a8d025954e8e48d",
+          "md5": "d4efa576180344c2ec2be40973016b14",
+          "sha256": "e491e66e1d1b74e055dd9d1a7e874433d215fe69e34d93c72bbb244c52f2950d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.12.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d4efa576180344c2ec2be40973016b14",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11958,
+        "upload_time": "2025-08-18T18:13:02",
+        "upload_time_iso_8601": "2025-08-18T18:13:02.858299Z",
+        "url": "https://files.pythonhosted.org/packages/b9/f8/19786bc3420864fe97b967bdffa306e29c64eda663f11a8d025954e8e48d/openinference_instrumentation_agno-0.1.12.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.13": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7402589e0b1ab066d5c6f7aa3b2da0c39e904ed98bf5c3c1e9c15b6c88ecd883"
+        },
+        "digests": {
+          "blake2b_256": "cecdd79ed0f316290d69f65430a447c2b3f7f817d7593ea6eec9948b6fa20bd7",
+          "md5": "06610c22c604be3b4613adc84d31213f",
+          "sha256": "b8cea3bca56f597dfd4fa8761e35c3129a28ae39820f0feef125174d9f3a0ace"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.13-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "06610c22c604be3b4613adc84d31213f",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 14287,
+        "upload_time": "2025-08-19T15:39:40",
+        "upload_time_iso_8601": "2025-08-19T15:39:40.316878Z",
+        "url": "https://files.pythonhosted.org/packages/ce/cd/d79ed0f316290d69f65430a447c2b3f7f817d7593ea6eec9948b6fa20bd7/openinference_instrumentation_agno-0.1.13-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "82b93b6573799350ca6b35485413c701ecbb92dd7b757682ff61e5e0f74304ab",
+          "md5": "12252ab664a8b1127510dbfdeeaae7e8",
+          "sha256": "a77bbf5a5ededc94684c78332e432d9880ad9c7854725ab47b7164c3ba279b73"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.13.tar.gz",
+        "has_sig": false,
+        "md5_digest": "12252ab664a8b1127510dbfdeeaae7e8",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12578,
+        "upload_time": "2025-08-19T15:39:41",
+        "upload_time_iso_8601": "2025-08-19T15:39:41.576583Z",
+        "url": "https://files.pythonhosted.org/packages/82/b9/3b6573799350ca6b35485413c701ecbb92dd7b757682ff61e5e0f74304ab/openinference_instrumentation_agno-0.1.13.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.14": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "cef813b3927195456da0b80db5ade720e741b665bfe591e48c1598ec52763b5c"
+        },
+        "digests": {
+          "blake2b_256": "3de5e7e2f6f5902f493672b18484437d3c6284d15ff310b88a16e5419830203d",
+          "md5": "edf8720b677d640ec9c903dbf0d35a19",
+          "sha256": "d526ff0ebe8b2641203c9ce4fa35679defaa9cd85853fa4bf5791c0c73fbd84b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.14-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "edf8720b677d640ec9c903dbf0d35a19",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 14307,
+        "upload_time": "2025-08-27T17:30:36",
+        "upload_time_iso_8601": "2025-08-27T17:30:36.214265Z",
+        "url": "https://files.pythonhosted.org/packages/3d/e5/e7e2f6f5902f493672b18484437d3c6284d15ff310b88a16e5419830203d/openinference_instrumentation_agno-0.1.14-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "97d6d842a03074dd33b7f2b64a122ff930dea74ffcaed9fb7d1bc3094c8fd81b",
+          "md5": "fddc7f74c4453e52d8919a13c43d59cd",
+          "sha256": "a250cb37d88a603ab4dcbe1e8e0340c09ce1b044350235cb56f71c9a57a9e7d8"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.14.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fddc7f74c4453e52d8919a13c43d59cd",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12595,
+        "upload_time": "2025-08-27T17:30:37",
+        "upload_time_iso_8601": "2025-08-27T17:30:37.051507Z",
+        "url": "https://files.pythonhosted.org/packages/97/d6/d842a03074dd33b7f2b64a122ff930dea74ffcaed9fb7d1bc3094c8fd81b/openinference_instrumentation_agno-0.1.14.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.15": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "13ec6771c350f687dccc2d98e865a74f557542ff01b03f6d745ed58282fe41ff"
+        },
+        "digests": {
+          "blake2b_256": "a0964bbe92cb09b6bbc77837126cf61bbab688fa8800f23aa2f771356edf0401",
+          "md5": "8ce64991d3b0b99c712b6692230effc4",
+          "sha256": "4a36f41088eb67f95ba5258eae56d4010b3ed8b53a6b3b2940560b0a71ab72c5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.15-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8ce64991d3b0b99c712b6692230effc4",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 14467,
+        "upload_time": "2025-09-18T02:41:53",
+        "upload_time_iso_8601": "2025-09-18T02:41:53.645648Z",
+        "url": "https://files.pythonhosted.org/packages/a0/96/4bbe92cb09b6bbc77837126cf61bbab688fa8800f23aa2f771356edf0401/openinference_instrumentation_agno-0.1.15-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "015b235ddb80bff6c59926cdee18987bea0d396197ea1caa6cea299dac7d26d2",
+          "md5": "4b8042f610c205581fd91e69f0ca1888",
+          "sha256": "63936c1ff1aff37f670a5b59c6fe985c97bfe19c51e89c2f68227c1cb1dd780a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.15.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4b8042f610c205581fd91e69f0ca1888",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12747,
+        "upload_time": "2025-09-18T02:41:54",
+        "upload_time_iso_8601": "2025-09-18T02:41:54.794984Z",
+        "url": "https://files.pythonhosted.org/packages/01/5b/235ddb80bff6c59926cdee18987bea0d396197ea1caa6cea299dac7d26d2/openinference_instrumentation_agno-0.1.15.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.16": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "96c6d2fbb7f75a1f052899f4253fa915a4751feb34126945c22eec7ed9c2d666"
+        },
+        "digests": {
+          "blake2b_256": "4ab338afdc0911aa86b23e187817d0ca52564720ff33534a6850c9dd58a52cbe",
+          "md5": "9f57e38bd13f7b9db18c8d814ff27a24",
+          "sha256": "353f15ab4c4595973af3814c1ecffcdd44f7be331bab1ae0616f7a90066e282a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.16-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "9f57e38bd13f7b9db18c8d814ff27a24",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 14471,
+        "upload_time": "2025-10-10T03:48:53",
+        "upload_time_iso_8601": "2025-10-10T03:48:53.946144Z",
+        "url": "https://files.pythonhosted.org/packages/4a/b3/38afdc0911aa86b23e187817d0ca52564720ff33534a6850c9dd58a52cbe/openinference_instrumentation_agno-0.1.16-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a95892ee2ad314211401101a87bab59f1e94ec107df9f4e2b99bb4d5cb86ab51",
+          "md5": "f5ed3fedb9c50096f8e4ccaf356b7db6",
+          "sha256": "ed47990cfb9022ef6feeeff67eafa3024577de7b526663b066a0a5f476a2c99f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.16.tar.gz",
+        "has_sig": false,
+        "md5_digest": "f5ed3fedb9c50096f8e4ccaf356b7db6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 12756,
+        "upload_time": "2025-10-10T03:49:04",
+        "upload_time_iso_8601": "2025-10-10T03:49:04.715385Z",
+        "url": "https://files.pythonhosted.org/packages/a9/58/92ee2ad314211401101a87bab59f1e94ec107df9f4e2b99bb4d5cb86ab51/openinference_instrumentation_agno-0.1.16.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.17": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "28149c059239bd16d5dde481c2316c717735e5bc6ec32c807a931ceddb45676d"
+        },
+        "digests": {
+          "blake2b_256": "048ac1efd28db5a462bb3d902f683901026291d8ce74bd72dd2fd266900361c4",
+          "md5": "557d96758f6dcbf55956fabaf79df97b",
+          "sha256": "4e6de14a4bd89950e45d9a4232e9ce8c616b7671a08ee5f68625807bb35845f1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.17-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "557d96758f6dcbf55956fabaf79df97b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 16331,
+        "upload_time": "2025-10-14T06:15:15",
+        "upload_time_iso_8601": "2025-10-14T06:15:15.705222Z",
+        "url": "https://files.pythonhosted.org/packages/04/8a/c1efd28db5a462bb3d902f683901026291d8ce74bd72dd2fd266900361c4/openinference_instrumentation_agno-0.1.17-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ce5c34ac85ba6d716507f3a18cf0cf4387dc858813c26127218f1cca3a916bab",
+          "md5": "7950c5a3f582488896ac9d6450451a24",
+          "sha256": "860a707b36afe30746cb45038c5669cb977c9a6c63330aebbc9cbe23b3c51a80"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.17.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7950c5a3f582488896ac9d6450451a24",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 14696,
+        "upload_time": "2025-10-14T06:15:16",
+        "upload_time_iso_8601": "2025-10-14T06:15:16.867416Z",
+        "url": "https://files.pythonhosted.org/packages/ce/5c/34ac85ba6d716507f3a18cf0cf4387dc858813c26127218f1cca3a916bab/openinference_instrumentation_agno-0.1.17.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.18": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e348fbb0e896513efa115e8982816db9df18da6b6bbe41a292b5df32e187db6a"
+        },
+        "digests": {
+          "blake2b_256": "cb8d13a59b2b2096061d67ba610b2cadeb90e7d16739d285426d2b0398e22804",
+          "md5": "7f9e83ce7301efaf53743473df14a861",
+          "sha256": "3eefea7c3773812ae803a45a6daa89e1545f6a84415fafbe5b22ddce2ec7f2f9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.18-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "7f9e83ce7301efaf53743473df14a861",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 16411,
+        "upload_time": "2025-10-15T10:14:50",
+        "upload_time_iso_8601": "2025-10-15T10:14:50.568415Z",
+        "url": "https://files.pythonhosted.org/packages/cb/8d/13a59b2b2096061d67ba610b2cadeb90e7d16739d285426d2b0398e22804/openinference_instrumentation_agno-0.1.18-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "99d13a05c3a760588913264c9a210556a0a453f2086843e5abb075db39ec9fdf",
+          "md5": "e8cecf06b10a76e93f674703f8eec880",
+          "sha256": "0f1235745f3971e8a523795d036bdbd5886e8cc6c4325774088e967964359690"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.18.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e8cecf06b10a76e93f674703f8eec880",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 14780,
+        "upload_time": "2025-10-15T10:14:51",
+        "upload_time_iso_8601": "2025-10-15T10:14:51.326914Z",
+        "url": "https://files.pythonhosted.org/packages/99/d1/3a05c3a760588913264c9a210556a0a453f2086843e5abb075db39ec9fdf/openinference_instrumentation_agno-0.1.18.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.19": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "accb9336fa7b51b25616cf76f10c650f3d698e96d456b349dbc85536b4f5d367"
+        },
+        "digests": {
+          "blake2b_256": "f6e961adc29604bba9b196454cc49343b5b767bbfc74501f038da42d6b124238",
+          "md5": "5db4c370bf469943cdc346da431917a0",
+          "sha256": "dbf5713e13494cad47952699aabfd29b94b7fe5970eddc91bcf718bfc82a8d45"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.19-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5db4c370bf469943cdc346da431917a0",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 16998,
+        "upload_time": "2025-10-23T04:36:12",
+        "upload_time_iso_8601": "2025-10-23T04:36:12.720668Z",
+        "url": "https://files.pythonhosted.org/packages/f6/e9/61adc29604bba9b196454cc49343b5b767bbfc74501f038da42d6b124238/openinference_instrumentation_agno-0.1.19-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "21a8f51d4c6f008d18690a0f47425e30c08dd18c0fa1eed254a5a1a025bc1028",
+          "md5": "1c317fbfd5eba3391e01850a92e9c6c4",
+          "sha256": "ede2a503f712e7a519a4a89b2d9d96c002ce6e1af08ea31efa0e12f0a52ff4d0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.19.tar.gz",
+        "has_sig": false,
+        "md5_digest": "1c317fbfd5eba3391e01850a92e9c6c4",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 15330,
+        "upload_time": "2025-10-23T04:36:13",
+        "upload_time_iso_8601": "2025-10-23T04:36:13.967835Z",
+        "url": "https://files.pythonhosted.org/packages/21/a8/f51d4c6f008d18690a0f47425e30c08dd18c0fa1eed254a5a1a025bc1028/openinference_instrumentation_agno-0.1.19.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "806caaa3efe3b72d92289ae4573d6546990d4b193a0282d347c80c3ff3ca699c"
+        },
+        "digests": {
+          "blake2b_256": "b6ee9d8ab68dc66404e6e3c61b9438c85b941cb711ffa87f398639d090cdc3ed",
+          "md5": "b19cdc0e9f3b1e05c4fe8af564dedebf",
+          "sha256": "4da5f64202857ee792dd21ab6f3a2a44628b746457cda5fd02792ec70da08e09"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b19cdc0e9f3b1e05c4fe8af564dedebf",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12852,
+        "upload_time": "2025-05-13T00:29:24",
+        "upload_time_iso_8601": "2025-05-13T00:29:24.858363Z",
+        "url": "https://files.pythonhosted.org/packages/b6/ee/9d8ab68dc66404e6e3c61b9438c85b941cb711ffa87f398639d090cdc3ed/openinference_instrumentation_agno-0.1.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "08bc4dee8b465b57d9f74754124d5546e15e263ea06ff4c9f8398159b3ead52e",
+          "md5": "0cb69ae6608cd1a5fac91a0196273c37",
+          "sha256": "b9c247425d0b90c34f76dd68a8a57fe33d0c054e3a97092ef0290596e483b715"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "0cb69ae6608cd1a5fac91a0196273c37",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11185,
+        "upload_time": "2025-05-13T00:29:26",
+        "upload_time_iso_8601": "2025-05-13T00:29:26.139250Z",
+        "url": "https://files.pythonhosted.org/packages/08/bc/4dee8b465b57d9f74754124d5546e15e263ea06ff4c9f8398159b3ead52e/openinference_instrumentation_agno-0.1.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.20": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "225a94ec726d87b0cab216ab9bbc8e5cbab28c7c96bafe2db1de1776453faa7d"
+        },
+        "digests": {
+          "blake2b_256": "aa952ad3143c35868552ea230228728d4dc0905d2b4d5bf5756dde5eff27ea94",
+          "md5": "5373791f265dd69588eccd1a55d45844",
+          "sha256": "05e9d7bdb1e87c07b404beb48b6b39619cbbeecf97da7893615b73ab748a0d5c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.20-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5373791f265dd69588eccd1a55d45844",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 17152,
+        "upload_time": "2025-11-03T04:31:47",
+        "upload_time_iso_8601": "2025-11-03T04:31:47.271110Z",
+        "url": "https://files.pythonhosted.org/packages/aa/95/2ad3143c35868552ea230228728d4dc0905d2b4d5bf5756dde5eff27ea94/openinference_instrumentation_agno-0.1.20-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c93320effa043cc6297b638fa9f102beb6d8f14b67819f1f24a95161c7d4f874",
+          "md5": "f72076cafa3d08c36dace334fd20c064",
+          "sha256": "b67c506b800d0d653326d8227a274ffc6659ef5ceda86ba3cb7a8b0dc7eb8663"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.20.tar.gz",
+        "has_sig": false,
+        "md5_digest": "f72076cafa3d08c36dace334fd20c064",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 15468,
+        "upload_time": "2025-11-03T04:31:48",
+        "upload_time_iso_8601": "2025-11-03T04:31:48.437227Z",
+        "url": "https://files.pythonhosted.org/packages/c9/33/20effa043cc6297b638fa9f102beb6d8f14b67819f1f24a95161c7d4f874/openinference_instrumentation_agno-0.1.20.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.21": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9f3f715721cfe8fb562c4672020632cf6f4b44ba85606b82a8a05348db485bc1"
+        },
+        "digests": {
+          "blake2b_256": "b6e8a7f12ac43b9b266866bb34a07df8f3df1a2b8cce3bee422da85748aabd21",
+          "md5": "b09be25ae3d56544b9817e00534e7960",
+          "sha256": "3b90355bd90e2939c00af60ad774daa12b05de729a606760348810d78b9848e9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.21-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b09be25ae3d56544b9817e00534e7960",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 17159,
+        "upload_time": "2025-11-06T17:22:02",
+        "upload_time_iso_8601": "2025-11-06T17:22:02.640535Z",
+        "url": "https://files.pythonhosted.org/packages/b6/e8/a7f12ac43b9b266866bb34a07df8f3df1a2b8cce3bee422da85748aabd21/openinference_instrumentation_agno-0.1.21-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "020ef85005dbc172263204415b510769424f0f88a25c693c8d339816d7dba615",
+          "md5": "737871d5451900ff41721a65ef7bdba0",
+          "sha256": "0565666401c716741e88773d9c13affe4bbc6ba33d7cfacefce1e751a15e8e75"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.21.tar.gz",
+        "has_sig": false,
+        "md5_digest": "737871d5451900ff41721a65ef7bdba0",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 15480,
+        "upload_time": "2025-11-06T17:22:03",
+        "upload_time_iso_8601": "2025-11-06T17:22:03.833629Z",
+        "url": "https://files.pythonhosted.org/packages/02/0e/f85005dbc172263204415b510769424f0f88a25c693c8d339816d7dba615/openinference_instrumentation_agno-0.1.21.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.22": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "285680bf79406ac06ff6e9c34aaae264750c88c0e8f9b84dc069612aa464fb2b"
+        },
+        "digests": {
+          "blake2b_256": "87d477501f7eaec7563a32361d8b7962c272e58986d80f10087f07b0d0384e94",
+          "md5": "2325c03e357a9978f7b21c8ba2dab0f5",
+          "sha256": "a36312ea2b3ee86e89a8c4addf619f0e37f4297838f0860dcd939c9b06effd83"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.22-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "2325c03e357a9978f7b21c8ba2dab0f5",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 20014,
+        "upload_time": "2025-11-07T18:30:02",
+        "upload_time_iso_8601": "2025-11-07T18:30:02.553392Z",
+        "url": "https://files.pythonhosted.org/packages/87/d4/77501f7eaec7563a32361d8b7962c272e58986d80f10087f07b0d0384e94/openinference_instrumentation_agno-0.1.22-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "874d0e53b87e527d353d74733d532bd846fc05d9fb3051f596d48b55dc38448e",
+          "md5": "a8e4f6f5f8bd4558d7d06b245123e7a5",
+          "sha256": "48f060e5a0f61c8612c3328c15d1c2cde2dbac49cdd52b4e06abe4111608389a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.22.tar.gz",
+        "has_sig": false,
+        "md5_digest": "a8e4f6f5f8bd4558d7d06b245123e7a5",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 15673,
+        "upload_time": "2025-11-07T18:30:03",
+        "upload_time_iso_8601": "2025-11-07T18:30:03.797613Z",
+        "url": "https://files.pythonhosted.org/packages/87/4d/0e53b87e527d353d74733d532bd846fc05d9fb3051f596d48b55dc38448e/openinference_instrumentation_agno-0.1.22.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.23": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "fd3d40373c8b3d969ac06f3fe14ba4fb6aef1ec24c5aa2b5e296362970345415"
+        },
+        "digests": {
+          "blake2b_256": "ac7894c5d4362df8eecbeb4757489f7f44c6e6916369f6414213588a7731fbc3",
+          "md5": "62efe50a38d7563a84678e90fd6aafd2",
+          "sha256": "aaa159ecb09786154a31ffe8b12871440580337ba921f23df793287d55fd7202"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.23-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "62efe50a38d7563a84678e90fd6aafd2",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 20119,
+        "upload_time": "2025-11-12T19:32:09",
+        "upload_time_iso_8601": "2025-11-12T19:32:09.782369Z",
+        "url": "https://files.pythonhosted.org/packages/ac/78/94c5d4362df8eecbeb4757489f7f44c6e6916369f6414213588a7731fbc3/openinference_instrumentation_agno-0.1.23-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c65e21809d49c68b4dc717862b86f6f30c7d1c8863e360080cc2532568ec404b",
+          "md5": "71dc3cb31e813dd4c678f7bab1461e90",
+          "sha256": "bedd24308aa1ac8469d70ccbf64ac8767c21e68b5f4a2a32c77abea799b82d92"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.23.tar.gz",
+        "has_sig": false,
+        "md5_digest": "71dc3cb31e813dd4c678f7bab1461e90",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 15758,
+        "upload_time": "2025-11-12T19:32:10",
+        "upload_time_iso_8601": "2025-11-12T19:32:10.926674Z",
+        "url": "https://files.pythonhosted.org/packages/c6/5e/21809d49c68b4dc717862b86f6f30c7d1c8863e360080cc2532568ec404b/openinference_instrumentation_agno-0.1.23.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.24": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "86b04bab65aee69da62cb0cdde66432edd0f674be6dcbe5e2815f11a5fb7eb3f"
+        },
+        "digests": {
+          "blake2b_256": "a403f0c0edd85849ada5cfccb760024c326802fa98aab621062ba64ddb4731da",
+          "md5": "e5e212aa278281df19d04d7a0e2f4104",
+          "sha256": "3759b4927e0868f4b923c0fb525bbc8b85350cbc59774f8d7ff33a862c59e935"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.24-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "e5e212aa278281df19d04d7a0e2f4104",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 26074,
+        "upload_time": "2025-12-10T14:04:55",
+        "upload_time_iso_8601": "2025-12-10T14:04:55.102062Z",
+        "url": "https://files.pythonhosted.org/packages/a4/03/f0c0edd85849ada5cfccb760024c326802fa98aab621062ba64ddb4731da/openinference_instrumentation_agno-0.1.24-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "25fb0c49f58254092fad3b5d016fd86e955968272f6ee364e9b2382439f724cf",
+          "md5": "7912bcfe5022aacd48a50be2a4082766",
+          "sha256": "48234b235df72adfac6595b8edb98e7228b9a1a31b2c3a682c8e43d6a9249437"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.24.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7912bcfe5022aacd48a50be2a4082766",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 20569,
+        "upload_time": "2025-12-10T14:04:56",
+        "upload_time_iso_8601": "2025-12-10T14:04:56.320782Z",
+        "url": "https://files.pythonhosted.org/packages/25/fb/0c49f58254092fad3b5d016fd86e955968272f6ee364e9b2382439f724cf/openinference_instrumentation_agno-0.1.24.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.25": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "895706023fdff24c7a2f1b7274ff5a3f72aa2352d18196cd93be2a1ea1d31acc"
+        },
+        "digests": {
+          "blake2b_256": "b5e4b492876881c2511851d4f68691452562383bf44ca8d1e966f66fbb77c622",
+          "md5": "d0886bec38c8cdaad1a553c88be3e896",
+          "sha256": "3b7469b8aacd90b5d5b410bf12692f60d3961907b4697bc0ba9c53974a63f26e"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.25-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d0886bec38c8cdaad1a553c88be3e896",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 26445,
+        "upload_time": "2025-12-15T19:42:42",
+        "upload_time_iso_8601": "2025-12-15T19:42:42.021864Z",
+        "url": "https://files.pythonhosted.org/packages/b5/e4/b492876881c2511851d4f68691452562383bf44ca8d1e966f66fbb77c622/openinference_instrumentation_agno-0.1.25-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "68e05b6aa094b3e54d76dda1063e7db761097b69cbbc21937aa13ba32e4b163d",
+          "md5": "2f21c4ca2c0d2283ec0fcfa81a8f5580",
+          "sha256": "8d4644303f89df28c265f3148cf6d4ef80d60ad347297edb203229c8d9e55113"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.25.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2f21c4ca2c0d2283ec0fcfa81a8f5580",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 21028,
+        "upload_time": "2025-12-15T19:42:43",
+        "upload_time_iso_8601": "2025-12-15T19:42:43.217382Z",
+        "url": "https://files.pythonhosted.org/packages/68/e0/5b6aa094b3e54d76dda1063e7db761097b69cbbc21937aa13ba32e4b163d/openinference_instrumentation_agno-0.1.25.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.26": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7a4d56617aee41ff3a87b7d55233154e7ee81389c5e2e9c0063f9abde66edc7f"
+        },
+        "digests": {
+          "blake2b_256": "848f23394f2c04ee8c214f37a1918aa889d0afae36dbda6fb496e24ed37d4f44",
+          "md5": "8f88967ffb32280bdaadf4309892a203",
+          "sha256": "cbda8907ef44ee73b0a0699897154c737bfed00d5e33ec5e23b44949b422decf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.26-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8f88967ffb32280bdaadf4309892a203",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 26422,
+        "upload_time": "2026-01-20T17:35:58",
+        "upload_time_iso_8601": "2026-01-20T17:35:58.938700Z",
+        "url": "https://files.pythonhosted.org/packages/84/8f/23394f2c04ee8c214f37a1918aa889d0afae36dbda6fb496e24ed37d4f44/openinference_instrumentation_agno-0.1.26-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a38fcb344b8b3108a0942f086ad550771968a6479847fc457ae175744bb5af06",
+          "md5": "c0a740c2e4af01904a098b022fc35484",
+          "sha256": "d04e80ca9051fcf755d3ee212fd85feaf2c9614ccafb166ff0edc609fdeb7d93"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.26.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c0a740c2e4af01904a098b022fc35484",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21008,
+        "upload_time": "2026-01-20T17:35:59",
+        "upload_time_iso_8601": "2026-01-20T17:35:59.765895Z",
+        "url": "https://files.pythonhosted.org/packages/a3/8f/cb344b8b3108a0942f086ad550771968a6479847fc457ae175744bb5af06/openinference_instrumentation_agno-0.1.26.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.27": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "a388c35a3064ba9195d4c32549461013043f3c16d7064112c85f3947cae749c0"
+        },
+        "digests": {
+          "blake2b_256": "3c76bdfd31d8e62ab2003eb1cbb3abbb7f1a2e6434ce978d4cd5dd771e95b163",
+          "md5": "b8a92495e6d55ffc7d887c0f93fcd486",
+          "sha256": "22997b7aabf4fe636548708307c20d18ff1cae573d4b3af609fb56dbbd8c00e2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.27-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b8a92495e6d55ffc7d887c0f93fcd486",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 26423,
+        "upload_time": "2026-01-27T20:41:51",
+        "upload_time_iso_8601": "2026-01-27T20:41:51.342464Z",
+        "url": "https://files.pythonhosted.org/packages/3c/76/bdfd31d8e62ab2003eb1cbb3abbb7f1a2e6434ce978d4cd5dd771e95b163/openinference_instrumentation_agno-0.1.27-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ee60a2ab1773cba8e330be81e53a00814eb8715be8b2fe30234209fe0e419f72",
+          "md5": "1304206e4ff2bc48c2b350bd539b7ab7",
+          "sha256": "a13afd224b71e18b2a221077e116c512448063179546f6b34acb8ee289ac310a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.27.tar.gz",
+        "has_sig": false,
+        "md5_digest": "1304206e4ff2bc48c2b350bd539b7ab7",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21011,
+        "upload_time": "2026-01-27T20:41:52",
+        "upload_time_iso_8601": "2026-01-27T20:41:52.197843Z",
+        "url": "https://files.pythonhosted.org/packages/ee/60/a2ab1773cba8e330be81e53a00814eb8715be8b2fe30234209fe0e419f72/openinference_instrumentation_agno-0.1.27.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.28": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "65f6b2c81900fb16721e9448aae0fcefd773b171f0a064d7147b975fcd574acb"
+        },
+        "digests": {
+          "blake2b_256": "6d8b3a28f5f94e46cc59db80ce9753cbdd3dc922004e98c8184c632bef727206",
+          "md5": "0087f56c8e5891cd5f3c1901221df1c3",
+          "sha256": "24335fe277212a31baa542fb89d64459442d0d6d1074c973742941b8d895643f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.28-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "0087f56c8e5891cd5f3c1901221df1c3",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 26946,
+        "upload_time": "2026-02-12T17:31:50",
+        "upload_time_iso_8601": "2026-02-12T17:31:50.988747Z",
+        "url": "https://files.pythonhosted.org/packages/6d/8b/3a28f5f94e46cc59db80ce9753cbdd3dc922004e98c8184c632bef727206/openinference_instrumentation_agno-0.1.28-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ffc2c45127baafd9be4170a9574d1c51730698f2608ba09c24684f564d4fdec2",
+          "md5": "fc7f1c6fec963d0695a46e92eebbda8c",
+          "sha256": "bb783f3ea82482e5ce76008ee27df0e629c4b3cef0bbf72b237d137b6c3a24f6"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.28.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fc7f1c6fec963d0695a46e92eebbda8c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21506,
+        "upload_time": "2026-02-12T17:31:51",
+        "upload_time_iso_8601": "2026-02-12T17:31:51.960946Z",
+        "url": "https://files.pythonhosted.org/packages/ff/c2/c45127baafd9be4170a9574d1c51730698f2608ba09c24684f564d4fdec2/openinference_instrumentation_agno-0.1.28.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.29": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c2aa84e95853708040725c9e4fad73347531bb4f063f4f5c654e1e204de55f49"
+        },
+        "digests": {
+          "blake2b_256": "7c6786788d4e08fcaf41d6b365a52c2a4faee0388c37e652487561530e26e0d9",
+          "md5": "16a00e66570b688dcc5bf74f594fbce5",
+          "sha256": "16fe00e100a26500129cb7379272a75ba66e85ad8d9b3de9a2f163e868159060"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.29-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "16a00e66570b688dcc5bf74f594fbce5",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27022,
+        "upload_time": "2026-03-11T04:45:53",
+        "upload_time_iso_8601": "2026-03-11T04:45:53.326800Z",
+        "url": "https://files.pythonhosted.org/packages/7c/67/86788d4e08fcaf41d6b365a52c2a4faee0388c37e652487561530e26e0d9/openinference_instrumentation_agno-0.1.29-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "4e9e1b701ccab76feecb8279bdf8b685e3db2c5ad116a09768ab23aa377e2130",
+          "md5": "91fe5e97d6f486f73253d1cab8a5923a",
+          "sha256": "dc549fbb42d0df5b890c73a8d6d17fe9c2b9aece488f902bf125dd929ec11883"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.29.tar.gz",
+        "has_sig": false,
+        "md5_digest": "91fe5e97d6f486f73253d1cab8a5923a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21528,
+        "upload_time": "2026-03-11T04:45:55",
+        "upload_time_iso_8601": "2026-03-11T04:45:55.848024Z",
+        "url": "https://files.pythonhosted.org/packages/4e/9e/1b701ccab76feecb8279bdf8b685e3db2c5ad116a09768ab23aa377e2130/openinference_instrumentation_agno-0.1.29.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "a3bcb9a48bbd0021bb50b868c2038d3fb43d5db34ee6e52f6d93abdc4c5e9d40"
+        },
+        "digests": {
+          "blake2b_256": "6de01425ff56d5ca86b65657b3dc8db215fdfe36049639b0426f1121415a54e0",
+          "md5": "980e0f6fa8200164584cab3995bd7fe7",
+          "sha256": "fef95406dbfba1ba4d154b289662465fbfd5ab4066e32084ccc75446fa2e8941"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "980e0f6fa8200164584cab3995bd7fe7",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12693,
+        "upload_time": "2025-05-13T13:29:15",
+        "upload_time_iso_8601": "2025-05-13T13:29:15.516992Z",
+        "url": "https://files.pythonhosted.org/packages/6d/e0/1425ff56d5ca86b65657b3dc8db215fdfe36049639b0426f1121415a54e0/openinference_instrumentation_agno-0.1.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "1f63e528a7d15a39487a83bf9dd870546241476c7ff7130cab589750c9718ff3",
+          "md5": "9ef14b451fe950fd9a05a2a2d5f93931",
+          "sha256": "e8bef60b1dcf2d4df7fc503088afae6b49f6970fdf506229198018dbb6a5ce27"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9ef14b451fe950fd9a05a2a2d5f93931",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11032,
+        "upload_time": "2025-05-13T13:29:16",
+        "upload_time_iso_8601": "2025-05-13T13:29:16.775305Z",
+        "url": "https://files.pythonhosted.org/packages/1f/63/e528a7d15a39487a83bf9dd870546241476c7ff7130cab589750c9718ff3/openinference_instrumentation_agno-0.1.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.30": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "bcf4be8a0d036f533290f6465d5261031118fa440b4a73e046978748482ef9cb"
+        },
+        "digests": {
+          "blake2b_256": "2e4abfe9b0a751fdb6a6df8332a62352807d37545070f71beefba843cb5d693c",
+          "md5": "f15f3875ad81ff197407af7d1fe9e684",
+          "sha256": "6f2f0d2b179781bf6b5010ac4662209ac09e2de6fc1a34594c8300d33b55b0ee"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.30-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f15f3875ad81ff197407af7d1fe9e684",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27278,
+        "upload_time": "2026-04-10T18:02:17",
+        "upload_time_iso_8601": "2026-04-10T18:02:17.298542Z",
+        "url": "https://files.pythonhosted.org/packages/2e/4a/bfe9b0a751fdb6a6df8332a62352807d37545070f71beefba843cb5d693c/openinference_instrumentation_agno-0.1.30-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a3fae02fc4d668b4be911b201a21c21bb6adcf6540c94465d9c1abd0ba4ab63a",
+          "md5": "4c8fb4f33af1ca51c9d8d027a556b47c",
+          "sha256": "b51141bd780d14a1e72165a26e93dca0cf2a660c7a41a9eb8217cdd9bd1e4241"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.30.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4c8fb4f33af1ca51c9d8d027a556b47c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21759,
+        "upload_time": "2026-04-10T18:02:18",
+        "upload_time_iso_8601": "2026-04-10T18:02:18.471972Z",
+        "url": "https://files.pythonhosted.org/packages/a3/fa/e02fc4d668b4be911b201a21c21bb6adcf6540c94465d9c1abd0ba4ab63a/openinference_instrumentation_agno-0.1.30.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.31": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "ff535a923d7d3cc553ef9fad517b6f05e3b59c57b3dc65ab234df417e3155344"
+        },
+        "digests": {
+          "blake2b_256": "57870370d0d904b0ca50018f286b8657a8f862e1a0a91a4e79f8dab70f62b095",
+          "md5": "359e50a11e1b150ca7b6b9faf89fcecb",
+          "sha256": "683e529b0adddfe678827b15c8947210adcee6dac5ecef3c30b88831c88c1f66"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.31-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "359e50a11e1b150ca7b6b9faf89fcecb",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27440,
+        "upload_time": "2026-04-22T00:39:25",
+        "upload_time_iso_8601": "2026-04-22T00:39:25.773817Z",
+        "url": "https://files.pythonhosted.org/packages/57/87/0370d0d904b0ca50018f286b8657a8f862e1a0a91a4e79f8dab70f62b095/openinference_instrumentation_agno-0.1.31-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "377c2b48d97e821452901db4731730a95005dc2516783c331c54505c561bfe4b",
+          "md5": "0a3a418917462e65d9e77189ed225c9b",
+          "sha256": "573d390f219fe754bdb366a6bdd884c24aa9de071991831f629a7ac2ff3c0ff4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.31.tar.gz",
+        "has_sig": false,
+        "md5_digest": "0a3a418917462e65d9e77189ed225c9b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21909,
+        "upload_time": "2026-04-22T00:39:27",
+        "upload_time_iso_8601": "2026-04-22T00:39:27.182942Z",
+        "url": "https://files.pythonhosted.org/packages/37/7c/2b48d97e821452901db4731730a95005dc2516783c331c54505c561bfe4b/openinference_instrumentation_agno-0.1.31.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.32": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4fab821b0efe248b148f905f3345d3b4e18f8fc0595dd36e3eee22668aea02ea"
+        },
+        "digests": {
+          "blake2b_256": "90a2a7af90e755d27379f8e729abe16a9446325f75fdeffd01ad689db957a383",
+          "md5": "cbc130e6758621aaa7f41d7dffa434c8",
+          "sha256": "911b33aeb61197f0ac2f47e07c3e90006ce1fa6e660270787c6db9f35496dad4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.32-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "cbc130e6758621aaa7f41d7dffa434c8",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27445,
+        "upload_time": "2026-05-10T03:58:09",
+        "upload_time_iso_8601": "2026-05-10T03:58:09.748528Z",
+        "url": "https://files.pythonhosted.org/packages/90/a2/a7af90e755d27379f8e729abe16a9446325f75fdeffd01ad689db957a383/openinference_instrumentation_agno-0.1.32-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "f3b4288f4a9294fca3e45cc589481705926f239d8df368700863476989201c5b",
+          "md5": "2cc577e7d103ede6369a87eb661ffca3",
+          "sha256": "61fb00a8cb493cee7527d75f738e75d261e2606e978d59417870672a5ca2d5fb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.32.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2cc577e7d103ede6369a87eb661ffca3",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21912,
+        "upload_time": "2026-05-10T03:58:11",
+        "upload_time_iso_8601": "2026-05-10T03:58:11.189805Z",
+        "url": "https://files.pythonhosted.org/packages/f3/b4/288f4a9294fca3e45cc589481705926f239d8df368700863476989201c5b/openinference_instrumentation_agno-0.1.32.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.33": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "d1388f7108ef1fddd439966dc67b09640e77773904d639789ac584430ae22057"
+        },
+        "digests": {
+          "blake2b_256": "f38d9fbf17d288205ff404484406c3c28fee7ed7401322fcb55980af6dc36c94",
+          "md5": "5c8f2303a4dbe6c275b82a63283c5f8b",
+          "sha256": "6daa7a8699c526d24ff23caca0b994217712f0f4536cb812f0d4c9c34f0b4259"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.33-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5c8f2303a4dbe6c275b82a63283c5f8b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27485,
+        "upload_time": "2026-05-14T19:29:12",
+        "upload_time_iso_8601": "2026-05-14T19:29:12.985422Z",
+        "url": "https://files.pythonhosted.org/packages/f3/8d/9fbf17d288205ff404484406c3c28fee7ed7401322fcb55980af6dc36c94/openinference_instrumentation_agno-0.1.33-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "4f4a40b4fb4adaf7990404b3b7ff09eeeefc2e8b71bc9c6a71132eddd50f7c44",
+          "md5": "88318be1df5d117f2cbdcee7dd122c42",
+          "sha256": "4857098cad4fedb7dc9dbb6b5a249134a8a45f7bd37d82cb19067d0f71da895d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.33.tar.gz",
+        "has_sig": false,
+        "md5_digest": "88318be1df5d117f2cbdcee7dd122c42",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21946,
+        "upload_time": "2026-05-14T19:29:14",
+        "upload_time_iso_8601": "2026-05-14T19:29:14.656740Z",
+        "url": "https://files.pythonhosted.org/packages/4f/4a/40b4fb4adaf7990404b3b7ff09eeeefc2e8b71bc9c6a71132eddd50f7c44/openinference_instrumentation_agno-0.1.33.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.34": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b14f91b6bedb43a3eeaf6411e6ac6cb6c138db245a6af3a1f1b97958ce0de826"
+        },
+        "digests": {
+          "blake2b_256": "657a8e31d62552a28eefd35baa43ff187bad3a901162ca409eac75442bccf09d",
+          "md5": "314beb1d36a83312eab6b423b57a5893",
+          "sha256": "bbf1083db8dcfd02bddf077519d037544b1311e09c63e81561a6455f6c83481b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.34-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "314beb1d36a83312eab6b423b57a5893",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27486,
+        "upload_time": "2026-05-18T18:51:34",
+        "upload_time_iso_8601": "2026-05-18T18:51:34.169424Z",
+        "url": "https://files.pythonhosted.org/packages/65/7a/8e31d62552a28eefd35baa43ff187bad3a901162ca409eac75442bccf09d/openinference_instrumentation_agno-0.1.34-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "8a849790cf4fa84ecab7fc3dcab3e860ef15b67ce74cec992b9bb72373ab26b4",
+          "md5": "20e2cafb3016f54bc7f1b88c8602e26a",
+          "sha256": "edf38ae2999bfc2c0a97b20ce0254d6bc91aef4461b112c15ac3aee6e0209419"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.34.tar.gz",
+        "has_sig": false,
+        "md5_digest": "20e2cafb3016f54bc7f1b88c8602e26a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 21946,
+        "upload_time": "2026-05-18T18:51:36",
+        "upload_time_iso_8601": "2026-05-18T18:51:36.496853Z",
+        "url": "https://files.pythonhosted.org/packages/8a/84/9790cf4fa84ecab7fc3dcab3e860ef15b67ce74cec992b9bb72373ab26b4/openinference_instrumentation_agno-0.1.34.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.35": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "55d2dd06502ece7bf913ca511174a0d922ee226833bebffce62caaa7b8f967a8"
+        },
+        "digests": {
+          "blake2b_256": "3dfccb54c13e44eae79d53eff136d18a91eda684d0a4499d7917b6aa2800aa71",
+          "md5": "34140c7080f81b46a98e6e93ec542244",
+          "sha256": "106c35208814e3e2ab74e9582f570bd98b750997074c9e510a74476e0b5d6edb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.35-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "34140c7080f81b46a98e6e93ec542244",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27893,
+        "upload_time": "2026-05-29T22:30:25",
+        "upload_time_iso_8601": "2026-05-29T22:30:25.538006Z",
+        "url": "https://files.pythonhosted.org/packages/3d/fc/cb54c13e44eae79d53eff136d18a91eda684d0a4499d7917b6aa2800aa71/openinference_instrumentation_agno-0.1.35-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c519d14cfe8542f9c72e2fac534fa1ca1f3fbd2e136eea188332a671ffc7dc3d",
+          "md5": "573090675244f35077c7944a73790829",
+          "sha256": "9906894cb02c267b3e2f23ed63722058cedd91a8291f31786640400f0e843fc3"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.35.tar.gz",
+        "has_sig": false,
+        "md5_digest": "573090675244f35077c7944a73790829",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 22402,
+        "upload_time": "2026-05-29T22:30:26",
+        "upload_time_iso_8601": "2026-05-29T22:30:26.895088Z",
+        "url": "https://files.pythonhosted.org/packages/c5/19/d14cfe8542f9c72e2fac534fa1ca1f3fbd2e136eea188332a671ffc7dc3d/openinference_instrumentation_agno-0.1.35.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.36": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3d31255a2edd888b89c5c911e961ab2c354169e13825f1dc4f109f6c5de06332"
+        },
+        "digests": {
+          "blake2b_256": "584ae78fa3411d360cd202e930dc2b94e1ca7198e53df57f85394d8021a6730a",
+          "md5": "8ceadf0da0e8a336e45d14fa1d8fb2e9",
+          "sha256": "c49c437ba458c63a2894f069147a9eb311be65645480a3bdb0a1a99b8d76660b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.36-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8ceadf0da0e8a336e45d14fa1d8fb2e9",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 27970,
+        "upload_time": "2026-06-09T17:21:16",
+        "upload_time_iso_8601": "2026-06-09T17:21:16.510644Z",
+        "url": "https://files.pythonhosted.org/packages/58/4a/e78fa3411d360cd202e930dc2b94e1ca7198e53df57f85394d8021a6730a/openinference_instrumentation_agno-0.1.36-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "74d33124ad0219443ba0d85cf02e00ad79bac9bf0a6c009121c759d04e57d2ae",
+          "md5": "2290146489cc3286f72106a3e5a347e8",
+          "sha256": "adf9af8aee8d93b0770211c1350892eaa47eff8d453bb20071099ec1494c8c9b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.36.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2290146489cc3286f72106a3e5a347e8",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 22463,
+        "upload_time": "2026-06-09T17:21:17",
+        "upload_time_iso_8601": "2026-06-09T17:21:17.718859Z",
+        "url": "https://files.pythonhosted.org/packages/74/d3/3124ad0219443ba0d85cf02e00ad79bac9bf0a6c009121c759d04e57d2ae/openinference_instrumentation_agno-0.1.36.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.37": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "813f4e827cecf5f5cfd7baba70b768b8e73a07a72a961d6c40bfe4f593b0c98c"
+        },
+        "digests": {
+          "blake2b_256": "7ebc9ef04f76381e8566479ab68898ae99e3f17b8f9fea404c6c611147ceb0d6",
+          "md5": "1b18b07cbbe93dad31ccfda35ef11846",
+          "sha256": "0eb97dcc45deb60d99bcefa33d2b24b5a3cf585eefa87096a50902df1478de32"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.37-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1b18b07cbbe93dad31ccfda35ef11846",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 28092,
+        "upload_time": "2026-06-11T17:13:35",
+        "upload_time_iso_8601": "2026-06-11T17:13:35.128750Z",
+        "url": "https://files.pythonhosted.org/packages/7e/bc/9ef04f76381e8566479ab68898ae99e3f17b8f9fea404c6c611147ceb0d6/openinference_instrumentation_agno-0.1.37-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "50f2d07b9ad80c0d4485a0db19780e8f29dff0259335ee923394368d0cd2eaad",
+          "md5": "8273e39dee566be220d6355d7e4af24e",
+          "sha256": "417ab7696b014ffbf2cf84ef2e70afc91518c29333706c24ef2ea3b6fb7478bd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.37.tar.gz",
+        "has_sig": false,
+        "md5_digest": "8273e39dee566be220d6355d7e4af24e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 22532,
+        "upload_time": "2026-06-11T17:13:36",
+        "upload_time_iso_8601": "2026-06-11T17:13:36.597390Z",
+        "url": "https://files.pythonhosted.org/packages/50/f2/d07b9ad80c0d4485a0db19780e8f29dff0259335ee923394368d0cd2eaad/openinference_instrumentation_agno-0.1.37.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.38": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3f3ece33a7dc6961698b26d452cd53053e7d1346903cb1f5d5a7682ee8496d9a"
+        },
+        "digests": {
+          "blake2b_256": "7325b4618c424d2fa4127c5c9dc0d7544d7c36d018ee9fdbd6a1ba935caf3eb6",
+          "md5": "d8904ead51b3dfafe00e51d7d22cd38e",
+          "sha256": "1f183ec374193c9d056e71b7b249c4a3858cccf0bfae8482ed7d1827b7f23d70"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.38-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d8904ead51b3dfafe00e51d7d22cd38e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 28169,
+        "upload_time": "2026-06-19T20:32:18",
+        "upload_time_iso_8601": "2026-06-19T20:32:18.582504Z",
+        "url": "https://files.pythonhosted.org/packages/73/25/b4618c424d2fa4127c5c9dc0d7544d7c36d018ee9fdbd6a1ba935caf3eb6/openinference_instrumentation_agno-0.1.38-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cca0dfec688263ebb67a8638231787e65bf6834ba0ca3ac26011d77a32ec3662",
+          "md5": "5a23a61a2062a24ff689185341f89b7a",
+          "sha256": "3d112fc1f4908c4fe704584c8aaba2366a1c88d191a71ba6411e37fada5ad28a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.38.tar.gz",
+        "has_sig": false,
+        "md5_digest": "5a23a61a2062a24ff689185341f89b7a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 22600,
+        "upload_time": "2026-06-19T20:32:19",
+        "upload_time_iso_8601": "2026-06-19T20:32:19.765408Z",
+        "url": "https://files.pythonhosted.org/packages/cc/a0/dfec688263ebb67a8638231787e65bf6834ba0ca3ac26011d77a32ec3662/openinference_instrumentation_agno-0.1.38.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.4": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3230f719886ac22b1f53f2a072649ebe5b6a759f80b1fabae1e753ecfec08e88"
+        },
+        "digests": {
+          "blake2b_256": "7b8e52c44da7262ab3c6fa39ad165073e2deb2798620cf0356c8419c029eaa8f",
+          "md5": "49e6e314511ba1b79c252fcce08a6793",
+          "sha256": "f457c765aeb3df1a9c116e2725ac93a443bc0f76c07f539f72b6d1f3b564dc11"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "49e6e314511ba1b79c252fcce08a6793",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12756,
+        "upload_time": "2025-05-20T18:44:07",
+        "upload_time_iso_8601": "2025-05-20T18:44:07.952385Z",
+        "url": "https://files.pythonhosted.org/packages/7b/8e/52c44da7262ab3c6fa39ad165073e2deb2798620cf0356c8419c029eaa8f/openinference_instrumentation_agno-0.1.4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "5ad11cc3272aacb05e1f4784553e1208dc96c3909f3aad3b807699616fb952bc",
+          "md5": "6c78463e74fb0a5e90b428fec533d499",
+          "sha256": "71c2621dccff610b187861f1e81cda229198a08e093ab2d6a6e78ed58bae5dda"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "6c78463e74fb0a5e90b428fec533d499",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11076,
+        "upload_time": "2025-05-20T18:44:09",
+        "upload_time_iso_8601": "2025-05-20T18:44:09.255199Z",
+        "url": "https://files.pythonhosted.org/packages/5a/d1/1cc3272aacb05e1f4784553e1208dc96c3909f3aad3b807699616fb952bc/openinference_instrumentation_agno-0.1.4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.5": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "29ef8a9a40228389e26f4ed98c42a4f03f59bac3c0a4d5f07523b5794d6dfedf"
+        },
+        "digests": {
+          "blake2b_256": "354d49b91462efa5ff086478844e6d729aa5e11f66a0b197973d10e87e233bac",
+          "md5": "3b6e35a2a0cd46c2fce50435aea0879b",
+          "sha256": "ebdf8012320d9529744009b7787550c7ecec8714790eb4276ed1a16aa009de1f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.5-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3b6e35a2a0cd46c2fce50435aea0879b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 12918,
+        "upload_time": "2025-05-28T22:22:18",
+        "upload_time_iso_8601": "2025-05-28T22:22:18.607623Z",
+        "url": "https://files.pythonhosted.org/packages/35/4d/49b91462efa5ff086478844e6d729aa5e11f66a0b197973d10e87e233bac/openinference_instrumentation_agno-0.1.5-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d561941f8b53a787836d35945560683b8bf20ca71e31020b4df4b19bad695739",
+          "md5": "ad61d77afaad09d52e82e2dff1361328",
+          "sha256": "c58e1e3d0814316b4cbf52950548f1b01c05eff0789587949f82765742ef27ae"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ad61d77afaad09d52e82e2dff1361328",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11215,
+        "upload_time": "2025-05-28T22:22:20",
+        "upload_time_iso_8601": "2025-05-28T22:22:20.127292Z",
+        "url": "https://files.pythonhosted.org/packages/d5/61/941f8b53a787836d35945560683b8bf20ca71e31020b4df4b19bad695739/openinference_instrumentation_agno-0.1.5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.6": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "63a3e0d2308a7e668892100179ec6a7117626630233c601341d3c0d105a4ed29"
+        },
+        "digests": {
+          "blake2b_256": "971c19d69e7334eb3f9e1ad417d1f813104c6643f5146f0a60818decec203b37",
+          "md5": "014c31e5c7c55b31a27421aeb7e8d947",
+          "sha256": "9f34f894ddbcc37bf123a892f1aa4f153301eef3d8443d6855642845bc9f0bcb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.6-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "014c31e5c7c55b31a27421aeb7e8d947",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13143,
+        "upload_time": "2025-05-31T00:10:33",
+        "upload_time_iso_8601": "2025-05-31T00:10:33.993068Z",
+        "url": "https://files.pythonhosted.org/packages/97/1c/19d69e7334eb3f9e1ad417d1f813104c6643f5146f0a60818decec203b37/openinference_instrumentation_agno-0.1.6-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "8a9d4f1fad85a7484494e9b4aa3a827e80680e6056bc3311fcf4d1bede4a216e",
+          "md5": "315bad023e48afee594a51e2de87763f",
+          "sha256": "af09f2b7d100227dd71d604f507fcbb800be5ad4ed62b922cb838f6ca6123cc1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.6.tar.gz",
+        "has_sig": false,
+        "md5_digest": "315bad023e48afee594a51e2de87763f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11499,
+        "upload_time": "2025-05-31T00:10:34",
+        "upload_time_iso_8601": "2025-05-31T00:10:34.988922Z",
+        "url": "https://files.pythonhosted.org/packages/8a/9d/4f1fad85a7484494e9b4aa3a827e80680e6056bc3311fcf4d1bede4a216e/openinference_instrumentation_agno-0.1.6.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.7": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "05ad57daacbe965ce52c380859b38e7fa30f3f3a452da2edc779fa449bfe06a2"
+        },
+        "digests": {
+          "blake2b_256": "659037d83f8fe73595bb18111e89512b4c82074d8fa0589f564bd9008a46b5f5",
+          "md5": "81233617b05a93bfda25be398d9bd064",
+          "sha256": "f614a4951b88ad0ab614bad89e47001062ba2625ef8302142d7a05381fdcf25f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.7-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "81233617b05a93bfda25be398d9bd064",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13136,
+        "upload_time": "2025-06-26T15:50:47",
+        "upload_time_iso_8601": "2025-06-26T15:50:47.944145Z",
+        "url": "https://files.pythonhosted.org/packages/65/90/37d83f8fe73595bb18111e89512b4c82074d8fa0589f564bd9008a46b5f5/openinference_instrumentation_agno-0.1.7-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d2e88e4612eaf90898f23bb171a4152c2c000dba0836685d3e86aa86813dcb92",
+          "md5": "ad679ceb3befdab6199788bbaad01407",
+          "sha256": "cbe0dcdba03744a9ec9e1aef5d82fa737cabe59f0f9f0036494a5b60203b6cac"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.7.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ad679ceb3befdab6199788bbaad01407",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11493,
+        "upload_time": "2025-06-26T15:50:49",
+        "upload_time_iso_8601": "2025-06-26T15:50:49.075843Z",
+        "url": "https://files.pythonhosted.org/packages/d2/e8/8e4612eaf90898f23bb171a4152c2c000dba0836685d3e86aa86813dcb92/openinference_instrumentation_agno-0.1.7.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.8": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "76e062e61db1d2f985ca5fbee1772ab60573f832433815408ea6fe6ea681fe0c"
+        },
+        "digests": {
+          "blake2b_256": "4d30505eec450eb0446d278d73f09a5806c8daba29fc33e903ba9237c34cca60",
+          "md5": "9b6e8ba201da1bd31e7dd6b1c08db748",
+          "sha256": "1456e0247a19a73f92812b3822d9f14af2c7d9e6a5c82196bdb3f81900cac48f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.8-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "9b6e8ba201da1bd31e7dd6b1c08db748",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13506,
+        "upload_time": "2025-06-27T22:47:27",
+        "upload_time_iso_8601": "2025-06-27T22:47:27.026041Z",
+        "url": "https://files.pythonhosted.org/packages/4d/30/505eec450eb0446d278d73f09a5806c8daba29fc33e903ba9237c34cca60/openinference_instrumentation_agno-0.1.8-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "bf9fad142b9550c4725a365795b8259957f258fc83df6345dc644cca752b8b22",
+          "md5": "fcd4d91f6c1ac3d9f164edce3d34a417",
+          "sha256": "522aa474409dde67c7920f91a172453e938ddd8b3f2c7f03baf19c2073d3e689"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.8.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fcd4d91f6c1ac3d9f164edce3d34a417",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11861,
+        "upload_time": "2025-06-27T22:47:28",
+        "upload_time_iso_8601": "2025-06-27T22:47:28.254165Z",
+        "url": "https://files.pythonhosted.org/packages/bf/9f/ad142b9550c4725a365795b8259957f258fc83df6345dc644cca752b8b22/openinference_instrumentation_agno-0.1.8.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.9": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f43222fa550e0439000f9aaad4d692785c66952ddc99e4cf61e7fdbdd0843f10"
+        },
+        "digests": {
+          "blake2b_256": "d6c4205b4f26b3250585bc5e889d71cffe09245665a5a1edc67a8a1392d54216",
+          "md5": "cd3637776fdfe7270eb9a11d48be3cfd",
+          "sha256": "b1ab4f8614047772fb890a9e4c1deef525eb515690267e20bd8aa2a65aede990"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.9-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "cd3637776fdfe7270eb9a11d48be3cfd",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 13595,
+        "upload_time": "2025-07-21T13:12:26",
+        "upload_time_iso_8601": "2025-07-21T13:12:26.973204Z",
+        "url": "https://files.pythonhosted.org/packages/d6/c4/205b4f26b3250585bc5e889d71cffe09245665a5a1edc67a8a1392d54216/openinference_instrumentation_agno-0.1.9-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "3a7de43c490988d2dfa558e0c60f79f3605ebc887e0265343875d3b82f5b4186",
+          "md5": "c6e508eaa30b0eab25fa0f3117e2161f",
+          "sha256": "95eae3b93a583efea3977fcff3ab176983ca7c81ca5101dde4ededa1835ab787"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-0.1.9.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c6e508eaa30b0eab25fa0f3117e2161f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 11931,
+        "upload_time": "2025-07-21T13:12:28",
+        "upload_time_iso_8601": "2025-07-21T13:12:28.839403Z",
+        "url": "https://files.pythonhosted.org/packages/3a/7d/e43c490988d2dfa558e0c60f79f3605ebc887e0265343875d3b82f5b4186/openinference_instrumentation_agno-0.1.9.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e5b303daed3e0172d2ed7c96ba5cffc67c89805b6e52464f8838313a209024d9"
+        },
+        "digests": {
+          "blake2b_256": "ce044bbccbeb855252f06fbfd15d1f4c537e778f0744d56f545e06a96ff4266c",
+          "md5": "8cfe9f1ef0077f969d8e7db20bf42360",
+          "sha256": "79fc586e3baf48a2f1314e66b6ffe2f4be2fecab1077dadee23dfd2aaf415abf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "8cfe9f1ef0077f969d8e7db20bf42360",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 29479,
+        "upload_time": "2026-07-30T16:38:22",
+        "upload_time_iso_8601": "2026-07-30T16:38:22.670841Z",
+        "url": "https://files.pythonhosted.org/packages/ce/04/4bbccbeb855252f06fbfd15d1f4c537e778f0744d56f545e06a96ff4266c/openinference_instrumentation_agno-1.0.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9d7028a218d80582a1e57ac75037b4dcaeec97bd63332a46868f4caa26ff8ba7",
+          "md5": "b2e94baa05506068fdc23f2fb34d37fe",
+          "sha256": "1e504dd25dea2b00114d9528b62a605a65649a178629ae41ac9540b22b8c793c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "b2e94baa05506068fdc23f2fb34d37fe",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 23756,
+        "upload_time": "2026-07-30T16:38:24",
+        "upload_time_iso_8601": "2026-07-30T16:38:24.107933Z",
+        "url": "https://files.pythonhosted.org/packages/9d/70/28a218d80582a1e57ac75037b4dcaeec97bd63332a46868f4caa26ff8ba7/openinference_instrumentation_agno-1.0.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f16c3b0743ca94374d3d02577bcfeb29e71456a77e498e977153b75d4e4965a7"
+        },
+        "digests": {
+          "blake2b_256": "eb60154d28470586545a1c548d432e9ee8e874a455e830baa5a02b96ad39f1ee",
+          "md5": "48d90012145e6fba1484a19d102e418b",
+          "sha256": "04719dd74d5be2755047194a000292f1a4108dd2613c79e125ca3b185c93bddd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "48d90012145e6fba1484a19d102e418b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 29480,
+        "upload_time": "2026-07-31T06:23:54",
+        "upload_time_iso_8601": "2026-07-31T06:23:54.797928Z",
+        "url": "https://files.pythonhosted.org/packages/eb/60/154d28470586545a1c548d432e9ee8e874a455e830baa5a02b96ad39f1ee/openinference_instrumentation_agno-1.0.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "bb0e4db95a69fd0ca73b9dc5344bfd45cc225e6425dca6f198f314d5cf4dd1b2",
+          "md5": "d07343bcef7312b2199884ff4dca37a1",
+          "sha256": "868dc69b858f13970d885163d912cc8ec20beffc884708ed975d08691f3688a9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d07343bcef7312b2199884ff4dca37a1",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 23758,
+        "upload_time": "2026-07-31T06:23:56",
+        "upload_time_iso_8601": "2026-07-31T06:23:56.174862Z",
+        "url": "https://files.pythonhosted.org/packages/bb/0e/4db95a69fd0ca73b9dc5344bfd45cc225e6425dca6f198f314d5cf4dd1b2/openinference_instrumentation_agno-1.0.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.10": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "646ad51aa74ee696f902dd6a5bedc0ab6be832beb1f3e6a97212bb9c812f8136"
+        },
+        "digests": {
+          "blake2b_256": "6cc090362264d239894dd46f40635c97842b7f58782388c17b0a655b1612b271",
+          "md5": "535c2f95dc51c2795b7b7a31d40e0088",
+          "sha256": "b210212001950258b1f0279e7cbed0ca3feac7a9225bdf7d889def0109b7454b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.10-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "535c2f95dc51c2795b7b7a31d40e0088",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31216,
+        "upload_time": "2026-09-15T04:52:26",
+        "upload_time_iso_8601": "2026-09-15T04:52:26.223063Z",
+        "url": "https://files.pythonhosted.org/packages/6c/c0/90362264d239894dd46f40635c97842b7f58782388c17b0a655b1612b271/openinference_instrumentation_agno-1.0.10-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "4059fe403464dfbc3c6b8485905b667aafc26636638cc7e7c1e5c938db97a7a1",
+          "md5": "04339dab9dd50f804f4aadbf3a014720",
+          "sha256": "328a72a54534b3882de01f9b4452ae7b7c0ee91a9792f4e73f6b9bd427348234"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.10.tar.gz",
+        "has_sig": false,
+        "md5_digest": "04339dab9dd50f804f4aadbf3a014720",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 25764,
+        "upload_time": "2026-09-15T04:52:27",
+        "upload_time_iso_8601": "2026-09-15T04:52:27.648780Z",
+        "url": "https://files.pythonhosted.org/packages/40/59/fe403464dfbc3c6b8485905b667aafc26636638cc7e7c1e5c938db97a7a1/openinference_instrumentation_agno-1.0.10.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.11": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b837c307e6d4832d431ed10da5611215c07e002d309b76d634d80a002bb4e5e4"
+        },
+        "digests": {
+          "blake2b_256": "0262748f35ba6569e1693b5243fc515cc554434d938e909ab18f585ea6fe8fd3",
+          "md5": "3973b39dcf18557f15845d5fadbbb472",
+          "sha256": "125c5a2b98f28a97581bedc0819b3ef3411245d4a543056c75cffc3dfab23fa5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.11-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3973b39dcf18557f15845d5fadbbb472",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31451,
+        "upload_time": "2026-09-29T18:17:00",
+        "upload_time_iso_8601": "2026-09-29T18:17:00.495005Z",
+        "url": "https://files.pythonhosted.org/packages/02/62/748f35ba6569e1693b5243fc515cc554434d938e909ab18f585ea6fe8fd3/openinference_instrumentation_agno-1.0.11-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "30d7786b07d69ba666d9ed141f3f023dc8428c4b58387f3881c72d14202462e4",
+          "md5": "3b8ca0a1c0602654f1142d7163834ab7",
+          "sha256": "e3c912d992231303b12d77cc6407fcdadd26687dd831363426df07860a669f6a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.11.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3b8ca0a1c0602654f1142d7163834ab7",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 25980,
+        "upload_time": "2026-09-29T18:17:02",
+        "upload_time_iso_8601": "2026-09-29T18:17:02.043150Z",
+        "url": "https://files.pythonhosted.org/packages/30/d7/786b07d69ba666d9ed141f3f023dc8428c4b58387f3881c72d14202462e4/openinference_instrumentation_agno-1.0.11.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.12": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c84a389b064d77b2c1bf984e8c0650f8b26f7888f599fa417c0814f848c476e8"
+        },
+        "digests": {
+          "blake2b_256": "55a21bad6c2eee81e13a038142e098870a8d29cab390e5234a586065349ba7a0",
+          "md5": "ebad6cbafe5645644acbf9386f12189d",
+          "sha256": "2f8b2ec74c9cc71a5017e1a18ed8e66170f9e40abf18797cfe38a4adf4d2dbc4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.12-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "ebad6cbafe5645644acbf9386f12189d",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31453,
+        "upload_time": "2026-10-01T02:33:14",
+        "upload_time_iso_8601": "2026-10-01T02:33:14.590657Z",
+        "url": "https://files.pythonhosted.org/packages/55/a2/1bad6c2eee81e13a038142e098870a8d29cab390e5234a586065349ba7a0/openinference_instrumentation_agno-1.0.12-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "50439aa0b7dba1937b264c02dd8a6f22e84115e0746692f0f0bb814b56cacba1",
+          "md5": "76572d581dd8e873e818ac30f04584c4",
+          "sha256": "f43129bafef12db2e95fa10610dde16b966b2c8edf14df5bf7822136c56ae2c0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.12.tar.gz",
+        "has_sig": false,
+        "md5_digest": "76572d581dd8e873e818ac30f04584c4",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 25985,
+        "upload_time": "2026-10-01T02:33:15",
+        "upload_time_iso_8601": "2026-10-01T02:33:15.849829Z",
+        "url": "https://files.pythonhosted.org/packages/50/43/9aa0b7dba1937b264c02dd8a6f22e84115e0746692f0f0bb814b56cacba1/openinference_instrumentation_agno-1.0.12.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.13": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "d481cd293e69010febc467717072091fac43f6e617524d7e0491187a3cf83a3c"
+        },
+        "digests": {
+          "blake2b_256": "782348d65299c2f45192e6cd96e56eb474becd11ba5aa87aa7ee802fdb8f5c0f",
+          "md5": "c948088020956a6db2d74b8dce1f39d7",
+          "sha256": "aca4f3c19c0bbf791673ed3f10089eb5513df4de972f0b4e68fad84dc36af812"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.13-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "c948088020956a6db2d74b8dce1f39d7",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31453,
+        "upload_time": "2026-10-01T22:23:51",
+        "upload_time_iso_8601": "2026-10-01T22:23:51.749101Z",
+        "url": "https://files.pythonhosted.org/packages/78/23/48d65299c2f45192e6cd96e56eb474becd11ba5aa87aa7ee802fdb8f5c0f/openinference_instrumentation_agno-1.0.13-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b4ded2846a0e9a19802efade963b027e78e9ad94099810e69ec54c2159e7bbdb",
+          "md5": "7eed22a1156f7f79f906d3c04affcdaf",
+          "sha256": "e8cb2c86b4e1339eeefc112a89623bdc95335bde8011ea2a70635896954edb5b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.13.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7eed22a1156f7f79f906d3c04affcdaf",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 25983,
+        "upload_time": "2026-10-01T22:23:53",
+        "upload_time_iso_8601": "2026-10-01T22:23:53.138093Z",
+        "url": "https://files.pythonhosted.org/packages/b4/de/d2846a0e9a19802efade963b027e78e9ad94099810e69ec54c2159e7bbdb/openinference_instrumentation_agno-1.0.13.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.14": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "2897c9f31d9eb887f0dd75843e662dbd7086a750c86bbe845d7f96efedfa57e5"
+        },
+        "digests": {
+          "blake2b_256": "0794a626c5e35e76e01e42a3667cab7259c2556259bab025feb054c86aa5b1bc",
+          "md5": "26fc128a6b38bc2756421a61b8cb241e",
+          "sha256": "ffedb0fecae089207cdf321daac494bd878b5e7b88adf1b5b849bb08113f2cc7"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.14-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "26fc128a6b38bc2756421a61b8cb241e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31543,
+        "upload_time": "2026-10-07T20:26:41",
+        "upload_time_iso_8601": "2026-10-07T20:26:41.112098Z",
+        "url": "https://files.pythonhosted.org/packages/07/94/a626c5e35e76e01e42a3667cab7259c2556259bab025feb054c86aa5b1bc/openinference_instrumentation_agno-1.0.14-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "1dbecdad8456bf9ee34f96f417d8658399b1f49dd025933d0c99ad6b52218077",
+          "md5": "268ea3d5edd5ca9b2b41e1483f5fb493",
+          "sha256": "ea5f44ec5f576ab344c5263e71301d332f74c8c226d102a8b74605a8fe1017dd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.14.tar.gz",
+        "has_sig": false,
+        "md5_digest": "268ea3d5edd5ca9b2b41e1483f5fb493",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 26064,
+        "upload_time": "2026-10-07T20:26:42",
+        "upload_time_iso_8601": "2026-10-07T20:26:42.189383Z",
+        "url": "https://files.pythonhosted.org/packages/1d/be/cdad8456bf9ee34f96f417d8658399b1f49dd025933d0c99ad6b52218077/openinference_instrumentation_agno-1.0.14.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.15": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4876153e96fa373f2fb5bd41dfc985790fc156f2d92b960e3f0b0e57194856bf"
+        },
+        "digests": {
+          "blake2b_256": "6eb2009b5f9ac896172ac648be0e54e18fdc376388db2ccedb1fda6fa0a72980",
+          "md5": "0c35c60b52a46ec041e54a0976a23f9f",
+          "sha256": "2c31a0f18f54bf72a82fcc65a46b4ad5dfed30d8160e5b5eefa5a5ba0688acbb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.15-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "0c35c60b52a46ec041e54a0976a23f9f",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31542,
+        "upload_time": "2026-10-09T18:29:03",
+        "upload_time_iso_8601": "2026-10-09T18:29:03.320993Z",
+        "url": "https://files.pythonhosted.org/packages/6e/b2/009b5f9ac896172ac648be0e54e18fdc376388db2ccedb1fda6fa0a72980/openinference_instrumentation_agno-1.0.15-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "879de3893335f2f8c67bf9e5c993a01b47b6d2190b14e6724ef3677598954db7",
+          "md5": "4ffe3cbfe0c062c916502c4636d75ac2",
+          "sha256": "7ed08609db909fc32cec2b0adb2ddc29bad242e7bf4d8c899af6eb48e3bf6508"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.15.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4ffe3cbfe0c062c916502c4636d75ac2",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 26064,
+        "upload_time": "2026-10-09T18:29:04",
+        "upload_time_iso_8601": "2026-10-09T18:29:04.933990Z",
+        "url": "https://files.pythonhosted.org/packages/87/9d/e3893335f2f8c67bf9e5c993a01b47b6d2190b14e6724ef3677598954db7/openinference_instrumentation_agno-1.0.15.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.16": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "2e279ecbdbab89fce52554941fcd8680345230f22d48654a8d4099be2d40f903"
+        },
+        "digests": {
+          "blake2b_256": "c81a6935e47bbb158ccca2d7727d690773d5118bcd44dad27bc29a6d1c88a383",
+          "md5": "40c63285de90af165967c17f869ad317",
+          "sha256": "1ca1162694890626eef4f1031ad07791ebd87f2fa2ef3f96ae3da86eb944aeab"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.16-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "40c63285de90af165967c17f869ad317",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31305,
+        "upload_time": "2026-10-29T22:03:36",
+        "upload_time_iso_8601": "2026-10-29T22:03:36.877167Z",
+        "url": "https://files.pythonhosted.org/packages/c8/1a/6935e47bbb158ccca2d7727d690773d5118bcd44dad27bc29a6d1c88a383/openinference_instrumentation_agno-1.0.16-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "0ac7915b71b03e02cbfd1e693b995fe04e4a96d2223553b417d97204b0184dbd",
+          "md5": "138775b078a89a89cf821bbaa2d7e86d",
+          "sha256": "ca14305c0bd6e6354a2fdcc5642f93002a3bb7e2fac43844fa56208fc24d2aa7"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.16.tar.gz",
+        "has_sig": false,
+        "md5_digest": "138775b078a89a89cf821bbaa2d7e86d",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 26272,
+        "upload_time": "2026-10-29T22:03:38",
+        "upload_time_iso_8601": "2026-10-29T22:03:38.235947Z",
+        "url": "https://files.pythonhosted.org/packages/0a/c7/915b71b03e02cbfd1e693b995fe04e4a96d2223553b417d97204b0184dbd/openinference_instrumentation_agno-1.0.16.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "debcf61541a1b3ef5bbc3cc3d1db631509d518324f696213d608d9579e75f935"
+        },
+        "digests": {
+          "blake2b_256": "e1f20b7111ad836919f2ecd15ece441017ecdcbb5c9a4d28b17fc6b866a5786d",
+          "md5": "38297eab88f0bb8b50cc5b6f9f5b0ad3",
+          "sha256": "6decf6716686f5be811efd06745be49810dc845a3a1a57a00cc06d5354be3f32"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "38297eab88f0bb8b50cc5b6f9f5b0ad3",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 29497,
+        "upload_time": "2026-08-07T14:29:13",
+        "upload_time_iso_8601": "2026-08-07T14:29:13.540233Z",
+        "url": "https://files.pythonhosted.org/packages/e1/f2/0b7111ad836919f2ecd15ece441017ecdcbb5c9a4d28b17fc6b866a5786d/openinference_instrumentation_agno-1.0.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cd6ba60a7fb221aed453382b96344ce0310dc19e9e22b4fa3a467e0d1ece0a6c",
+          "md5": "2176f8e31c4031e69677b6b05cadca6e",
+          "sha256": "13f6c1a19206aeb2c2e10b81e473ce2bc8edb8060e2dcdc95e6045196faf5675"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2176f8e31c4031e69677b6b05cadca6e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 23776,
+        "upload_time": "2026-08-07T14:29:14",
+        "upload_time_iso_8601": "2026-08-07T14:29:14.726715Z",
+        "url": "https://files.pythonhosted.org/packages/cd/6b/a60a7fb221aed453382b96344ce0310dc19e9e22b4fa3a467e0d1ece0a6c/openinference_instrumentation_agno-1.0.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4b9bc15d465f604fc70c7de45ac33a888210fdd32644ebd054964f0e42ed75e3"
+        },
+        "digests": {
+          "blake2b_256": "05bb8fc06d0d61450aaf6e4b944e73019b075cf2e63f289f0f4a8153e6d83f3e",
+          "md5": "d14edcdf1c7f8a318bb0259b83e9cae4",
+          "sha256": "99cf9e38e63e62a03db55090158dabed334379a98753c7d12e2d06bb3ca9e527"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d14edcdf1c7f8a318bb0259b83e9cae4",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 30405,
+        "upload_time": "2026-08-12T19:46:05",
+        "upload_time_iso_8601": "2026-08-12T19:46:05.722473Z",
+        "url": "https://files.pythonhosted.org/packages/05/bb/8fc06d0d61450aaf6e4b944e73019b075cf2e63f289f0f4a8153e6d83f3e/openinference_instrumentation_agno-1.0.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "401d3ec39e19867b5260d125baff774e6b03cb2b5aa39834f5824e918583b8b8",
+          "md5": "ae2dd0c33fbb9990b8ab5f443dfd18fc",
+          "sha256": "6c1e57d34275dc5d36fe3a4a160bacfbe197c99f59236ba0257ceed0f8f9b8aa"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ae2dd0c33fbb9990b8ab5f443dfd18fc",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 24825,
+        "upload_time": "2026-08-12T19:46:06",
+        "upload_time_iso_8601": "2026-08-12T19:46:06.824953Z",
+        "url": "https://files.pythonhosted.org/packages/40/1d/3ec39e19867b5260d125baff774e6b03cb2b5aa39834f5824e918583b8b8/openinference_instrumentation_agno-1.0.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.4": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "07c7912c37234c15a473d7c54c41adff7c791ea53dba5ba1284e04434505580a"
+        },
+        "digests": {
+          "blake2b_256": "d6e3c0d9b981ec40e770ed797da80b6292d60d2212e8b65adfc8457273ff4791",
+          "md5": "95480237eb62e85f2bce666c4bd14824",
+          "sha256": "2d42703cc6903900aa7cdc40f788769c5accf4afecb2586f34873f15daf68472"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "95480237eb62e85f2bce666c4bd14824",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 30439,
+        "upload_time": "2026-08-24T23:47:34",
+        "upload_time_iso_8601": "2026-08-24T23:47:34.775435Z",
+        "url": "https://files.pythonhosted.org/packages/d6/e3/c0d9b981ec40e770ed797da80b6292d60d2212e8b65adfc8457273ff4791/openinference_instrumentation_agno-1.0.4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9485f89162f1185c3d7a6088034f2ca2c974df2d2a6332979a3088419404f161",
+          "md5": "95654223997cd24ceb8d01b0f98e36b8",
+          "sha256": "69348d4dcf3263ebd908e333ebf54a99f2e1949c065ef452a97ace044b0af4cc"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "95654223997cd24ceb8d01b0f98e36b8",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 24855,
+        "upload_time": "2026-08-24T23:47:36",
+        "upload_time_iso_8601": "2026-08-24T23:47:36.013850Z",
+        "url": "https://files.pythonhosted.org/packages/94/85/f89162f1185c3d7a6088034f2ca2c974df2d2a6332979a3088419404f161/openinference_instrumentation_agno-1.0.4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.5": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3095964e8d2f63bbb6ecbdedf7b519a6a3654281ccca74c7aab5cb01be9c595e"
+        },
+        "digests": {
+          "blake2b_256": "10e6bfa48a517a697555ecbfcf406a031e9a8e40f856ffd1d2a0b3771443e699",
+          "md5": "1e1eb8ce704d18258d39d1cc506f1758",
+          "sha256": "b3df092ac80483903e1f655bd7b309fb639fd92885151c1a79c0e8485523d53f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.5-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1e1eb8ce704d18258d39d1cc506f1758",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 30438,
+        "upload_time": "2026-08-25T05:32:40",
+        "upload_time_iso_8601": "2026-08-25T05:32:40.564490Z",
+        "url": "https://files.pythonhosted.org/packages/10/e6/bfa48a517a697555ecbfcf406a031e9a8e40f856ffd1d2a0b3771443e699/openinference_instrumentation_agno-1.0.5-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a4e1e0ae9826088e428365a5206f4813c49088adf0a1cfaf419eb312518234af",
+          "md5": "71d155ed43956afd24de364a78f193b2",
+          "sha256": "7bf926b71524cde1393290476fa0eb552ea8c59fa09d7ffb4f43d09017aac850"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "71d155ed43956afd24de364a78f193b2",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 24851,
+        "upload_time": "2026-08-25T05:32:41",
+        "upload_time_iso_8601": "2026-08-25T05:32:41.910205Z",
+        "url": "https://files.pythonhosted.org/packages/a4/e1/e0ae9826088e428365a5206f4813c49088adf0a1cfaf419eb312518234af/openinference_instrumentation_agno-1.0.5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.6": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9f592a93dd9cbcafa79c08f7c0fccc661baa4677a7ff12994dd23ec392d73b55"
+        },
+        "digests": {
+          "blake2b_256": "082367f81c35c0b67b64730d5f2f54a9d4a42d7d206c74c4436c8f4eb13dfb3d",
+          "md5": "d8564f3c5d742032f9191faee79a36be",
+          "sha256": "bc2c8198d9f6ceccce8b248bc82eff2934d3fd39afbe85e403d46e0e98c51dff"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.6-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d8564f3c5d742032f9191faee79a36be",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 30439,
+        "upload_time": "2026-08-28T04:50:53",
+        "upload_time_iso_8601": "2026-08-28T04:50:53.155020Z",
+        "url": "https://files.pythonhosted.org/packages/08/23/67f81c35c0b67b64730d5f2f54a9d4a42d7d206c74c4436c8f4eb13dfb3d/openinference_instrumentation_agno-1.0.6-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e6c8437cb7b1afabb4858ca5a6daddd78a3b86da2e8250137e2637a9e83e5cd6",
+          "md5": "2432968d1822738e72a786947020d501",
+          "sha256": "312e90feb74d0f319bf63b71b5b7ee6a537719eee672d0dcd5913c6d83fd51da"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.6.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2432968d1822738e72a786947020d501",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 24856,
+        "upload_time": "2026-08-28T04:50:54",
+        "upload_time_iso_8601": "2026-08-28T04:50:54.880726Z",
+        "url": "https://files.pythonhosted.org/packages/e6/c8/437cb7b1afabb4858ca5a6daddd78a3b86da2e8250137e2637a9e83e5cd6/openinference_instrumentation_agno-1.0.6.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.7": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "ef9b0a9bcb0d81eacd6a0d55f0d5c890f1f3c25f761f123e5f28071c20cdc01e"
+        },
+        "digests": {
+          "blake2b_256": "7580b5eda2c9e93843f2c0870758cbab9232723922cb6482e195ae9ec44d093f",
+          "md5": "40a7d291ac161bae8ec4d89f7c35cb89",
+          "sha256": "76efff475b117aa98736688df315cac7c65fc41ec3ddd137c3c2d03f7ee1a10a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.7-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "40a7d291ac161bae8ec4d89f7c35cb89",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 30438,
+        "upload_time": "2026-09-04T20:16:29",
+        "upload_time_iso_8601": "2026-09-04T20:16:29.569531Z",
+        "url": "https://files.pythonhosted.org/packages/75/80/b5eda2c9e93843f2c0870758cbab9232723922cb6482e195ae9ec44d093f/openinference_instrumentation_agno-1.0.7-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "0c4161c3fa27e8342d913066d205ac0b4ef01f8ade4f3ce2eaa87a7aa6d35f45",
+          "md5": "98a4f0a0717e0318f66d953c26408f88",
+          "sha256": "13355532f5641155a97f94d195c569ef456db69f36d59cd0c40bf53966a6a182"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.7.tar.gz",
+        "has_sig": false,
+        "md5_digest": "98a4f0a0717e0318f66d953c26408f88",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 24853,
+        "upload_time": "2026-09-04T20:16:30",
+        "upload_time_iso_8601": "2026-09-04T20:16:30.837296Z",
+        "url": "https://files.pythonhosted.org/packages/0c/41/61c3fa27e8342d913066d205ac0b4ef01f8ade4f3ce2eaa87a7aa6d35f45/openinference_instrumentation_agno-1.0.7.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.8": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b925ddf190758798d5bb5691e1a7deef839c46f0c82e0b1f11d13b762bb54d3f"
+        },
+        "digests": {
+          "blake2b_256": "c7ed9d621c4695f3ff3ae84ab07d1f2044cdfe7c2f5c1320113706f6f5253dc1",
+          "md5": "925cf6586170052dd19e411239edf5f3",
+          "sha256": "5abc2b1f50f20ed5192e96733abc25dfa31d621ca377632de9b7a17c0ad7df37"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.8-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "925cf6586170052dd19e411239edf5f3",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31161,
+        "upload_time": "2026-09-09T07:12:05",
+        "upload_time_iso_8601": "2026-09-09T07:12:05.678074Z",
+        "url": "https://files.pythonhosted.org/packages/c7/ed/9d621c4695f3ff3ae84ab07d1f2044cdfe7c2f5c1320113706f6f5253dc1/openinference_instrumentation_agno-1.0.8-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "2abb44826569cd2040d1eade117f9dd9e3b0c62e7b61c1bcc93e2003ad701163",
+          "md5": "2147a9161d6c96b7cf85f812a34d1864",
+          "sha256": "7309f6e08d5ffff6a2eb9f2c2b49962ec6ed3fc401c6e2a5e68168d7fd403748"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.8.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2147a9161d6c96b7cf85f812a34d1864",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 25656,
+        "upload_time": "2026-09-09T07:12:07",
+        "upload_time_iso_8601": "2026-09-09T07:12:07.190736Z",
+        "url": "https://files.pythonhosted.org/packages/2a/bb/44826569cd2040d1eade117f9dd9e3b0c62e7b61c1bcc93e2003ad701163/openinference_instrumentation_agno-1.0.8.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.0.9": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f3a302553f93c04bafe97da4f17af83446f81b6c4fc0de92cc9e41cf53dcd875"
+        },
+        "digests": {
+          "blake2b_256": "809f52eccff33ac5022f6935fe84482d9622d800e2eabfe625b7b6d1bf697b04",
+          "md5": "653f1f268a1b5fa861fd791933f4b21c",
+          "sha256": "c519b77ec82114bbe200a8395b798aeb85ca1e7d1e2014f62673b85f027ec26c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.9-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "653f1f268a1b5fa861fd791933f4b21c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 31161,
+        "upload_time": "2026-09-10T05:43:26",
+        "upload_time_iso_8601": "2026-09-10T05:43:26.779067Z",
+        "url": "https://files.pythonhosted.org/packages/80/9f/52eccff33ac5022f6935fe84482d9622d800e2eabfe625b7b6d1bf697b04/openinference_instrumentation_agno-1.0.9-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9d3b5e762a75c1af01666120d271bb9259e6fcd8ebc20cf6551ab5201b75a1c9",
+          "md5": "ca2c9b1b70737edcb6b138c14288c385",
+          "sha256": "156152b0c2cad2dae73f626b33466c1f8815a4dfeaf1e94321a2aa18db61ddb8"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.0.9.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ca2c9b1b70737edcb6b138c14288c385",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 25660,
+        "upload_time": "2026-09-10T05:43:27",
+        "upload_time_iso_8601": "2026-09-10T05:43:27.891325Z",
+        "url": "https://files.pythonhosted.org/packages/9d/3b/5e762a75c1af01666120d271bb9259e6fcd8ebc20cf6551ab5201b75a1c9/openinference_instrumentation_agno-1.0.9.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.1.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4e229b1b55124f143d62326101cb7404bca2bb18106c5d4d8d462120cd465230"
+        },
+        "digests": {
+          "blake2b_256": "c6478b54b7167dd2029293150cb58a5962f484b3e93f4ee5a4476defbfc2eccb",
+          "md5": "5786a7755f0f88a2d2e2a1160e8b1227",
+          "sha256": "f6e2e27810ade38b99d017b7491a53b615ee3c40d9dd82ebb7ba23cc0d39b26d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5786a7755f0f88a2d2e2a1160e8b1227",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 31298,
+        "upload_time": "2026-10-29T22:13:19",
+        "upload_time_iso_8601": "2026-10-29T22:13:19.424485Z",
+        "url": "https://files.pythonhosted.org/packages/c6/47/8b54b7167dd2029293150cb58a5962f484b3e93f4ee5a4476defbfc2eccb/openinference_instrumentation_agno-1.1.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "59e7f5837389f2adc13ff62d9929d71ab21a0ff8a95ce8e40bcaf6205ce35aeb",
+          "md5": "a5675867b2daa5a1e14b118e24d34e6f",
+          "sha256": "21ffb499e2930355ab219767ec3807cf7f2f90576d34f228abed647c17bee226"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "a5675867b2daa5a1e14b118e24d34e6f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 26210,
+        "upload_time": "2026-10-29T22:13:20",
+        "upload_time_iso_8601": "2026-10-29T22:13:20.858677Z",
+        "url": "https://files.pythonhosted.org/packages/59/e7/f5837389f2adc13ff62d9929d71ab21a0ff8a95ce8e40bcaf6205ce35aeb/openinference_instrumentation_agno-1.1.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.1.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "bc021f079e4b77a69ca4f1cb7a117076082cc85de65088ed7abeba91e741da96"
+        },
+        "digests": {
+          "blake2b_256": "715a11bb09795ae7d1ca664aa68f1b049e73b2d18e219ba89944a534d971a77a",
+          "md5": "f8d4d0abf0373c5c3a9ba350f5aa8792",
+          "sha256": "c0148e77bbcefb852fa3e982047f199f34a188911b685822af090142d31f2299"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f8d4d0abf0373c5c3a9ba350f5aa8792",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 31335,
+        "upload_time": "2026-11-04T20:39:35",
+        "upload_time_iso_8601": "2026-11-04T20:39:35.949346Z",
+        "url": "https://files.pythonhosted.org/packages/71/5a/11bb09795ae7d1ca664aa68f1b049e73b2d18e219ba89944a534d971a77a/openinference_instrumentation_agno-1.1.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "45784f7e2f2ef4e5d36b9ae38c9586812387cf8196b31e7388204edae22649dc",
+          "md5": "d1a1b94bf613eea126eb2ed868cf1f98",
+          "sha256": "36ea57cdfc2346f2f05fc602ac5bf89da753f3bf24471ed42aa6ef8e04912079"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d1a1b94bf613eea126eb2ed868cf1f98",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 26224,
+        "upload_time": "2026-11-04T20:39:37",
+        "upload_time_iso_8601": "2026-11-04T20:39:37.427357Z",
+        "url": "https://files.pythonhosted.org/packages/45/78/4f7e2f2ef4e5d36b9ae38c9586812387cf8196b31e7388204edae22649dc/openinference_instrumentation_agno-1.1.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.1.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "44ac045e7e8edbbf9206a0825fc2db0ca82b918a7435bf27502c28a3ba565425"
+        },
+        "digests": {
+          "blake2b_256": "4bd31e0e9210d5914bc0e659d42d3cc24133cf8817c8cd62d77a63f480fd1883",
+          "md5": "499fcd9315b1a10120be0928ad6f246f",
+          "sha256": "c6bf3ff91c1ca42ff003748d7a3ec3d8798e9daefe275e3b11d5b01c1ccbc8e2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "499fcd9315b1a10120be0928ad6f246f",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 31492,
+        "upload_time": "2026-11-05T07:01:33",
+        "upload_time_iso_8601": "2026-11-05T07:01:33.284010Z",
+        "url": "https://files.pythonhosted.org/packages/4b/d3/1e0e9210d5914bc0e659d42d3cc24133cf8817c8cd62d77a63f480fd1883/openinference_instrumentation_agno-1.1.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "83131d77a35b118db5f01c2c578cdd7eff9e27af028a90a0d65490cfc1dd17f9",
+          "md5": "3cb835f08089fd24e53a54ea23bca2d0",
+          "sha256": "425293c02eb1cb6cdbfc8fc171f7f96c4f230b1042bd354eda8a51bd4b4b0ca5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3cb835f08089fd24e53a54ea23bca2d0",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 26388,
+        "upload_time": "2026-11-05T07:01:34",
+        "upload_time_iso_8601": "2026-11-05T07:01:34.656565Z",
+        "url": "https://files.pythonhosted.org/packages/83/13/1d77a35b118db5f01c2c578cdd7eff9e27af028a90a0d65490cfc1dd17f9/openinference_instrumentation_agno-1.1.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.1.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8a63b571610511fb94f81a5f916ac1733b4c981b712cadee196fffcffdc40407"
+        },
+        "digests": {
+          "blake2b_256": "56d3828c73c0dc8d2c17a4b976438195e652553814782a77e873442ee0fe8d65",
+          "md5": "489dde45a0f2f0a6277a800e48e35e75",
+          "sha256": "a7e1127467f620cc6fb94bd96d66101e231c01f4636411efa31e674bae49cb12"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "489dde45a0f2f0a6277a800e48e35e75",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 31490,
+        "upload_time": "2026-11-11T07:08:44",
+        "upload_time_iso_8601": "2026-11-11T07:08:44.955922Z",
+        "url": "https://files.pythonhosted.org/packages/56/d3/828c73c0dc8d2c17a4b976438195e652553814782a77e873442ee0fe8d65/openinference_instrumentation_agno-1.1.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "1424ae9f5f5560bb73817bc2a966c93d2ac51ceac4e14e06b5c66aa515305a61",
+          "md5": "b1c2b6c34773ff0f253dd0990540fdc2",
+          "sha256": "9810107418f5ade61bb51cad03b63661349d6e34b4f7af56763f48649f41189b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "b1c2b6c34773ff0f253dd0990540fdc2",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 26387,
+        "upload_time": "2026-11-11T07:08:46",
+        "upload_time_iso_8601": "2026-11-11T07:08:46.435595Z",
+        "url": "https://files.pythonhosted.org/packages/14/24/ae9f5f5560bb73817bc2a966c93d2ac51ceac4e14e06b5c66aa515305a61/openinference_instrumentation_agno-1.1.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.1.4": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9913a07f0d10041c0aca662ec88e84ff7aea05ff5493457ca8b956f179ebb0d4"
+        },
+        "digests": {
+          "blake2b_256": "57ddc74fb19304c11cc5f55ae3bc5fec0b3cb235dc06ef42ce440cbaf6fe3deb",
+          "md5": "e3489a44f993ae4eaa37171c204b084b",
+          "sha256": "c060bce177e433759187fa93582373778a09e9e916959e932d28663602819676"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "e3489a44f993ae4eaa37171c204b084b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 31493,
+        "upload_time": "2026-11-11T23:16:32",
+        "upload_time_iso_8601": "2026-11-11T23:16:32.882460Z",
+        "url": "https://files.pythonhosted.org/packages/57/dd/c74fb19304c11cc5f55ae3bc5fec0b3cb235dc06ef42ce440cbaf6fe3deb/openinference_instrumentation_agno-1.1.4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "3cf2164dc09d7560319d814b2d583b3dab68c00cb0ea6c3c707f2326c8206bc8",
+          "md5": "9ce887004b61de81639f49215f01f58c",
+          "sha256": "b5fa87edd9057bc06a8780c2b132a5ef7774ec43d7531a7eff09f1a854f4f5dd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9ce887004b61de81639f49215f01f58c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 26386,
+        "upload_time": "2026-11-11T23:16:35",
+        "upload_time_iso_8601": "2026-11-11T23:16:35.990185Z",
+        "url": "https://files.pythonhosted.org/packages/3c/f2/164dc09d7560319d814b2d583b3dab68c00cb0ea6c3c707f2326c8206bc8/openinference_instrumentation_agno-1.1.4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.1.5": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "241853fc924321b0a816387fcf3bad08c2104550d11881f064967116523a7231"
+        },
+        "digests": {
+          "blake2b_256": "5b6b2c8e7145626c2b076f43df282a36973cd5655eb51e7e6c0bae4fd3aba761",
+          "md5": "02453b30f7b075bddc8cc7870e35be20",
+          "sha256": "54dccedb674d45620442440574c470a5e5978c5153ccc93586418a6959b17f73"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.5-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "02453b30f7b075bddc8cc7870e35be20",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 31891,
+        "upload_time": "2026-11-12T06:06:32",
+        "upload_time_iso_8601": "2026-11-12T06:06:32.969160Z",
+        "url": "https://files.pythonhosted.org/packages/5b/6b/2c8e7145626c2b076f43df282a36973cd5655eb51e7e6c0bae4fd3aba761/openinference_instrumentation_agno-1.1.5-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "7d272db10eaa1782995944606d5018170f3246f2016cbb7b40d8396d95e3c0e7",
+          "md5": "cc74ac4691b6b09a6c8ddb2524735b62",
+          "sha256": "70f5ec4b833d98d8a02d31cce2612880c16c1e8e4bc170b38f93c1a55743a815"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.1.5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "cc74ac4691b6b09a6c8ddb2524735b62",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 26880,
+        "upload_time": "2026-11-12T06:06:34",
+        "upload_time_iso_8601": "2026-11-12T06:06:34.298416Z",
+        "url": "https://files.pythonhosted.org/packages/7d/27/2db10eaa1782995944606d5018170f3246f2016cbb7b40d8396d95e3c0e7/openinference_instrumentation_agno-1.1.5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b4aa20df0a80c9801dc603f315751725b4d4a9e6b3397b5389b3237ac6bbbefb"
+        },
+        "digests": {
+          "blake2b_256": "4838925d75d16e1b06b06cbc28974c3e4be2e4b8cc0bcc3710177c0f9fd4cd5a",
+          "md5": "eaa68f5ab447fad4e1cb787688d9391a",
+          "sha256": "3b4d3b4173b4eabca33ab0bd808aa91da9c49c98018fdf1b905d2c2cbb7008fb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "eaa68f5ab447fad4e1cb787688d9391a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 33625,
+        "upload_time": "2026-11-12T08:19:34",
+        "upload_time_iso_8601": "2026-11-12T08:19:34.342172Z",
+        "url": "https://files.pythonhosted.org/packages/48/38/925d75d16e1b06b06cbc28974c3e4be2e4b8cc0bcc3710177c0f9fd4cd5a/openinference_instrumentation_agno-1.2.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b2abd9e720d2ca4d8febfa3abb52231584507ab8e06c8613836fea51030bcffc",
+          "md5": "9d04a59307c6573406318a3dc6ccf0ed",
+          "sha256": "09a713e1a25e1395d8ac5308109847ff91d39aef5e85b329e92ac39a55b9bea5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9d04a59307c6573406318a3dc6ccf0ed",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28095,
+        "upload_time": "2026-11-12T08:19:36",
+        "upload_time_iso_8601": "2026-11-12T08:19:36.181489Z",
+        "url": "https://files.pythonhosted.org/packages/b2/ab/d9e720d2ca4d8febfa3abb52231584507ab8e06c8613836fea51030bcffc/openinference_instrumentation_agno-1.2.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "fe53d9584bdad3803942ac1b3264652a8d5a95ddcbcfe361cd489dc4b966a26e"
+        },
+        "digests": {
+          "blake2b_256": "a3eeb703899d43bdd62b97ac0b0e827d71b0aff7b2e982e8d3210fc65c93cc08",
+          "md5": "4c0c1fdac09fc13f9e08ca3b096a0798",
+          "sha256": "a633a8b395fc76ba74ac90b595c3606c2ea0e53b50da14ad9667dc11f7348118"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4c0c1fdac09fc13f9e08ca3b096a0798",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 33625,
+        "upload_time": "2026-11-16T23:47:55",
+        "upload_time_iso_8601": "2026-11-16T23:47:55.192371Z",
+        "url": "https://files.pythonhosted.org/packages/a3/ee/b703899d43bdd62b97ac0b0e827d71b0aff7b2e982e8d3210fc65c93cc08/openinference_instrumentation_agno-1.2.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "30bb85396729eb6d14de9332a4ff19255efed2f1655526cdd7dbefd705e9808a",
+          "md5": "a1fbe82e55a0f79135b86e23946a3f8d",
+          "sha256": "a4815e1ff6f04eff2590795fb5e5f6488eec0d71f1e22dd28a7994e6167a95d7"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "a1fbe82e55a0f79135b86e23946a3f8d",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28096,
+        "upload_time": "2026-11-16T23:47:56",
+        "upload_time_iso_8601": "2026-11-16T23:47:56.392884Z",
+        "url": "https://files.pythonhosted.org/packages/30/bb/85396729eb6d14de9332a4ff19255efed2f1655526cdd7dbefd705e9808a/openinference_instrumentation_agno-1.2.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "2ab3ba393783f593a4d43701a221024685c470b01f09a26d5625be99ee66f10b"
+        },
+        "digests": {
+          "blake2b_256": "95fa44ddad93767991100f9eb6080d62382a746728ecfd4cdd1d5e2de9551ef5",
+          "md5": "a6669c072dc9547661832cc3dc8cdf18",
+          "sha256": "cce3c34111485e06c94dee0dd5c405ac593d50fd22cbbebb947f26ac0ac14c1a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a6669c072dc9547661832cc3dc8cdf18",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 33625,
+        "upload_time": "2026-11-19T08:28:32",
+        "upload_time_iso_8601": "2026-11-19T08:28:32.609004Z",
+        "url": "https://files.pythonhosted.org/packages/95/fa/44ddad93767991100f9eb6080d62382a746728ecfd4cdd1d5e2de9551ef5/openinference_instrumentation_agno-1.2.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d4257586ffc11366d6fe8bbdfe5dbe071051a83cc39b7c386d3e85e971250e3d",
+          "md5": "3f6ee4d33ab432ba51bf80b8ac94bb2f",
+          "sha256": "09c40d382fbf22fcff731a6ac60dac08ea78d9c7d170b9a47e40e175f702afd4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3f6ee4d33ab432ba51bf80b8ac94bb2f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28099,
+        "upload_time": "2026-11-19T08:28:33",
+        "upload_time_iso_8601": "2026-11-19T08:28:33.947625Z",
+        "url": "https://files.pythonhosted.org/packages/d4/25/7586ffc11366d6fe8bbdfe5dbe071051a83cc39b7c386d3e85e971250e3d/openinference_instrumentation_agno-1.2.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8c097cc660cdd7c2278c6131c3eb35b8c4f322c424d59382f7c468682e30bdc8"
+        },
+        "digests": {
+          "blake2b_256": "2931626e4b602aca9fd4d4875b0912d6d58a82da97a18bfa5d30aa770567e958",
+          "md5": "4d0332129293d767b8bd31072d6879a3",
+          "sha256": "ce00f7176aa23b3d9a43a9afde4c1aa443694bea811caf4613c8a3b978dd1064"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4d0332129293d767b8bd31072d6879a3",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 34140,
+        "upload_time": "2026-11-19T22:45:51",
+        "upload_time_iso_8601": "2026-11-19T22:45:51.999481Z",
+        "url": "https://files.pythonhosted.org/packages/29/31/626e4b602aca9fd4d4875b0912d6d58a82da97a18bfa5d30aa770567e958/openinference_instrumentation_agno-1.2.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "69d8991208e10a19ca505fcc413582aac9d4b8a674564d9aa8f80be30ce6b27b",
+          "md5": "3bd0df85d4f669110d4bd6210f8c8c40",
+          "sha256": "cf52ea250abe24bbcf8553a64b064affb439a5a4768e09a8081359a7e816b1cf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3bd0df85d4f669110d4bd6210f8c8c40",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28516,
+        "upload_time": "2026-11-19T22:45:53",
+        "upload_time_iso_8601": "2026-11-19T22:45:53.324125Z",
+        "url": "https://files.pythonhosted.org/packages/69/d8/991208e10a19ca505fcc413582aac9d4b8a674564d9aa8f80be30ce6b27b/openinference_instrumentation_agno-1.2.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.4": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c417dbfd4542c275ca69a70505eb2f558b6c297cc94c5c038dbacb22f1eb5392"
+        },
+        "digests": {
+          "blake2b_256": "a350de1878704b8dfac94df160243a02e14429c952df81e25d2de9614d297164",
+          "md5": "d3d6fd09e8cbd39381079128d58c5c06",
+          "sha256": "6aef8eca9478a9a4f29e142f15f4e7ac63699a55aff892f5acbdb313f347db1d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d3d6fd09e8cbd39381079128d58c5c06",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 34141,
+        "upload_time": "2026-11-20T18:40:13",
+        "upload_time_iso_8601": "2026-11-20T18:40:13.950279Z",
+        "url": "https://files.pythonhosted.org/packages/a3/50/de1878704b8dfac94df160243a02e14429c952df81e25d2de9614d297164/openinference_instrumentation_agno-1.2.4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d317608c0e55ba98b1319a87b22304bd1d65ea01a63ce4e1938e98bb16a0003c",
+          "md5": "c8dbee4346bd8a398d2f9cfddb448694",
+          "sha256": "92bf040c1c3a7f58b967355791dd259c4fb25160702f7c043e94be5ffbfb84d0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c8dbee4346bd8a398d2f9cfddb448694",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28516,
+        "upload_time": "2026-11-20T18:40:15",
+        "upload_time_iso_8601": "2026-11-20T18:40:15.787884Z",
+        "url": "https://files.pythonhosted.org/packages/d3/17/608c0e55ba98b1319a87b22304bd1d65ea01a63ce4e1938e98bb16a0003c/openinference_instrumentation_agno-1.2.4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.5": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "67f9b9f12b9702457f258a34b0e2edcde4412b6ce9df7b254eb176be3c428cbb"
+        },
+        "digests": {
+          "blake2b_256": "55b30fea90cfac847dbc638a891a501fc22e2847b8579705b246dc893de9b369",
+          "md5": "eb7282354efe646085e0456be1d2b886",
+          "sha256": "79e5461d43f579a2113ef41a1f461d3182bb4b1ebc8eb5bbbc01a223401bf7a1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.5-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "eb7282354efe646085e0456be1d2b886",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 34140,
+        "upload_time": "2026-11-21T20:14:05",
+        "upload_time_iso_8601": "2026-11-21T20:14:05.171526Z",
+        "url": "https://files.pythonhosted.org/packages/55/b3/0fea90cfac847dbc638a891a501fc22e2847b8579705b246dc893de9b369/openinference_instrumentation_agno-1.2.5-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "849a48347839767a3ee5011b1130d0bfac04d27c5aa585996ccdd50b5c7b694b",
+          "md5": "25bd97bd395016abc5da6020683af73c",
+          "sha256": "3bd94902065ddd4cf3b32614fd4369253bea02312e914bed9b456baaf311f822"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "25bd97bd395016abc5da6020683af73c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28515,
+        "upload_time": "2026-11-21T20:14:06",
+        "upload_time_iso_8601": "2026-11-21T20:14:06.718303Z",
+        "url": "https://files.pythonhosted.org/packages/84/9a/48347839767a3ee5011b1130d0bfac04d27c5aa585996ccdd50b5c7b694b/openinference_instrumentation_agno-1.2.5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "1.2.6": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b786f43fc2a59fc988c52c9b6b464b855a9d9e5547632f7b1d980f02ea2b0b21"
+        },
+        "digests": {
+          "blake2b_256": "00ec8810efbb0e61b8860d3e83d29f55bf74d19ccf6666fb53a9e7083148f9bb",
+          "md5": "4265b139da44a4ae24286b778bf1a1ca",
+          "sha256": "b1fd02fc91fe65bd62d8e149d69fc8ff1a5a6e5121697d726a0a7e45fa678022"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.6-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4265b139da44a4ae24286b778bf1a1ca",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 34139,
+        "upload_time": "2026-12-03T04:51:49",
+        "upload_time_iso_8601": "2026-12-03T04:51:49.549446Z",
+        "url": "https://files.pythonhosted.org/packages/00/ec/8810efbb0e61b8860d3e83d29f55bf74d19ccf6666fb53a9e7083148f9bb/openinference_instrumentation_agno-1.2.6-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "1718698a4ac5e9cf62e8843b7e18572c2dd8a8e9a345a755762f9f80262213f9",
+          "md5": "3d72851ca07c48bffaeda7f188f626af",
+          "sha256": "3280775f130790e469807a771438232f0ad5912f83fc2735993eb50c979c1293"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation_agno-1.2.6.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3d72851ca07c48bffaeda7f188f626af",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 28515,
+        "upload_time": "2026-12-03T04:51:50",
+        "upload_time_iso_8601": "2026-12-03T04:51:50.586111Z",
+        "url": "https://files.pythonhosted.org/packages/17/18/698a4ac5e9cf62e8843b7e18572c2dd8a8e9a345a755762f9f80262213f9/openinference_instrumentation_agno-1.2.6.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "b786f43fc2a59fc988c52c9b6b464b855a9d9e5547632f7b1d980f02ea2b0b21"
+      },
+      "digests": {
+        "blake2b_256": "00ec8810efbb0e61b8860d3e83d29f55bf74d19ccf6666fb53a9e7083148f9bb",
+        "md5": "4265b139da44a4ae24286b778bf1a1ca",
+        "sha256": "b1fd02fc91fe65bd62d8e149d69fc8ff1a5a6e5121697d726a0a7e45fa678022"
+      },
+      "downloads": -1,
+      "filename": "openinference_instrumentation_agno-1.2.6-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "4265b139da44a4ae24286b778bf1a1ca",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": "<3.16,>=3.10",
+      "size": 34139,
+      "upload_time": "2026-12-03T04:51:49",
+      "upload_time_iso_8601": "2026-12-03T04:51:49.549446Z",
+      "url": "https://files.pythonhosted.org/packages/00/ec/8810efbb0e61b8860d3e83d29f55bf74d19ccf6666fb53a9e7083148f9bb/openinference_instrumentation_agno-1.2.6-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "1718698a4ac5e9cf62e8843b7e18572c2dd8a8e9a345a755762f9f80262213f9",
+        "md5": "3d72851ca07c48bffaeda7f188f626af",
+        "sha256": "3280775f130790e469807a771438232f0ad5912f83fc2735993eb50c979c1293"
+      },
+      "downloads": -1,
+      "filename": "openinference_instrumentation_agno-1.2.6.tar.gz",
+      "has_sig": false,
+      "md5_digest": "3d72851ca07c48bffaeda7f188f626af",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": "<3.16,>=3.10",
+      "size": 28515,
+      "upload_time": "2026-12-03T04:51:50",
+      "upload_time_iso_8601": "2026-12-03T04:51:50.586111Z",
+      "url": "https://files.pythonhosted.org/packages/17/18/698a4ac5e9cf62e8843b7e18572c2dd8a8e9a345a755762f9f80262213f9/openinference_instrumentation_agno-1.2.6.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

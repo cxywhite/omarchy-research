@@ -1,0 +1,793 @@
+{
+  "started_utc": "2026-12-04T08:09:28.563419+00:00",
+  "arguments": {
+    "action": "run",
+    "label": "cs-arch4g-aux-a-disk1-rwarm",
+    "machine": "arch4g",
+    "mode": "expand",
+    "seconds": 16,
+    "count": 1,
+    "burst": false,
+    "weight": 100,
+    "nice": 0,
+    "kind": "disk",
+    "result_label": null,
+    "gate_policy": "pressure-v2",
+    "preflight_seconds": 5
+  },
+  "host_initial": {
+    "monotonic": 247807.296,
+    "idle_ticks": 31249164218750,
+    "total_ticks": 38581854531250,
+    "available_bytes": 1977282560,
+    "total_bytes": 16905474048
+  },
+  "commands": [
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "list",
+        "runningvms"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "\"arch-pressure-4g-2026-12-04\" {2f575e1e-36db-b2c8-5692-3c952785cdae}\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "showvminfo",
+        "arch-pressure-4g-2026-12-04",
+        "--machinereadable"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "name=\"arch-pressure-4g-2026-12-04\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Logs\"\r\nhardwareuuid=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nmemory=4096\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T07:39:32.310000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\root.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"a00b3b4d-b1a3-f214-9d4f-dc70b8f2b7be\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\assets\\\\arch-nocloud-seed.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"742b516f-9fb4-1a95-fd72-e0102c713163\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\policy.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"79387140-0375-661d-7ff8-36ef67ca4c07\"\r\n\"SATA-hot-pluggable-2-0\"=\"off\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"080027E9F9B5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"0\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22418,,22\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"disabled\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=1\r\nGuestAdditionsVersion=\"6.0.0 r127566\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796367115921\r\nGuestAdditionsFacility_Seamless Mode=0,1796369967027\r\nGuestAdditionsFacility_Graphics Mode=50,1796369967027\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22408",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22418",
+        "lab@127.0.0.1",
+        "systemctl list-units 'crossbench-*' 'crossagent-*' 'cs-*' --type=service --state=running --no-legend --plain"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22408",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22418",
+        "lab@127.0.0.1",
+        "awk '/^MemAvailable:/{print $2}' /proc/meminfo"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "3466864\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "hardware": "name=\"arch-pressure-4g-2026-12-04\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Logs\"\r\nhardwareuuid=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nmemory=4096\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T07:39:32.310000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\root.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"a00b3b4d-b1a3-f214-9d4f-dc70b8f2b7be\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\assets\\\\arch-nocloud-seed.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"742b516f-9fb4-1a95-fd72-e0102c713163\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\policy.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"79387140-0375-661d-7ff8-36ef67ca4c07\"\r\n\"SATA-hot-pluggable-2-0\"=\"off\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"080027E9F9B5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"0\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22418,,22\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"disabled\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=1\r\nGuestAdditionsVersion=\"6.0.0 r127566\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796367115921\r\nGuestAdditionsFacility_Seamless Mode=0,1796369967027\r\nGuestAdditionsFacility_Graphics Mode=50,1796369967027\r\n",
+  "host_gate": {
+    "samples": [
+      {
+        "monotonic": 247808.453,
+        "idle_ticks": 31249300625000,
+        "total_ticks": 38582042031250,
+        "available_bytes": 1970434048,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24904081408.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0,
+          "disk_transfer_seconds": 0.0,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 247809.468,
+        "idle_ticks": 31249447500000,
+        "total_ticks": 38582201718750,
+        "available_bytes": 1979744256,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 4441.662090938659,
+          "pages_output_s": 0.0,
+          "page_reads_s": 285.785232397853,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24903753728.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.12297242979993296,
+          "disk_transfer_seconds": 0.0003101025188916877,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 247810.468,
+        "idle_ticks": 31249594375000,
+        "total_ticks": 38582360156250,
+        "available_bytes": 1966972928,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 97.91949059483292,
+          "pages_output_s": 0.0,
+          "page_reads_s": 8.99260627911731,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24906674176.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.008169240916468168,
+          "disk_transfer_seconds": 0.0005109875,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 247811.468,
+        "idle_ticks": 31249745781250,
+        "total_ticks": 38582523281250,
+        "available_bytes": 1971523584,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.9989331394071131,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.9989331394071131,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24909357056.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.007701073764676886,
+          "disk_transfer_seconds": 0.000308208,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 247812.468,
+        "idle_ticks": 31249893906250,
+        "total_ticks": 38582683437500,
+        "available_bytes": 1974312960,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24908484608.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.018841706459845318,
+          "disk_transfer_seconds": 0.001347814285714286,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 247813.468,
+        "idle_ticks": 31250036875000,
+        "total_ticks": 38582844375000,
+        "available_bytes": 1969098752,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.9993628062747193,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.9993628062747193,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24908247040.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.014308320572740575,
+          "disk_transfer_seconds": 0.0008948125,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      }
+    ],
+    "cpu_percent": 8.23758519961052,
+    "minimum_available_gib": 1.8318862915039062
+  },
+  "remote_command": "sudo -n /opt/cross-system-native311/bin/python3.11 -B /var/lib/community-system-tests-2026-12-04/cs-expand-4g-v3.py expand --label cs-arch4g-aux-a-disk1-rwarm --seconds 16 --count 1 --weight 100 --nice 0 --kind disk",
+  "remote": {
+    "exit_code": 0,
+    "stdout_file": "cs-arch4g-aux-a-disk1-rwarm-stdout.txt",
+    "stderr_file": "cs-arch4g-aux-a-disk1-rwarm-stderr.txt"
+  },
+  "host_monitor": [
+    {
+      "monotonic": 247813.859,
+      "idle_ticks": 31250081093750,
+      "total_ticks": 38582906406250,
+      "available_bytes": 1976750080,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 65.888756970587,
+        "pages_output_s": 0.0,
+        "page_reads_s": 7.602548881221577,
+        "page_writes_s": 0.0,
+        "committed_bytes": 24914145280.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.07803900440231477,
+        "disk_transfer_seconds": 0.00011965252918287937,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 247814.859,
+      "idle_ticks": 31250201406250,
+      "total_ticks": 38583066875000,
+      "available_bytes": 1986285568,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 24906752000.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.024390080741471233,
+        "disk_transfer_seconds": 0.00010350847457627118,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 247815.859,
+      "idle_ticks": 31250335625000,
+      "total_ticks": 38583225937500,
+      "available_bytes": 1966645248,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 24916201472.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.01684390377938201,
+        "disk_transfer_seconds": 0.00084289,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    }
+  ],
+  "stopped_by_host": false,
+  "guest_result": {
+    "label": "cs-arch4g-aux-a-disk1-rwarm",
+    "before": {
+      "pid": 3417,
+      "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+      "memory": {
+        "memory.current": "13017088\n",
+        "memory.peak": "13529088\n",
+        "memory.stat": "anon 12673024\nfile 0\nkernel 180224\nkernel_stack 0\npagetables 126976\nsec_pagetables 0\npercpu 256\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 12632064\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 16808\nslab_unreclaimable 21936\nslab 38744\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 4825\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+        "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "memory.swap.current": "0\n"
+      },
+      "meminfo": "MemTotal:        3999788 kB\nMemFree:         2799372 kB\nMemAvailable:    3452712 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            82580 kB\nInactive:         857896 kB\nActive(anon):      82580 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857896 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               780 kB\nWriteback:             0 kB\nAnonPages:         57668 kB\nMapped:            49588 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2936 kB\nPageTables:         3032 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     117880 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17432 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+      "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+    },
+    "after": {
+      "pid": 3417,
+      "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+      "memory": {
+        "memory.current": "30425088\n",
+        "memory.peak": "44441600\n",
+        "memory.stat": "anon 12718080\nfile 16777216\nkernel 376832\nkernel_stack 0\npagetables 253952\nsec_pagetables 0\npercpu 256\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 12689408\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 45256\nslab 111424\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9468\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+        "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "memory.swap.current": "0\n"
+      },
+      "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            82940 kB\nInactive:         874284 kB\nActive(anon):      82940 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           224 kB\nAnonPages:         57792 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        2968 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     126208 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+      "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+    },
+    "samples": [
+      {
+        "time": 3881.122676281,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "16162816\n",
+            "memory.peak": "16162816\n",
+            "memory.stat": "anon 15306752\nfile 0\nkernel 380928\nkernel_stack 32768\npagetables 241664\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 15171584\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 67824\nslab 93112\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 5617\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2799224 kB\nMemAvailable:    3452564 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            85096 kB\nInactive:         857896 kB\nActive(anon):      85096 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857896 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               780 kB\nWriteback:             0 kB\nAnonPages:         60188 kB\nMapped:            49588 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2936 kB\nPageTables:         3048 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     130620 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17432 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.176475981,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "21839872\n",
+            "memory.peak": "23298048\n",
+            "memory.stat": "anon 20938752\nfile 0\nkernel 413696\nkernel_stack 32768\npagetables 270336\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 20865024\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 7509\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2799032 kB\nMemAvailable:    3452376 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            90696 kB\nInactive:         857900 kB\nActive(anon):      90696 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         65676 kB\nMapped:            49656 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2944 kB\nPageTables:         3040 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     136308 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.239360731,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "22921216\n",
+            "memory.peak": "23298048\n",
+            "memory.stat": "anon 22040576\nfile 0\nkernel 397312\nkernel_stack 32768\npagetables 253952\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 21897216\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 7899\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2799032 kB\nMemAvailable:    3452376 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            91732 kB\nInactive:         857900 kB\nActive(anon):      91732 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         66712 kB\nMapped:            49656 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2944 kB\nPageTables:         3040 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     136632 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.296862346,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "23707648\n",
+            "memory.peak": "23707648\n",
+            "memory.stat": "anon 22802432\nfile 0\nkernel 401408\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 22659072\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 8086\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2799032 kB\nMemAvailable:    3452376 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            92472 kB\nInactive:         857900 kB\nActive(anon):      92472 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         67452 kB\nMapped:            49656 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2944 kB\nPageTables:         3040 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     137952 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.351834935,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "24231936\n",
+            "memory.peak": "24231936\n",
+            "memory.stat": "anon 22802432\nfile 0\nkernel 401408\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 22659072\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 8086\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2799032 kB\nMemAvailable:    3452376 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            92916 kB\nInactive:         857900 kB\nActive(anon):      92916 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         67896 kB\nMapped:            49656 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2944 kB\nPageTables:         3040 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     138088 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.403686961,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "26173440\n",
+            "memory.peak": "26558464\n",
+            "memory.stat": "anon 25202688\nfile 0\nkernel 401408\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25137152\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9021\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2796960 kB\nMemAvailable:    3450304 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            94988 kB\nInactive:         857900 kB\nActive(anon):      94988 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         69968 kB\nMapped:            49656 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2944 kB\nPageTables:         3040 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139832 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.415808732,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "26091520\n",
+            "memory.peak": "26558464\n",
+            "memory.stat": "anon 25202688\nfile 0\nkernel 401408\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25137152\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9021\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2796880 kB\nMemAvailable:    3450224 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            95080 kB\nInactive:         857900 kB\nActive(anon):      95080 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         70004 kB\nMapped:            49716 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2976 kB\nPageTables:         3052 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.436689415,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "26353664\n",
+            "memory.peak": "26558464\n",
+            "memory.stat": "anon 25202688\nfile 0\nkernel 401408\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25137152\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9021\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2796880 kB\nMemAvailable:    3450224 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            95228 kB\nInactive:         857900 kB\nActive(anon):      95228 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         70152 kB\nMapped:            49716 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2976 kB\nPageTables:         3052 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.450243131,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "26353664\n",
+            "memory.peak": "26558464\n",
+            "memory.stat": "anon 25636864\nfile 0\nkernel 512000\nkernel_stack 49152\npagetables 311296\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25563136\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 37880\nslab_unreclaimable 98784\nslab 136664\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9175\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2796880 kB\nMemAvailable:    3450224 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            95228 kB\nInactive:         857900 kB\nActive(anon):      95228 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         70152 kB\nMapped:            49864 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2976 kB\nPageTables:         3052 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     140396 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.464882674,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "30285824\n",
+            "memory.peak": "30285824\n",
+            "memory.stat": "anon 26701824\nfile 2883584\nkernel 589824\nkernel_stack 81920\npagetables 331776\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 2883584\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 2883584\nactive_file 0\nunevictable 0\nslab_reclaimable 46144\nslab_unreclaimable 118864\nslab 165008\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2794432 kB\nMemAvailable:    3450656 kB\nBuffers:             668 kB\nCached:           973636 kB\nSwapCached:            0 kB\nActive:            96412 kB\nInactive:         860780 kB\nActive(anon):      96412 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   860780 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              3708 kB\nWriteback:             0 kB\nAnonPages:         71188 kB\nMapped:            49864 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2976 kB\nPageTables:         3052 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.479301065,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "34217984\n",
+            "memory.peak": "34217984\n",
+            "memory.stat": "anon 26701824\nfile 6488064\nkernel 589824\nkernel_stack 81920\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 6488064\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 6488064\nactive_file 0\nunevictable 0\nslab_reclaimable 54432\nslab_unreclaimable 118864\nslab 173296\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2791016 kB\nMemAvailable:    3450824 kB\nBuffers:             668 kB\nCached:           977220 kB\nSwapCached:            0 kB\nActive:            96412 kB\nInactive:         864364 kB\nActive(anon):      96412 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   864364 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              7292 kB\nWriteback:             0 kB\nAnonPages:         71188 kB\nMapped:            49864 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2976 kB\nPageTables:         3052 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.490671563,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "35528704\n",
+            "memory.peak": "35528704\n",
+            "memory.stat": "anon 26701824\nfile 7798784\nkernel 593920\nkernel_stack 81920\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 7798784\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 7798784\nactive_file 0\nunevictable 0\nslab_reclaimable 58576\nslab_unreclaimable 118864\nslab 177440\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2789500 kB\nMemAvailable:    3450332 kB\nBuffers:             668 kB\nCached:           978244 kB\nSwapCached:            0 kB\nActive:            96484 kB\nInactive:         865388 kB\nActive(anon):      96484 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   865388 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              8316 kB\nWriteback:             0 kB\nAnonPages:         71268 kB\nMapped:            49936 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.501727768,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "37101568\n",
+            "memory.peak": "37101568\n",
+            "memory.stat": "anon 26701824\nfile 9371648\nkernel 598016\nkernel_stack 81920\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 9371648\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 9371648\nactive_file 0\nunevictable 0\nslab_reclaimable 58576\nslab_unreclaimable 118864\nslab 177440\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2788100 kB\nMemAvailable:    3450468 kB\nBuffers:             668 kB\nCached:           979780 kB\nSwapCached:            0 kB\nActive:            96484 kB\nInactive:         866924 kB\nActive(anon):      96484 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   866924 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              9852 kB\nWriteback:             0 kB\nAnonPages:         71268 kB\nMapped:            49936 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.512979239,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "38150144\n",
+            "memory.peak": "38150144\n",
+            "memory.stat": "anon 26701824\nfile 10551296\nkernel 602112\nkernel_stack 81920\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 10551296\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 10551296\nactive_file 0\nunevictable 0\nslab_reclaimable 62720\nslab_unreclaimable 118864\nslab 181584\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2787172 kB\nMemAvailable:    3450756 kB\nBuffers:             668 kB\nCached:           980996 kB\nSwapCached:            0 kB\nActive:            96484 kB\nInactive:         868140 kB\nActive(anon):      96484 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   868140 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             11068 kB\nWriteback:             0 kB\nAnonPages:         71268 kB\nMapped:            49936 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.541021788,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "41295872\n",
+            "memory.peak": "41295872\n",
+            "memory.stat": "anon 26701824\nfile 13664256\nkernel 606208\nkernel_stack 81920\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 13664256\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 13664256\nactive_file 0\nunevictable 0\nslab_reclaimable 71008\nslab_unreclaimable 118864\nslab 189872\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2783796 kB\nMemAvailable:    3450452 kB\nBuffers:             668 kB\nCached:           984068 kB\nSwapCached:            0 kB\nActive:            96484 kB\nInactive:         871212 kB\nActive(anon):      96484 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   871212 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             14140 kB\nWriteback:             0 kB\nAnonPages:         71268 kB\nMapped:            49936 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.566982736,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43393024\n",
+            "memory.peak": "43393024\n",
+            "memory.stat": "anon 26701824\nfile 15630336\nkernel 610304\nkernel_stack 81920\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 15630336\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 26689536\ninactive_file 15630336\nactive_file 0\nunevictable 0\nslab_reclaimable 75152\nslab_unreclaimable 118864\nslab 194016\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9446\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2781988 kB\nMemAvailable:    3450500 kB\nBuffers:             668 kB\nCached:           985924 kB\nSwapCached:            0 kB\nActive:            96484 kB\nInactive:         873068 kB\nActive(anon):      96484 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   873068 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             15996 kB\nWriteback:             0 kB\nAnonPages:         71268 kB\nMapped:            49936 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     160588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.582733426,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43241472\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 544768\nkernel_stack 32768\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 12058624\nfile_writeback 1441792\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 75152\nslab_unreclaimable 100328\nslab 175480\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780940 kB\nMemAvailable:    3450668 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95448 kB\nInactive:         874284 kB\nActive(anon):      95448 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             12092 kB\nWriteback:          1344 kB\nAnonPages:         70232 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.599842924,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43241472\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 544768\nkernel_stack 32768\npagetables 323584\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 4718592\nfile_writeback 1835008\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 75152\nslab_unreclaimable 100328\nslab 175480\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780940 kB\nMemAvailable:    3450668 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95448 kB\nInactive:         874284 kB\nActive(anon):      95448 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              4924 kB\nWriteback:          1856 kB\nAnonPages:         70232 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.615863276,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43241472\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 471040\nkernel_stack 32768\npagetables 262144\nsec_pagetables 0\npercpu 512\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 393216\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 96328\nslab 162496\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780940 kB\nMemAvailable:    3450668 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95448 kB\nInactive:         874284 kB\nActive(anon):      95448 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           512 kB\nAnonPages:         70232 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2992 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.62923929,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95360 kB\nInactive:         874284 kB\nActive(anon):      95360 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           384 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3156 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.641876023,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95372 kB\nInactive:         874284 kB\nActive(anon):      95372 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           320 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3156 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.65425872,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95372 kB\nInactive:         874284 kB\nActive(anon):      95372 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           320 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3156 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.668703831,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95372 kB\nInactive:         874284 kB\nActive(anon):      95372 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           320 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3156 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.681856228,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95372 kB\nInactive:         874284 kB\nActive(anon):      95372 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           224 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      },
+      {
+        "time": 3881.693352179,
+        "identity": {
+          "pid": 3417,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95372 kB\nInactive:         874284 kB\nActive(anon):      95372 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           224 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3152 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        }
+      }
+    ],
+    "workers": [
+      {
+        "label": "cs-arch4g-aux-a-disk1-rwarm-0",
+        "kind": "disk",
+        "mib": 16,
+        "before": {
+          "pid": 3418,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "26353664\n",
+            "memory.peak": "26558464\n",
+            "memory.stat": "anon 25202688\nfile 0\nkernel 401408\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25137152\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 25288\nslab_unreclaimable 70592\nslab 95880\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9021\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2796880 kB\nMemAvailable:    3450224 kB\nBuffers:             668 kB\nCached:           970756 kB\nSwapCached:            0 kB\nActive:            95228 kB\nInactive:         857900 kB\nActive(anon):      95228 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   857900 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:             0 kB\nAnonPages:         70152 kB\nMapped:            49716 kB\nShmem:             25256 kB\nKReclaimable:      16716 kB\nSlab:              66128 kB\nSReclaimable:      16716 kB\nSUnreclaim:        49412 kB\nKernelStack:        2976 kB\nPageTables:         3052 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17480 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        },
+        "after": {
+          "pid": 3418,
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-aux-a-disk1-rwarm.service",
+          "memory": {
+            "memory.current": "43237376\n",
+            "memory.peak": "44441600\n",
+            "memory.stat": "anon 25501696\nfile 16777216\nkernel 454656\nkernel_stack 32768\npagetables 258048\nsec_pagetables 0\npercpu 384\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25501696\ninactive_file 16777216\nactive_file 0\nunevictable 0\nslab_reclaimable 66168\nslab_unreclaimable 81440\nslab 147608\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 9453\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0\n",
+            "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "memory.swap.current": "0\n"
+          },
+          "meminfo": "MemTotal:        3999788 kB\nMemFree:         2780876 kB\nMemAvailable:    3450620 kB\nBuffers:             668 kB\nCached:           987140 kB\nSwapCached:            0 kB\nActive:            95372 kB\nInactive:         874284 kB\nActive(anon):      95372 kB\nInactive(anon):        0 kB\nActive(file):          0 kB\nInactive(file):   874284 kB\nUnevictable:       88372 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         524284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               828 kB\nWriteback:           320 kB\nAnonPages:         70224 kB\nMapped:            49788 kB\nShmem:             25256 kB\nKReclaimable:      16748 kB\nSlab:              66180 kB\nSReclaimable:      16748 kB\nSUnreclaim:        49432 kB\nKernelStack:        3008 kB\nPageTables:         3156 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     2524176 kB\nCommitted_AS:     139992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       17512 kB\nVmallocChunk:          0 kB\nPercpu:             3904 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       83904 kB\nDirectMap2M:     4110336 kB\n",
+          "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=404\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=404\n"
+        },
+        "decode_s": 0.13699355600010676,
+        "sync_s": 0.08674630499990599,
+        "decompressor_maxrss_kib": 25264,
+        "decompressor_cpu_s": 0.132403,
+        "output_bytes": 16777216,
+        "output": "/var/lib/community-system-tests-2026-12-04/data/cs-arch4g-aux-a-disk1-rwarm-0.bin",
+        "sha256": "341aacac661ccb210720bedaa9ead5d668fe5ea41a73532fc147c71e34040df1",
+        "correct": true
+      }
+    ],
+    "correct": true,
+    "parameters": {
+      "mode": "expand",
+      "label": "cs-arch4g-aux-a-disk1-rwarm",
+      "seconds": 16,
+      "count": 1,
+      "weight": 100,
+      "nice": 0,
+      "kind": "disk"
+    },
+    "input": {
+      "logical_bytes": 16777216,
+      "compressed_bytes": 1808,
+      "sha256": "341aacac661ccb210720bedaa9ead5d668fe5ea41a73532fc147c71e34040df1",
+      "compressed_sha256": "d3b750764d5e9657d17effdfc53f6084e0f95e83fa6687ef2808170a2e160c75"
+    },
+    "zstd_version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+    "archival": []
+  },
+  "status": "passed",
+  "host_final": {
+    "monotonic": 247816.875,
+    "idle_ticks": 31250471718750,
+    "total_ticks": 38583387656250,
+    "available_bytes": 1968898048,
+    "total_bytes": 16905474048
+  }
+}

@@ -1,0 +1,1868 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Mike Bayer <mike_mp@zzzcomputing.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
+      "Programming Language :: Python :: Implementation :: CPython",
+      "Programming Language :: Python :: Implementation :: PyPy",
+      "Topic :: Database :: Front-Ends"
+    ],
+    "description": "SQLAlchemy\n==========\n\n|PyPI| |Python| |Downloads|\n\n.. |PyPI| image:: https://img.shields.io/pypi/v/sqlalchemy\n    :target: https://pypi.org/project/sqlalchemy\n    :alt: PyPI\n\n.. |Python| image:: https://img.shields.io/pypi/pyversions/sqlalchemy\n    :target: https://pypi.org/project/sqlalchemy\n    :alt: PyPI - Python Version\n\n.. |Downloads| image:: https://static.pepy.tech/badge/sqlalchemy/month\n    :target: https://pepy.tech/project/sqlalchemy\n    :alt: PyPI - Downloads\n\n\nThe Python SQL Toolkit and Object Relational Mapper\n\nIntroduction\n-------------\n\nSQLAlchemy is the Python SQL toolkit and Object Relational Mapper\nthat gives application developers the full power and\nflexibility of SQL. SQLAlchemy provides a full suite\nof well known enterprise-level persistence patterns,\ndesigned for efficient and high-performing database\naccess, adapted into a simple and Pythonic domain\nlanguage.\n\nMajor SQLAlchemy features include:\n\n* An industrial strength ORM, built\n  from the core on the identity map, unit of work,\n  and data mapper patterns.   These patterns\n  allow transparent persistence of objects\n  using a declarative configuration system.\n  Domain models\n  can be constructed and manipulated naturally,\n  and changes are synchronized with the\n  current transaction automatically.\n* A relationally-oriented query system, exposing\n  the full range of SQL's capabilities\n  explicitly, including joins, subqueries,\n  correlation, and most everything else,\n  in terms of the object model.\n  Writing queries with the ORM uses the same\n  techniques of relational composition you use\n  when writing SQL.  While you can drop into\n  literal SQL at any time, it's virtually never\n  needed.\n* A comprehensive and flexible system\n  of eager loading for related collections and objects.\n  Collections are cached within a session,\n  and can be loaded on individual access, all\n  at once using joins, or by query per collection\n  across the full result set.\n* A Core SQL construction system and DBAPI\n  interaction layer.  The SQLAlchemy Core is\n  separate from the ORM and is a full database\n  abstraction layer in its own right, and includes\n  an extensible Python-based SQL expression\n  language, schema metadata, connection pooling,\n  type coercion, and custom types.\n* Primary and foreign key constraints may be composite and natural. Surrogate\n  integer primary keys are of course still the\n  norm, but SQLAlchemy never assumes or hardcodes\n  to this model.\n* Database introspection and generation.  Database\n  schemas can be \"reflected\" in one step into\n  Python structures representing database metadata;\n  those same structures can then generate\n  CREATE statements right back out - all within\n  the Core, independent of the ORM.\n\nSQLAlchemy's philosophy:\n\n* SQL databases behave less and less like object\n  collections the more size and performance start to\n  matter; object collections behave less and less like\n  tables and rows the more abstraction starts to matter.\n  SQLAlchemy aims to accommodate both of these\n  principles.\n* An ORM doesn't need to hide the \"R\".   A relational\n  database provides rich, set-based functionality\n  that should be fully exposed.   SQLAlchemy's\n  ORM provides an open-ended set of patterns\n  that allow a developer to construct a custom\n  mediation layer between a domain model and\n  a relational schema, turning the so-called\n  \"object relational impedance\" issue into\n  a distant memory.\n* The developer, in all cases, makes all decisions\n  regarding the design, structure, and naming conventions\n  of both the object model as well as the relational\n  schema.   SQLAlchemy only provides the means\n  to automate the execution of these decisions.\n* With SQLAlchemy, there's no such thing as\n  \"the ORM generated a bad query\" - you\n  retain full control over the structure of\n  queries, including how joins are organized,\n  how subqueries and correlation is used, what\n  columns are requested.  Everything SQLAlchemy\n  does is ultimately the result of a developer-initiated \n  decision.\n* Don't use an ORM if the problem doesn't need one.\n  SQLAlchemy consists of a Core and separate ORM\n  component.   The Core offers a full SQL expression\n  language that allows Pythonic construction\n  of SQL constructs that render directly to SQL\n  strings for a target database, returning\n  result sets that are essentially enhanced DBAPI\n  cursors.\n* Transactions should be the norm.  With SQLAlchemy's\n  ORM, nothing goes to permanent storage until\n  commit() is called.  SQLAlchemy encourages applications\n  to create a consistent means of delineating\n  the start and end of a series of operations.\n* Never render a literal value in a SQL statement.\n  Bound parameters are used to the greatest degree\n  possible, allowing query optimizers to cache\n  query plans effectively and making SQL injection\n  attacks a non-issue.\n\nDocumentation\n-------------\n\nLatest documentation is at:\n\nhttps://www.sqlalchemy.org/docs/\n\nInstallation / Requirements\n---------------------------\n\nFull documentation for installation is at\n`Installation <https://www.sqlalchemy.org/docs/intro.html#installation>`_.\n\nGetting Help / Development / Bug reporting\n------------------------------------------\n\nPlease refer to the `SQLAlchemy Community Guide <https://www.sqlalchemy.org/support.html>`_.\n\nCode of Conduct\n---------------\n\nAbove all, SQLAlchemy places great emphasis on polite, thoughtful, and\nconstructive communication between users and developers.\nPlease see our current Code of Conduct at\n`Code of Conduct <https://www.sqlalchemy.org/codeofconduct.html>`_.\n\nLicense\n-------\n\nSQLAlchemy is distributed under the `MIT license\n<https://www.opensource.org/licenses/mit-license.php>`_.\n\n",
+    "description_content_type": "text/x-rst",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "License-File"
+    ],
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "MIT",
+    "license_files": [
+      "LICENSE",
+      "AUTHORS"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "SQLAlchemy",
+    "package_url": "https://pypi.org/project/SQLAlchemy/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/SQLAlchemy/",
+    "project_urls": {
+      "Changelog": "https://docs.sqlalchemy.org/latest/changelog/index.html",
+      "Discussions": "https://github.com/sqlalchemy/sqlalchemy/discussions",
+      "Documentation": "https://docs.sqlalchemy.org",
+      "Homepage": "https://www.sqlalchemy.org",
+      "Issue Tracker": "https://github.com/sqlalchemy/sqlalchemy/issues",
+      "Source Code": "https://github.com/sqlalchemy/sqlalchemy"
+    },
+    "provides_extra": [
+      "asyncio",
+      "mypy",
+      "mssql",
+      "mssql-pymssql",
+      "mssql-pyodbc",
+      "mssql-python",
+      "mysql",
+      "mysql-connector",
+      "mariadb-connector",
+      "oracle",
+      "oracle-cxoracle",
+      "oracle-oracledb",
+      "postgresql",
+      "postgresql-pg8000",
+      "postgresql-asyncpg",
+      "postgresql-psycopg2binary",
+      "postgresql-psycopg2cffi",
+      "postgresql-psycopg",
+      "postgresql-psycopgbinary",
+      "pymysql",
+      "cymysql",
+      "aiomysql",
+      "aioodbc",
+      "asyncmy",
+      "aiosqlite",
+      "sqlcipher"
+    ],
+    "release_url": "https://pypi.org/project/SQLAlchemy/2.1.9/",
+    "requires_dist": [
+      "typing-extensions>=4.6.0",
+      "greenlet>=1; extra == \"asyncio\"",
+      "mypy>=2.4; extra == \"mypy\"",
+      "types-greenlet>=2; extra == \"mypy\"",
+      "pyodbc; extra == \"mssql\"",
+      "pymssql; extra == \"mssql-pymssql\"",
+      "pyodbc; extra == \"mssql-pyodbc\"",
+      "mssql-python>=1.9.0; extra == \"mssql-python\"",
+      "mysqlclient>=1.4.0; extra == \"mysql\"",
+      "mysql-connector-python; extra == \"mysql-connector\"",
+      "mariadb!=1.1.10,!=1.1.2,!=1.1.5,>=1.0.1; extra == \"mariadb-connector\"",
+      "oracledb>=2.0.1; extra == \"oracle\"",
+      "cx_oracle>=8; extra == \"oracle-cxoracle\"",
+      "oracledb>=2.0.1; extra == \"oracle-oracledb\"",
+      "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql\"",
+      "pg8000>=1.29.3; extra == \"postgresql-pg8000\"",
+      "sqlalchemy[asyncio]; extra == \"postgresql-asyncpg\"",
+      "asyncpg; extra == \"postgresql-asyncpg\"",
+      "psycopg2-binary; extra == \"postgresql-psycopg2binary\"",
+      "psycopg2cffi; extra == \"postgresql-psycopg2cffi\"",
+      "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql-psycopg\"",
+      "psycopg[binary]!=3.1.15,>=3.0.7; extra == \"postgresql-psycopgbinary\"",
+      "pymysql; extra == \"pymysql\"",
+      "cymysql; extra == \"cymysql\"",
+      "sqlalchemy[asyncio]; extra == \"aiomysql\"",
+      "aiomysql; extra == \"aiomysql\"",
+      "sqlalchemy[asyncio]; extra == \"aioodbc\"",
+      "aioodbc; extra == \"aioodbc\"",
+      "sqlalchemy[asyncio]; extra == \"asyncmy\"",
+      "asyncmy>=0.2.12; extra == \"asyncmy\"",
+      "sqlalchemy[asyncio]; extra == \"aiosqlite\"",
+      "aiosqlite; extra == \"aiosqlite\"",
+      "sqlcipher3_binary; extra == \"sqlcipher\""
+    ],
+    "requires_python": ">=3.11",
+    "summary": "Database Abstraction Library",
+    "version": "2.1.9",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 43754106,
+  "ownership": {
+    "organization": "sqlalchemy",
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "CaselIT"
+      },
+      {
+        "role": "Owner",
+        "user": "zzzeek"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "0260d2ed8b06698132925c40b48dbe41c786106f109714868dd7b8e7c47d8785",
+        "md5": "9749c5023afb8453cc196492445a0c10",
+        "sha256": "ed8ac76df0b6a03a9ac76dadc0d242eb47774d2f27458b35ac6a3597886177ac"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "9749c5023afb8453cc196492445a0c10",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 2481372,
+      "upload_time": "2026-11-16T21:16:36",
+      "upload_time_iso_8601": "2026-11-16T21:16:36.647765Z",
+      "url": "https://files.pythonhosted.org/packages/02/60/d2ed8b06698132925c40b48dbe41c786106f109714868dd7b8e7c47d8785/sqlalchemy-2.1.9-cp311-cp311-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "e820b4ef5720785211c8a9f5d112dcc58d15e1691906c11877453283544f0378",
+        "md5": "f81a6345b4a8a2e486979f1b85c3f33c",
+        "sha256": "ca4819ce57c6f520026ef603c954e13f34cc029c17a6bae9b4d01154535ccb2d"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "f81a6345b4a8a2e486979f1b85c3f33c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 4656037,
+      "upload_time": "2026-11-16T21:13:39",
+      "upload_time_iso_8601": "2026-11-16T21:13:39.882828Z",
+      "url": "https://files.pythonhosted.org/packages/e8/20/b4ef5720785211c8a9f5d112dcc58d15e1691906c11877453283544f0378/sqlalchemy-2.1.9-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "a7fb0811345b81af424d7b3a3bb1f4129dd68494b37b74bb7d51f1386e2c95f7",
+        "md5": "086ddbef0e88467d5b1cf34e6b25b56b",
+        "sha256": "3a24b459e52b3ac138f6a05e99a4bd0589443a1ae18041a59c1cfdee12134a2b"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "086ddbef0e88467d5b1cf34e6b25b56b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 4679570,
+      "upload_time": "2026-11-16T21:32:05",
+      "upload_time_iso_8601": "2026-11-16T21:32:05.384670Z",
+      "url": "https://files.pythonhosted.org/packages/a7/fb/0811345b81af424d7b3a3bb1f4129dd68494b37b74bb7d51f1386e2c95f7/sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "c6a4f8564deb5d3373aa0bd786ffe5639bae6591edaa4c805f61beed603675d8",
+        "md5": "0203058c81be2058eed567ba30305b97",
+        "sha256": "f5e3be1ad5277ce9215e32b235271a97970b449f30277851c20a5a7cdea23ff7"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "0203058c81be2058eed567ba30305b97",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 4407070,
+      "upload_time": "2026-11-16T21:47:57",
+      "upload_time_iso_8601": "2026-11-16T21:47:57.805681Z",
+      "url": "https://files.pythonhosted.org/packages/c6/a4/f8564deb5d3373aa0bd786ffe5639bae6591edaa4c805f61beed603675d8/sqlalchemy-2.1.9-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "332af08efc3cfb42fa5fca31a9def053afaf0be18032a851af17cc2f8e4cf3b6",
+        "md5": "4078ba2edb733018fe1753879ee7b6f9",
+        "sha256": "1329560cc12ce4f345aa0e925df1bf0bc4a521a34f20f97cf9ec732f12b62bef"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "4078ba2edb733018fe1753879ee7b6f9",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 4594451,
+      "upload_time": "2026-11-16T21:13:42",
+      "upload_time_iso_8601": "2026-11-16T21:13:42.007849Z",
+      "url": "https://files.pythonhosted.org/packages/33/2a/f08efc3cfb42fa5fca31a9def053afaf0be18032a851af17cc2f8e4cf3b6/sqlalchemy-2.1.9-cp311-cp311-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "54880d475d0f2b9609c59604b2ba6016c3883439e038fa5d40795518dd45bbfc",
+        "md5": "7ecd260ecbc3f086b2e7d1825860ee5b",
+        "sha256": "7d87e6efad46a57f8fc38866dda15e5696565cf8aa4f7d2fbff5a19856923e4d"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "7ecd260ecbc3f086b2e7d1825860ee5b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 4403653,
+      "upload_time": "2026-11-16T21:47:59",
+      "upload_time_iso_8601": "2026-11-16T21:47:59.779992Z",
+      "url": "https://files.pythonhosted.org/packages/54/88/0d475d0f2b9609c59604b2ba6016c3883439e038fa5d40795518dd45bbfc/sqlalchemy-2.1.9-cp311-cp311-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "34b4c90a1048c3f70ef96b37e4939b72241367c50acdeb149275511a59b0a094",
+        "md5": "031431ca4106181b35c54252ee33cf05",
+        "sha256": "9322b7e32ed3151031f28e5cdbc562d0daa947cec84fc4ecbbdee7d27ca2d906"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "031431ca4106181b35c54252ee33cf05",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 4649661,
+      "upload_time": "2026-11-16T21:32:07",
+      "upload_time_iso_8601": "2026-11-16T21:32:07.458883Z",
+      "url": "https://files.pythonhosted.org/packages/34/b4/c90a1048c3f70ef96b37e4939b72241367c50acdeb149275511a59b0a094/sqlalchemy-2.1.9-cp311-cp311-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "cf1d41126a38616168da0ee30dbd5b373090a469bb6d03063ed18256f44bfa1e",
+        "md5": "2ac6cdb152028e5edfc3d48b730657c9",
+        "sha256": "0b44f50bd32fac29e12fce362f37a8b7e8f1e4d0dea02dcc837f00b5238ef5fc"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-win32.whl",
+      "has_sig": false,
+      "md5_digest": "2ac6cdb152028e5edfc3d48b730657c9",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 2397524,
+      "upload_time": "2026-11-16T21:18:15",
+      "upload_time_iso_8601": "2026-11-16T21:18:15.517691Z",
+      "url": "https://files.pythonhosted.org/packages/cf/1d/41126a38616168da0ee30dbd5b373090a469bb6d03063ed18256f44bfa1e/sqlalchemy-2.1.9-cp311-cp311-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "2fe6374b4cac312e7165511e21b387de4fa728e7e5db540175df74f62196de7c",
+        "md5": "21bbf8ea826c5d34554f6889646dadc7",
+        "sha256": "a5e474bbfdf98c01e17e625954759f6237f0394af18bae7c0bc742151aca507a"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "21bbf8ea826c5d34554f6889646dadc7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 2448299,
+      "upload_time": "2026-11-16T21:18:17",
+      "upload_time_iso_8601": "2026-11-16T21:18:17.256560Z",
+      "url": "https://files.pythonhosted.org/packages/2f/e6/374b4cac312e7165511e21b387de4fa728e7e5db540175df74f62196de7c/sqlalchemy-2.1.9-cp311-cp311-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "9cf031c30192083c317b252c341643fb7ee2a857c550bb86191ff646cd5c534f",
+        "md5": "32ac571aad465598f27738527feaa893",
+        "sha256": "0c133621f738fb04bb9ce4f019c9626d61dfd29c8c54af23259bc3e54802dfd3"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp311-cp311-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "32ac571aad465598f27738527feaa893",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 2414458,
+      "upload_time": "2026-11-16T21:53:34",
+      "upload_time_iso_8601": "2026-11-16T21:53:34.107517Z",
+      "url": "https://files.pythonhosted.org/packages/9c/f0/31c30192083c317b252c341643fb7ee2a857c550bb86191ff646cd5c534f/sqlalchemy-2.1.9-cp311-cp311-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "099fb737dd4d32244ceb00d9e37faba481a6c3901a74e62db9d50c146cf809a0",
+        "md5": "c1b72732e8d66a96ce725c42ad0962f7",
+        "sha256": "b142698c27f862694f0d37c17d7e90064f3bbc7606185ce30e58bf347c356fb8"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "c1b72732e8d66a96ce725c42ad0962f7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 2484722,
+      "upload_time": "2026-11-16T21:16:38",
+      "upload_time_iso_8601": "2026-11-16T21:16:38.251407Z",
+      "url": "https://files.pythonhosted.org/packages/09/9f/b737dd4d32244ceb00d9e37faba481a6c3901a74e62db9d50c146cf809a0/sqlalchemy-2.1.9-cp312-cp312-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "e5d358f7ef0df1e15b2aa6d49df3059c77761cf67e9d2ded693096ac5906fd7e",
+        "md5": "681f180745c307fa8a559804b234ba27",
+        "sha256": "43f06bc438916c29b1eb7b16b4041a4112fb6b88dd90489b48aff5126ecd2fcf"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "681f180745c307fa8a559804b234ba27",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 4700635,
+      "upload_time": "2026-11-16T21:13:44",
+      "upload_time_iso_8601": "2026-11-16T21:13:44.174157Z",
+      "url": "https://files.pythonhosted.org/packages/e5/d3/58f7ef0df1e15b2aa6d49df3059c77761cf67e9d2ded693096ac5906fd7e/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "6d8783ee27f8d47ad9b4aacc2cde7bdcd80115f6aba5d1b3c51b7bce9ff099c3",
+        "md5": "b9decaedd0830492b159bde6e6e842dd",
+        "sha256": "fcff5267a11d865efaff9ffc37ba3c8eab775bb4f4880a957c13dd7e63df5469"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "b9decaedd0830492b159bde6e6e842dd",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 4747542,
+      "upload_time": "2026-11-16T21:32:09",
+      "upload_time_iso_8601": "2026-11-16T21:32:09.062048Z",
+      "url": "https://files.pythonhosted.org/packages/6d/87/83ee27f8d47ad9b4aacc2cde7bdcd80115f6aba5d1b3c51b7bce9ff099c3/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "81ffaeefb7f40a84283e476b0168dd867912a85fcb3b604c1c7a3a7ef96f11d8",
+        "md5": "5f53eb05a4337b09ce68178e813ea39f",
+        "sha256": "1067003a2ae897c38600a54cb0ed9672780705c96d2002599844c782a87388f9"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "5f53eb05a4337b09ce68178e813ea39f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 4400182,
+      "upload_time": "2026-11-16T21:48:02",
+      "upload_time_iso_8601": "2026-11-16T21:48:02.112855Z",
+      "url": "https://files.pythonhosted.org/packages/81/ff/aeefb7f40a84283e476b0168dd867912a85fcb3b604c1c7a3a7ef96f11d8/sqlalchemy-2.1.9-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "19dd3e7e40b7a1256dc0c66a3c4dd33531dd7fd66dd9cc88e4484d36e557daf1",
+        "md5": "557d4a4808a02a904acb79b263f182e8",
+        "sha256": "3df67abfb222f9865fe529b987458e4cc20f546dab8f0110db22ca7782538ce4"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "557d4a4808a02a904acb79b263f182e8",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 4623683,
+      "upload_time": "2026-11-16T21:13:45",
+      "upload_time_iso_8601": "2026-11-16T21:13:45.870702Z",
+      "url": "https://files.pythonhosted.org/packages/19/dd/3e7e40b7a1256dc0c66a3c4dd33531dd7fd66dd9cc88e4484d36e557daf1/sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "6092ddabea780837f6291189327c1e3f1a5157b9223f49bb4ca45c3d15318428",
+        "md5": "8e8e32e6e48a5b802c277497cdcac5e7",
+        "sha256": "c752098e3c5d8b452628dd87868d4232ac2e1eb893d413a3dcb951dfc44e43c7"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "8e8e32e6e48a5b802c277497cdcac5e7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 4392245,
+      "upload_time": "2026-11-16T21:48:03",
+      "upload_time_iso_8601": "2026-11-16T21:48:03.902084Z",
+      "url": "https://files.pythonhosted.org/packages/60/92/ddabea780837f6291189327c1e3f1a5157b9223f49bb4ca45c3d15318428/sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "8bd97109d63dd62d0a7d6862884cee969897af0989a53e0504cd092e9b4d8d1b",
+        "md5": "4b8c8700b0a5a6f9c3bdca5f756a9bab",
+        "sha256": "3c05f8823fa9e1d09f8c3751adb26c830b3416726210a0e9242b6638c2bdd3dd"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "4b8c8700b0a5a6f9c3bdca5f756a9bab",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 4694961,
+      "upload_time": "2026-11-16T21:32:11",
+      "upload_time_iso_8601": "2026-11-16T21:32:11.699991Z",
+      "url": "https://files.pythonhosted.org/packages/8b/d9/7109d63dd62d0a7d6862884cee969897af0989a53e0504cd092e9b4d8d1b/sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "9b001cfdf09244a04e1adc678a698221fce7f62547407075beb2cad6b80a1ae4",
+        "md5": "3095b67c7e85ef1b975a9657f91c35b9",
+        "sha256": "5ce2535f442a5aa018c3be5a5dc7521d4a23f712e0caba17b621339901771042"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-win32.whl",
+      "has_sig": false,
+      "md5_digest": "3095b67c7e85ef1b975a9657f91c35b9",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 2394795,
+      "upload_time": "2026-11-16T21:18:19",
+      "upload_time_iso_8601": "2026-11-16T21:18:19.160808Z",
+      "url": "https://files.pythonhosted.org/packages/9b/00/1cfdf09244a04e1adc678a698221fce7f62547407075beb2cad6b80a1ae4/sqlalchemy-2.1.9-cp312-cp312-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "56cf5aeba3a21cd38c3395b1f1b5a8d09f4facffc0e039d599a12d191950f693",
+        "md5": "06b8b6e1d03681918bc9eda83f29e43b",
+        "sha256": "c75ef03c2ad895480748a081a968314e5e6f1f6a48b3cc65c6d664fdfc5110e8"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "06b8b6e1d03681918bc9eda83f29e43b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 2447652,
+      "upload_time": "2026-11-16T21:18:20",
+      "upload_time_iso_8601": "2026-11-16T21:18:20.572446Z",
+      "url": "https://files.pythonhosted.org/packages/56/cf/5aeba3a21cd38c3395b1f1b5a8d09f4facffc0e039d599a12d191950f693/sqlalchemy-2.1.9-cp312-cp312-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "7ed3aac5468e5a608d6bde10bb10884010f53d3097d1638ddbdcec0591f8517b",
+        "md5": "4088cf5f1dad6cb52709c71ac441dfc5",
+        "sha256": "ec9224840e51d03d28ec1e55a01b01b114fa44c0e113deab6d46fb39492e8523"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "4088cf5f1dad6cb52709c71ac441dfc5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 2412094,
+      "upload_time": "2026-11-16T21:53:35",
+      "upload_time_iso_8601": "2026-11-16T21:53:35.750449Z",
+      "url": "https://files.pythonhosted.org/packages/7e/d3/aac5468e5a608d6bde10bb10884010f53d3097d1638ddbdcec0591f8517b/sqlalchemy-2.1.9-cp312-cp312-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "f9c08f160f3192899ec9e7fa6f6012975db03ebfd7940e759bf337940c6fa93a",
+        "md5": "17d0b4c96ae7124d7571c4d796ed3446",
+        "sha256": "21ac08d200391224caf30d7af1ab613ec9ad3a1e0a26c31a299c7698d6a10160"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "17d0b4c96ae7124d7571c4d796ed3446",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 2478522,
+      "upload_time": "2026-11-16T21:18:48",
+      "upload_time_iso_8601": "2026-11-16T21:18:48.219820Z",
+      "url": "https://files.pythonhosted.org/packages/f9/c0/8f160f3192899ec9e7fa6f6012975db03ebfd7940e759bf337940c6fa93a/sqlalchemy-2.1.9-cp313-cp313-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "4a6560d4ed0dce6c46d834014be42d4c4925eb6d4a5e39478a5f81831890e4ac",
+        "md5": "fa48f52ac696a73464f843f9a9db1a53",
+        "sha256": "3c0b5ae779051e98a1d1b614fa8f73c973f7ce65ad6ea2411b916e304da02652"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "fa48f52ac696a73464f843f9a9db1a53",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 4625656,
+      "upload_time": "2026-11-16T21:14:05",
+      "upload_time_iso_8601": "2026-11-16T21:14:05.454371Z",
+      "url": "https://files.pythonhosted.org/packages/4a/65/60d4ed0dce6c46d834014be42d4c4925eb6d4a5e39478a5f81831890e4ac/sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "8acc7fef310685d7d02637d838b410cb116d0748ad1b2ec545f8a6e94838cc9a",
+        "md5": "b24c77cdada448d53cb7e963b108193b",
+        "sha256": "15fb00f016b72e4e89bff3cd3b71f95012882aa5493c6c8c92a46d40714fa0dc"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "b24c77cdada448d53cb7e963b108193b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 4678129,
+      "upload_time": "2026-11-16T21:28:08",
+      "upload_time_iso_8601": "2026-11-16T21:28:08.586018Z",
+      "url": "https://files.pythonhosted.org/packages/8a/cc/7fef310685d7d02637d838b410cb116d0748ad1b2ec545f8a6e94838cc9a/sqlalchemy-2.1.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "5b87e3d0679fdbb1f960b8053beb511ebe8cf2e578df423abed8aeb9f888a28b",
+        "md5": "9e28415e95be6213d35c81a3cfbe075c",
+        "sha256": "ad7eab72de4b3b6d5b87beb532e28e0fa8272069cb71d68eb43a633c52da76f2"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "9e28415e95be6213d35c81a3cfbe075c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 4339382,
+      "upload_time": "2026-11-16T21:48:49",
+      "upload_time_iso_8601": "2026-11-16T21:48:49.831615Z",
+      "url": "https://files.pythonhosted.org/packages/5b/87/e3d0679fdbb1f960b8053beb511ebe8cf2e578df423abed8aeb9f888a28b/sqlalchemy-2.1.9-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "e28d358cc124648f50ac8132ad878ee4b49c89f12af90d2048ddff217f56a508",
+        "md5": "0ca4bab377cf64bf2bbcaf96fefde677",
+        "sha256": "35c888a3a48addf18475966c06695cf93ae921e5cbf7444cac6fb7f96d86fb9f"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "0ca4bab377cf64bf2bbcaf96fefde677",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 4547968,
+      "upload_time": "2026-11-16T21:14:08",
+      "upload_time_iso_8601": "2026-11-16T21:14:08.008127Z",
+      "url": "https://files.pythonhosted.org/packages/e2/8d/358cc124648f50ac8132ad878ee4b49c89f12af90d2048ddff217f56a508/sqlalchemy-2.1.9-cp313-cp313-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "ee61b1a66c6d544b7def69f959270ded3ad262999324ecccde8760cb6afdc9b3",
+        "md5": "05df71dd017354e0ddcd3be4315d0933",
+        "sha256": "65db26ed0e2b33b2ffdee9ddee217ce909b172f8a2b93d7c4eaa99f7460886b3"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "05df71dd017354e0ddcd3be4315d0933",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 4340461,
+      "upload_time": "2026-11-16T21:48:51",
+      "upload_time_iso_8601": "2026-11-16T21:48:51.723490Z",
+      "url": "https://files.pythonhosted.org/packages/ee/61/b1a66c6d544b7def69f959270ded3ad262999324ecccde8760cb6afdc9b3/sqlalchemy-2.1.9-cp313-cp313-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "9c9d1a0ac4fea2bcf2c82f3594ae6e625a9c3cc07ba79ea8d1680b1e081d9c95",
+        "md5": "e519c40ade181f0c02c351d6583ef5f4",
+        "sha256": "5aaa251aacbe1e44aa8db5945e9b723df26143910864fce7a3aeb930047bd439"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "e519c40ade181f0c02c351d6583ef5f4",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 4637310,
+      "upload_time": "2026-11-16T21:28:10",
+      "upload_time_iso_8601": "2026-11-16T21:28:10.502932Z",
+      "url": "https://files.pythonhosted.org/packages/9c/9d/1a0ac4fea2bcf2c82f3594ae6e625a9c3cc07ba79ea8d1680b1e081d9c95/sqlalchemy-2.1.9-cp313-cp313-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "d4d5e35f590b7884a4080285a43edf399a022167929e2d00e44eb8480de25ca8",
+        "md5": "a6768e609d6d065b327e772ce1168fa4",
+        "sha256": "6aa5d70f1dcdeb73ef56ea8fd442f997baa4b0cd17f810c0df1d5a28ca96e257"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-win32.whl",
+      "has_sig": false,
+      "md5_digest": "a6768e609d6d065b327e772ce1168fa4",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 2391952,
+      "upload_time": "2026-11-16T21:20:54",
+      "upload_time_iso_8601": "2026-11-16T21:20:54.629962Z",
+      "url": "https://files.pythonhosted.org/packages/d4/d5/e35f590b7884a4080285a43edf399a022167929e2d00e44eb8480de25ca8/sqlalchemy-2.1.9-cp313-cp313-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "411e1b81e7d1ea49e099ac0881117ab411eab9bd3bb3d6202b54a82bd42e6e86",
+        "md5": "f1493f5ce80ad9bc0d32d77b06ef7b52",
+        "sha256": "7fa9e073eaabcd9286fd60ec587a9e0d7a2ff10136056df954c50639815785c6"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "f1493f5ce80ad9bc0d32d77b06ef7b52",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 2442705,
+      "upload_time": "2026-11-16T21:20:56",
+      "upload_time_iso_8601": "2026-11-16T21:20:56.402672Z",
+      "url": "https://files.pythonhosted.org/packages/41/1e/1b81e7d1ea49e099ac0881117ab411eab9bd3bb3d6202b54a82bd42e6e86/sqlalchemy-2.1.9-cp313-cp313-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "e8b38ac26a983eeddee6bbd29691558ca8130a044badcca7a65a53b9ac15b635",
+        "md5": "f826339a45afbdff196be0ceb0799e86",
+        "sha256": "c3f64ba66781c76c22e092188ac138a25b046ddf55bb5bd341722bb5e787f8cd"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp313-cp313-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "f826339a45afbdff196be0ceb0799e86",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 2406260,
+      "upload_time": "2026-11-16T21:53:37",
+      "upload_time_iso_8601": "2026-11-16T21:53:37.374291Z",
+      "url": "https://files.pythonhosted.org/packages/e8/b3/8ac26a983eeddee6bbd29691558ca8130a044badcca7a65a53b9ac15b635/sqlalchemy-2.1.9-cp313-cp313-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "ebeccc5c0dfbf6a0f1bce9bdd5be0d95a99da02b7ebc77c67ba802400ef80b65",
+        "md5": "b7edc903e0d9a592c4e35be30b4f7c46",
+        "sha256": "aa5497a470a3e10b2e1fadf6813bd8edabfaff14a64b03244585927f3f9fcd03"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "b7edc903e0d9a592c4e35be30b4f7c46",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2481663,
+      "upload_time": "2026-11-16T21:18:49",
+      "upload_time_iso_8601": "2026-11-16T21:18:49.826529Z",
+      "url": "https://files.pythonhosted.org/packages/eb/ec/cc5c0dfbf6a0f1bce9bdd5be0d95a99da02b7ebc77c67ba802400ef80b65/sqlalchemy-2.1.9-cp314-cp314-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "89820f52c345c09759cafe92bdcde90d9c2c0cc9aaa7358bead0f8d7493f7bb6",
+        "md5": "b6191b5bf6c92f8ef90ca2d30fbf66a5",
+        "sha256": "291a98eda626118253d325019f8b48f9ffbee91c7028fb76604da434bb1a7fae"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "b6191b5bf6c92f8ef90ca2d30fbf66a5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4617748,
+      "upload_time": "2026-11-16T21:14:10",
+      "upload_time_iso_8601": "2026-11-16T21:14:10.447826Z",
+      "url": "https://files.pythonhosted.org/packages/89/82/0f52c345c09759cafe92bdcde90d9c2c0cc9aaa7358bead0f8d7493f7bb6/sqlalchemy-2.1.9-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "2913dbb9d0aef7de6518f0b8b2de7850d3acec5b29693267a8d7596a4b0ecdb1",
+        "md5": "1ceaddba40b1804a2df7d1679c57e9b0",
+        "sha256": "0b6a25e87f313154e639632fdee02311c9b855ea957dc1a2c9e91ef1bd9b96cd"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "1ceaddba40b1804a2df7d1679c57e9b0",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4648176,
+      "upload_time": "2026-11-16T21:28:12",
+      "upload_time_iso_8601": "2026-11-16T21:28:12.285441Z",
+      "url": "https://files.pythonhosted.org/packages/29/13/dbb9d0aef7de6518f0b8b2de7850d3acec5b29693267a8d7596a4b0ecdb1/sqlalchemy-2.1.9-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "a2c0d456846169f907e4fb28035e7dc59aee98d3470a2fa5104b496e83ac2147",
+        "md5": "edb54dc5af72d14fee122627391fdb0f",
+        "sha256": "1c25b817d2a71a21467c6a14bcf8f875a680e7a5a040a82f732e19571db74e20"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "edb54dc5af72d14fee122627391fdb0f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4339751,
+      "upload_time": "2026-11-16T21:48:53",
+      "upload_time_iso_8601": "2026-11-16T21:48:53.387352Z",
+      "url": "https://files.pythonhosted.org/packages/a2/c0/d456846169f907e4fb28035e7dc59aee98d3470a2fa5104b496e83ac2147/sqlalchemy-2.1.9-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "32929a558fcd91a0d90e11410548e465e52aea00bc9ee39c14a27e52a8e5a93c",
+        "md5": "9c8df59b950c3d5531361be9c8d556d7",
+        "sha256": "3196a027c0505f6069966169c436ec98b0f26263df394086ce30481de02ad166"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "9c8df59b950c3d5531361be9c8d556d7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4547456,
+      "upload_time": "2026-11-16T21:14:12",
+      "upload_time_iso_8601": "2026-11-16T21:14:12.750984Z",
+      "url": "https://files.pythonhosted.org/packages/32/92/9a558fcd91a0d90e11410548e465e52aea00bc9ee39c14a27e52a8e5a93c/sqlalchemy-2.1.9-cp314-cp314-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "3f30578bb4fb7d8470c703532474a84ab5125253fc9fcf4a8c5615019c91edb5",
+        "md5": "1af2639ae25e507b9fc8f0f63121ccdc",
+        "sha256": "33f72d808b15daca5c236911559220e2a7fa31327a549bc31888ccb9a6761c4c"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "1af2639ae25e507b9fc8f0f63121ccdc",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4340097,
+      "upload_time": "2026-11-16T21:48:55",
+      "upload_time_iso_8601": "2026-11-16T21:48:55.078590Z",
+      "url": "https://files.pythonhosted.org/packages/3f/30/578bb4fb7d8470c703532474a84ab5125253fc9fcf4a8c5615019c91edb5/sqlalchemy-2.1.9-cp314-cp314-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "6b3cfa3aa685b2dced362663eb69dc25a79e69f3ef574e5e9362290c70bbe4b4",
+        "md5": "96d8a4800996b563bf3167ebdbfb903e",
+        "sha256": "41d80583158f9322003269660181196f08d357dca5fd160bc75898e16e5cf930"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "96d8a4800996b563bf3167ebdbfb903e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4608933,
+      "upload_time": "2026-11-16T21:28:14",
+      "upload_time_iso_8601": "2026-11-16T21:28:14.061943Z",
+      "url": "https://files.pythonhosted.org/packages/6b/3c/fa3aa685b2dced362663eb69dc25a79e69f3ef574e5e9362290c70bbe4b4/sqlalchemy-2.1.9-cp314-cp314-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "8d5baf7995f8344f439e0c50ad607bd281be13fed674a0a19c734b30a36cfd1b",
+        "md5": "402819357766f84fc71ba984e12506c8",
+        "sha256": "f54e630683df1548cadbd764ed0ba3bc0b7818ee90c1eca1c988dba4113fb33d"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "402819357766f84fc71ba984e12506c8",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2521455,
+      "upload_time": "2026-11-16T21:22:26",
+      "upload_time_iso_8601": "2026-11-16T21:22:26.661948Z",
+      "url": "https://files.pythonhosted.org/packages/8d/5b/af7995f8344f439e0c50ad607bd281be13fed674a0a19c734b30a36cfd1b/sqlalchemy-2.1.9-cp314-cp314t-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "fcba8738c5704d63899da8deac1d51783be4ca83ac24e4b5e142720fe358c9f3",
+        "md5": "cd7ea38d9ea0f2ed919a57f0c854244d",
+        "sha256": "28c86f96f35b456c5e011797b727e7c42a4b862c8e14f9d2666638afb3a450b8"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "cd7ea38d9ea0f2ed919a57f0c854244d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4956868,
+      "upload_time": "2026-11-16T21:20:59",
+      "upload_time_iso_8601": "2026-11-16T21:20:59.082974Z",
+      "url": "https://files.pythonhosted.org/packages/fc/ba/8738c5704d63899da8deac1d51783be4ca83ac24e4b5e142720fe358c9f3/sqlalchemy-2.1.9-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "c83daa5de643dca943322f49e50d57434fb68211d5b990844f7a649d769d436e",
+        "md5": "46a2346448aca8de2b0a874ab7ebeb97",
+        "sha256": "f0d2193cd3e9ce0d28671ad00474bb2a6d30afa37578f90670e64ffe67726c12"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "46a2346448aca8de2b0a874ab7ebeb97",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4868587,
+      "upload_time": "2026-11-16T21:22:33",
+      "upload_time_iso_8601": "2026-11-16T21:22:33.974052Z",
+      "url": "https://files.pythonhosted.org/packages/c8/3d/aa5de643dca943322f49e50d57434fb68211d5b990844f7a649d769d436e/sqlalchemy-2.1.9-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "966f975f72005cc000d7be36cddf659a89d5288bfc5956e4c9a5e3237555a0ac",
+        "md5": "92c74ad3b72eaf1f01a794dd8d8518ae",
+        "sha256": "26785148cdd107fcd247675eb04d156fc8e73a564e8000676b977ba6587e0894"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "92c74ad3b72eaf1f01a794dd8d8518ae",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4539892,
+      "upload_time": "2026-11-16T21:52:51",
+      "upload_time_iso_8601": "2026-11-16T21:52:51.888028Z",
+      "url": "https://files.pythonhosted.org/packages/96/6f/975f72005cc000d7be36cddf659a89d5288bfc5956e4c9a5e3237555a0ac/sqlalchemy-2.1.9-cp314-cp314t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "f43ee1827407ef770d60056fa55243b6c8235b11fda537e6e4b95fa33ce20883",
+        "md5": "0dbb1f284c32cfd4b021668c411c72f5",
+        "sha256": "525684729a2143c43ed5516f1e51cd434e73c5672a32112112cb9adb25fc6608"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "0dbb1f284c32cfd4b021668c411c72f5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4812811,
+      "upload_time": "2026-11-16T21:21:00",
+      "upload_time_iso_8601": "2026-11-16T21:21:00.764415Z",
+      "url": "https://files.pythonhosted.org/packages/f4/3e/e1827407ef770d60056fa55243b6c8235b11fda537e6e4b95fa33ce20883/sqlalchemy-2.1.9-cp314-cp314t-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "cc8c28366c765e133a378773ca842a7f4db5dad409abb541627be0196df83dea",
+        "md5": "311b7e9850eae00c345db7a67bf3692d",
+        "sha256": "832ef6152ce2a21ad40ed4581d90cd57defcfbc4028cede11d6509989484b173"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "311b7e9850eae00c345db7a67bf3692d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4539213,
+      "upload_time": "2026-11-16T21:52:53",
+      "upload_time_iso_8601": "2026-11-16T21:52:53.896290Z",
+      "url": "https://files.pythonhosted.org/packages/cc/8c/28366c765e133a378773ca842a7f4db5dad409abb541627be0196df83dea/sqlalchemy-2.1.9-cp314-cp314t-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "bfd0eb79ae52fac2c3c9626553a850f00e63ce600101c8a9e26a60b841f33082",
+        "md5": "60b5cd9446e82549e8836843c363934c",
+        "sha256": "fead94f45b0f7fe21fad9725a4c935722acefb3d4da175562b02fc630044e4d3"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "60b5cd9446e82549e8836843c363934c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 4806488,
+      "upload_time": "2026-11-16T21:22:36",
+      "upload_time_iso_8601": "2026-11-16T21:22:36.042357Z",
+      "url": "https://files.pythonhosted.org/packages/bf/d0/eb79ae52fac2c3c9626553a850f00e63ce600101c8a9e26a60b841f33082/sqlalchemy-2.1.9-cp314-cp314t-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "1ea896663bb519b33e77179425e93b59e12a612a0a62a4a9fc2aa0bf7489ec30",
+        "md5": "fc9b3bca56a16b1314b081d9f96ce42d",
+        "sha256": "2aa3c04ce13d0066595bcfa4fb743ae20ed9e0b6ef4d95cfd116ffd79511c54b"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-win32.whl",
+      "has_sig": false,
+      "md5_digest": "fc9b3bca56a16b1314b081d9f96ce42d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2457842,
+      "upload_time": "2026-11-16T21:19:52",
+      "upload_time_iso_8601": "2026-11-16T21:19:52.413843Z",
+      "url": "https://files.pythonhosted.org/packages/1e/a8/96663bb519b33e77179425e93b59e12a612a0a62a4a9fc2aa0bf7489ec30/sqlalchemy-2.1.9-cp314-cp314t-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "a3ef73b28a0c8aed8ed348cc1544671cd229a79e9287c9a61a55237211c6eae5",
+        "md5": "4eba28487f9bd5852ec59e560aa2f77a",
+        "sha256": "aa51a902e2ce569ab97a9462bfd9237bd4d8c266ab75a259819d17e27e93bae3"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "4eba28487f9bd5852ec59e560aa2f77a",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2526252,
+      "upload_time": "2026-11-16T21:19:54",
+      "upload_time_iso_8601": "2026-11-16T21:19:54.029182Z",
+      "url": "https://files.pythonhosted.org/packages/a3/ef/73b28a0c8aed8ed348cc1544671cd229a79e9287c9a61a55237211c6eae5/sqlalchemy-2.1.9-cp314-cp314t-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "c7ac80f5d3aca67ad7f53c911b678f901cb780fd915dec45eed80ae481f25ff8",
+        "md5": "dedc8942964bf8dfec6bb13ade97ed79",
+        "sha256": "a34db4877c03138d12488b36a5935485bfb9de618eeb75248ffcc3ee87a1509b"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314t-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "dedc8942964bf8dfec6bb13ade97ed79",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2447303,
+      "upload_time": "2026-11-16T21:53:40",
+      "upload_time_iso_8601": "2026-11-16T21:53:40.603422Z",
+      "url": "https://files.pythonhosted.org/packages/c7/ac/80f5d3aca67ad7f53c911b678f901cb780fd915dec45eed80ae481f25ff8/sqlalchemy-2.1.9-cp314-cp314t-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "e2c2a0c14e79cdbbfd02afaabe56c3445dcb94330cab88d49a1f36a318f5bba2",
+        "md5": "265f485d47a5a9a6e5c9aa683eec9e9f",
+        "sha256": "165ce424cd48f761da91aaabdb858ba523399a708f70bcce6f90e0f8209df119"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-win32.whl",
+      "has_sig": false,
+      "md5_digest": "265f485d47a5a9a6e5c9aa683eec9e9f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2398655,
+      "upload_time": "2026-11-16T21:20:58",
+      "upload_time_iso_8601": "2026-11-16T21:20:58.212126Z",
+      "url": "https://files.pythonhosted.org/packages/e2/c2/a0c14e79cdbbfd02afaabe56c3445dcb94330cab88d49a1f36a318f5bba2/sqlalchemy-2.1.9-cp314-cp314-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "f22375d736f3ece18dd459b8d123743c47d0a2e021435af8a1801f3393d5cff4",
+        "md5": "f5179a9a21cab85720f4bfa9dc47369f",
+        "sha256": "4790b72d53f7e38465d27733e33136cf63c5e68c6b3d2b231c771f4bbd0f4cef"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "f5179a9a21cab85720f4bfa9dc47369f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2450129,
+      "upload_time": "2026-11-16T21:20:59",
+      "upload_time_iso_8601": "2026-11-16T21:20:59.659552Z",
+      "url": "https://files.pythonhosted.org/packages/f2/23/75d736f3ece18dd459b8d123743c47d0a2e021435af8a1801f3393d5cff4/sqlalchemy-2.1.9-cp314-cp314-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "cce70dc10199a9828448b9b9a7fd1ce41b74ba1964f73377dea5ce80e7ad4693",
+        "md5": "fbbdfca9893eb0da44628b5158f6678a",
+        "sha256": "e285d6cf781fb70359113707d72c48bd6ed42fbd7d6bfc092d0c60c58a51ecf0"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp314-cp314-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "fbbdfca9893eb0da44628b5158f6678a",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 2417811,
+      "upload_time": "2026-11-16T21:53:39",
+      "upload_time_iso_8601": "2026-11-16T21:53:39.003253Z",
+      "url": "https://files.pythonhosted.org/packages/cc/e7/0dc10199a9828448b9b9a7fd1ce41b74ba1964f73377dea5ce80e7ad4693/sqlalchemy-2.1.9-cp314-cp314-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "632e256aaf25e298a4f8e9587a6e3e4becaae96cd23518138ba89aa8ef9cf8f5",
+        "md5": "de2e6771ec79e522fb3c063435078b24",
+        "sha256": "ccdfb9948e7636f10a8269cb38c24d89c18d86f0f453877e6982ae346c61860f"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "de2e6771ec79e522fb3c063435078b24",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2481777,
+      "upload_time": "2026-11-16T21:09:43",
+      "upload_time_iso_8601": "2026-11-16T21:09:43.444650Z",
+      "url": "https://files.pythonhosted.org/packages/63/2e/256aaf25e298a4f8e9587a6e3e4becaae96cd23518138ba89aa8ef9cf8f5/sqlalchemy-2.1.9-cp315-cp315-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "17e285a23e3cd947cddd72684b4c1a9631aaea84cf10d28ee33859049ee0d60c",
+        "md5": "5575f48efca50afac5a4ed7028ec5732",
+        "sha256": "1fe87d8319f8169b937621e21637dc3a34f69c1ad2c060088839c228ddc08455"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "5575f48efca50afac5a4ed7028ec5732",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4621604,
+      "upload_time": "2026-11-16T21:10:48",
+      "upload_time_iso_8601": "2026-11-16T21:10:48.442542Z",
+      "url": "https://files.pythonhosted.org/packages/17/e2/85a23e3cd947cddd72684b4c1a9631aaea84cf10d28ee33859049ee0d60c/sqlalchemy-2.1.9-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "f88957958f2499b0c838c7a7423c42ac0370bb26e63c907a8ed01b11d5bae7d2",
+        "md5": "f87a57e637dd0b497858a65e9adfbee5",
+        "sha256": "cc6abcaa02c3efcd369ef33dc6e05a1c028338beda0af96f6ef776faa0fd06bb"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "f87a57e637dd0b497858a65e9adfbee5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4657822,
+      "upload_time": "2026-11-16T21:24:03",
+      "upload_time_iso_8601": "2026-11-16T21:24:03.880137Z",
+      "url": "https://files.pythonhosted.org/packages/f8/89/57958f2499b0c838c7a7423c42ac0370bb26e63c907a8ed01b11d5bae7d2/sqlalchemy-2.1.9-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "c21410e59b25ad1afe0e832cf732649102e50c2bc0c0619eb4635ed6f35e1e34",
+        "md5": "4374c3d970141b71c1a3a4bce6afac22",
+        "sha256": "2a88a1084e7968ad4abc7feba09258ff3eeb3e8f67cc79d2a06103afaa39554b"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "4374c3d970141b71c1a3a4bce6afac22",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4360306,
+      "upload_time": "2026-11-16T21:27:11",
+      "upload_time_iso_8601": "2026-11-16T21:27:11.086281Z",
+      "url": "https://files.pythonhosted.org/packages/c2/14/10e59b25ad1afe0e832cf732649102e50c2bc0c0619eb4635ed6f35e1e34/sqlalchemy-2.1.9-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "e30c8ee8884021e4b832bf8fb7f07ef9ab52ee37cfafe42838c2b18f0aa525bd",
+        "md5": "d06fda76dfc55da3e64866d7ba034dd4",
+        "sha256": "dd84494baba79f6689cb413b0e6b2251dcc33fa1e0ad1ccc896078009929e525"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "d06fda76dfc55da3e64866d7ba034dd4",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4549841,
+      "upload_time": "2026-11-16T21:10:50",
+      "upload_time_iso_8601": "2026-11-16T21:10:50.402933Z",
+      "url": "https://files.pythonhosted.org/packages/e3/0c/8ee8884021e4b832bf8fb7f07ef9ab52ee37cfafe42838c2b18f0aa525bd/sqlalchemy-2.1.9-cp315-cp315-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "ee8599e6c18940f9f30c5841decb13b491803b3d1350b25fac7ffa5788aa839e",
+        "md5": "5cf492323514e7a764ca7fa981d8f1ff",
+        "sha256": "2fa4d3726e4e72706d93b137637fbdc43f868e938cbcb36c338d2c97ea0dc106"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "5cf492323514e7a764ca7fa981d8f1ff",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4360137,
+      "upload_time": "2026-11-16T21:27:13",
+      "upload_time_iso_8601": "2026-11-16T21:27:13.015185Z",
+      "url": "https://files.pythonhosted.org/packages/ee/85/99e6c18940f9f30c5841decb13b491803b3d1350b25fac7ffa5788aa839e/sqlalchemy-2.1.9-cp315-cp315-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "28a0b597dbb2c3ac4ea01947058e6aea7d59fe1a8229a589e1f15011068a76a4",
+        "md5": "eef4b0f008292e64500ff6f753e583e8",
+        "sha256": "150ddf9a2a54cae9f3d44b32b8cbe5c2bcbf32b34a9f421c1a2a5c08242c4d1f"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "eef4b0f008292e64500ff6f753e583e8",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4617793,
+      "upload_time": "2026-11-16T21:24:06",
+      "upload_time_iso_8601": "2026-11-16T21:24:06.165915Z",
+      "url": "https://files.pythonhosted.org/packages/28/a0/b597dbb2c3ac4ea01947058e6aea7d59fe1a8229a589e1f15011068a76a4/sqlalchemy-2.1.9-cp315-cp315-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "418bf07f717173f912d4b32853f968aae9ec9bad1afae65eb06e450de73a5521",
+        "md5": "bf6a3ab59fa153f32a8f9b9806d95f59",
+        "sha256": "941a86634943cd820b0bf90ba9a0556d62993a2a7f3b446bca2c6afba27471ca"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "bf6a3ab59fa153f32a8f9b9806d95f59",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2517400,
+      "upload_time": "2026-11-16T21:22:28",
+      "upload_time_iso_8601": "2026-11-16T21:22:28.792318Z",
+      "url": "https://files.pythonhosted.org/packages/41/8b/f07f717173f912d4b32853f968aae9ec9bad1afae65eb06e450de73a5521/sqlalchemy-2.1.9-cp315-cp315t-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "b11a02533fd70afa99d2be11a356abf81beb21f931c7a89418751e4298f7afba",
+        "md5": "4333783b5a4c2ef70e774762f036d784",
+        "sha256": "d31cdf9e0b6d4c5cb2ed30131c85be50ec1a74143e4fdeb4f961ffdf64d5b483"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "4333783b5a4c2ef70e774762f036d784",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4931153,
+      "upload_time": "2026-11-16T21:21:02",
+      "upload_time_iso_8601": "2026-11-16T21:21:02.659404Z",
+      "url": "https://files.pythonhosted.org/packages/b1/1a/02533fd70afa99d2be11a356abf81beb21f931c7a89418751e4298f7afba/sqlalchemy-2.1.9-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "5aa223e9b80d02e2c98460dd788b6a53a6f5f1e3360b7c704ea82ec51358e96b",
+        "md5": "5cbdd03b95994cb4a405b17a0cc548cd",
+        "sha256": "5d49ca5a67876b07551ea7aed7d20ef1af424cfc53edefa488c130605d586ba9"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "5cbdd03b95994cb4a405b17a0cc548cd",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4880020,
+      "upload_time": "2026-11-16T21:22:37",
+      "upload_time_iso_8601": "2026-11-16T21:22:37.700552Z",
+      "url": "https://files.pythonhosted.org/packages/5a/a2/23e9b80d02e2c98460dd788b6a53a6f5f1e3360b7c704ea82ec51358e96b/sqlalchemy-2.1.9-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "6db45c819af14a623dabedebf3af05801a5b80d9f1a49c896cd1e220fb56db86",
+        "md5": "3dea6633aad7d36f2a4acec687c14ff5",
+        "sha256": "fa03eb713c7a67a09d4c53f0ce3acaf6452b6fd3e9358014045082bbb120400f"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "3dea6633aad7d36f2a4acec687c14ff5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4528682,
+      "upload_time": "2026-11-16T21:52:55",
+      "upload_time_iso_8601": "2026-11-16T21:52:55.686209Z",
+      "url": "https://files.pythonhosted.org/packages/6d/b4/5c819af14a623dabedebf3af05801a5b80d9f1a49c896cd1e220fb56db86/sqlalchemy-2.1.9-cp315-cp315t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "cf0631ea2cdd0c57ed9473152d9fe1049c7846f1e1f4db490c8347bf894ccc25",
+        "md5": "28b2cd8bd6fdf959689d499129f0529d",
+        "sha256": "0970970fe6bc64e1718d85acf45a32728e5d33817de4c89a8bf6d5b3a3fa4f4d"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "28b2cd8bd6fdf959689d499129f0529d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4785610,
+      "upload_time": "2026-11-16T21:21:04",
+      "upload_time_iso_8601": "2026-11-16T21:21:04.159632Z",
+      "url": "https://files.pythonhosted.org/packages/cf/06/31ea2cdd0c57ed9473152d9fe1049c7846f1e1f4db490c8347bf894ccc25/sqlalchemy-2.1.9-cp315-cp315t-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "6d7717406a9f370876382c80d12f913fbd90bc2c329cc1be8bdcc775d8f8162b",
+        "md5": "aa4c5f4f7f22ba59bd13bf3580289afb",
+        "sha256": "7dcbcdb1e478b9483c0bfa37d45ddd458f2f8ecc01e42e8822912e6830bfbe73"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-musllinux_1_2_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "aa4c5f4f7f22ba59bd13bf3580289afb",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4528255,
+      "upload_time": "2026-11-16T21:52:57",
+      "upload_time_iso_8601": "2026-11-16T21:52:57.988168Z",
+      "url": "https://files.pythonhosted.org/packages/6d/77/17406a9f370876382c80d12f913fbd90bc2c329cc1be8bdcc775d8f8162b/sqlalchemy-2.1.9-cp315-cp315t-musllinux_1_2_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "5d6db2ea989d03a54cac765568efc8e2722e95c41e64e9db6d530b4daded0af5",
+        "md5": "ffb91400587bbe154f49a0a4958020e9",
+        "sha256": "31b560adf8163528d6400ddb41ad5437315dae024fdb164e2a9fc19f5291f74f"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "ffb91400587bbe154f49a0a4958020e9",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 4808125,
+      "upload_time": "2026-11-16T21:22:39",
+      "upload_time_iso_8601": "2026-11-16T21:22:39.541092Z",
+      "url": "https://files.pythonhosted.org/packages/5d/6d/b2ea989d03a54cac765568efc8e2722e95c41e64e9db6d530b4daded0af5/sqlalchemy-2.1.9-cp315-cp315t-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "6e5766080dd06ecd957dbddb1d9198e9e3af13770133377a87dcaa16cd922800",
+        "md5": "04932f9a688a764ed3a21c845b00782d",
+        "sha256": "a6f231831edf7d51b22187078c161c853fbb07e89886c7de8f2e1c2ef83c80e9"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-win32.whl",
+      "has_sig": false,
+      "md5_digest": "04932f9a688a764ed3a21c845b00782d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2454707,
+      "upload_time": "2026-11-16T21:19:55",
+      "upload_time_iso_8601": "2026-11-16T21:19:55.506276Z",
+      "url": "https://files.pythonhosted.org/packages/6e/57/66080dd06ecd957dbddb1d9198e9e3af13770133377a87dcaa16cd922800/sqlalchemy-2.1.9-cp315-cp315t-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "169eb86c9b7e02bb3142d6bf464262b3cf617522561515cebae298be35bd6f97",
+        "md5": "b0b7f341004001ce53d104d05a10ae88",
+        "sha256": "65b8257c62c6151f8c5f03680fe6e470153a94c92196e9e5d00be3f1510edae3"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "b0b7f341004001ce53d104d05a10ae88",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2521333,
+      "upload_time": "2026-11-16T21:19:57",
+      "upload_time_iso_8601": "2026-11-16T21:19:57.177126Z",
+      "url": "https://files.pythonhosted.org/packages/16/9e/b86c9b7e02bb3142d6bf464262b3cf617522561515cebae298be35bd6f97/sqlalchemy-2.1.9-cp315-cp315t-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "8f13a7dd1788974530f5e402656d310e32b97606b684d82dbc57c885c97f518b",
+        "md5": "c0adc27245cb8077fcf0c0b96298f48f",
+        "sha256": "c7d8e10c1f9b82c21be141a21f3fb94469eec820d946c14544e0734de42e7614"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315t-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "c0adc27245cb8077fcf0c0b96298f48f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2443055,
+      "upload_time": "2026-11-16T21:53:43",
+      "upload_time_iso_8601": "2026-11-16T21:53:43.918260Z",
+      "url": "https://files.pythonhosted.org/packages/8f/13/a7dd1788974530f5e402656d310e32b97606b684d82dbc57c885c97f518b/sqlalchemy-2.1.9-cp315-cp315t-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "33ebaf25e5458480eac6ebe80421c17242446375566cd19a43c997731868bbf0",
+        "md5": "e74b4b15a2fec0cde7fdbe6c71b6fe4d",
+        "sha256": "88dff46df7c8661f507052e15b24ec66938ca532e64098e1e65a8c6221fd9a5d"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-win32.whl",
+      "has_sig": false,
+      "md5_digest": "e74b4b15a2fec0cde7fdbe6c71b6fe4d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2398417,
+      "upload_time": "2026-11-16T21:10:10",
+      "upload_time_iso_8601": "2026-11-16T21:10:10.668520Z",
+      "url": "https://files.pythonhosted.org/packages/33/eb/af25e5458480eac6ebe80421c17242446375566cd19a43c997731868bbf0/sqlalchemy-2.1.9-cp315-cp315-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "8738f1bafed1e12fe9a061a31bfcb4c7514ef395eb27af68c8ffb1782232cf97",
+        "md5": "0818c64a8f86fdd5fea3eee4f8cfeb46",
+        "sha256": "270316120e888b117a396f09401bff0517a2c66fe367f07a82133b661d29fcca"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "0818c64a8f86fdd5fea3eee4f8cfeb46",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2450229,
+      "upload_time": "2026-11-16T21:10:12",
+      "upload_time_iso_8601": "2026-11-16T21:10:12.352120Z",
+      "url": "https://files.pythonhosted.org/packages/87/38/f1bafed1e12fe9a061a31bfcb4c7514ef395eb27af68c8ffb1782232cf97/sqlalchemy-2.1.9-cp315-cp315-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "6c9d0108652410310f39d255ac9b6461032a5fa9b5eff9c52be5b9984a0cebbf"
+      },
+      "digests": {
+        "blake2b_256": "e66cc55029d7128766b3f1d15a4c88c56efbac894d8acaaec2928d2e76003699",
+        "md5": "bfb45104ad0fb17e07111da1b7a1ecb5",
+        "sha256": "4f14a26742437f50c188f41611a07e5f205eb336c502033a16b92c2713c14876"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-cp315-cp315-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "bfb45104ad0fb17e07111da1b7a1ecb5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 2416957,
+      "upload_time": "2026-11-16T21:53:42",
+      "upload_time_iso_8601": "2026-11-16T21:53:42.179763Z",
+      "url": "https://files.pythonhosted.org/packages/e6/6c/c55029d7128766b3f1d15a4c88c56efbac894d8acaaec2928d2e76003699/sqlalchemy-2.1.9-cp315-cp315-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020"
+      },
+      "digests": {
+        "blake2b_256": "7aee9926603a1f7e88b41bc0d1e068e889fc84981553fb4e6037426d6b174da3",
+        "md5": "7759d7bde05b6429cb4db224bc51a51d",
+        "sha256": "449fed5c2caa3b278cc57499d09db001fb3f28dc7f18affc48142aee4dcc0cdf"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "7759d7bde05b6429cb4db224bc51a51d",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.11",
+      "size": 2071860,
+      "upload_time": "2026-11-16T21:16:28",
+      "upload_time_iso_8601": "2026-11-16T21:16:28.413360Z",
+      "url": "https://files.pythonhosted.org/packages/7a/ee/9926603a1f7e88b41bc0d1e068e889fc84981553fb4e6037426d6b174da3/sqlalchemy-2.1.9-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "3f69b87a540f6888ebc1f63a6e6138e8dc0827331a9be7c5eb15e3bd40a76281",
+        "md5": "0118714263e183cb2e6ac09e95614881",
+        "sha256": "d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28"
+      },
+      "downloads": -1,
+      "filename": "sqlalchemy-2.1.9.tar.gz",
+      "has_sig": false,
+      "md5_digest": "0118714263e183cb2e6ac09e95614881",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.11",
+      "size": 10657094,
+      "upload_time": "2026-11-16T21:01:00",
+      "upload_time_iso_8601": "2026-11-16T21:01:00.284274Z",
+      "url": "https://files.pythonhosted.org/packages/3f/69/b87a540f6888ebc1f63a6e6138e8dc0827331a9be7c5eb15e3bd40a76281/sqlalchemy-2.1.9.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

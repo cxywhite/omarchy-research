@@ -1,0 +1,24 @@
+#cloud-config
+hostname: agent-os-comparison-lab
+manage_etc_hosts: false
+users:
+  - name: lab
+    groups: [wheel]
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAlH/a/7Wimf82BtFochce4tcLCTCjNn0DkyYxwhTAys
+ssh_pwauth: false
+ssh_deletekeys: false
+ssh_genkeytypes: [ed25519]
+growpart:
+  mode: "off"
+resize_rootfs: false
+package_update: false
+package_upgrade: false
+package_reboot_if_required: false
+cloud_final_modules:
+  - scripts_user
+  - final_message
+final_message: "Isolated Arch comparison environment initialized"

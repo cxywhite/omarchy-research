@@ -1,0 +1,3 @@
+#!/bin/bash
+if [[ "$1" == "$OMARCHY_MIGRATION_STATE/020-b.sh" && "$FAIL_MARKER" == "1" && ! -f "$CASE_ROOT/allow-marker" ]]; then printf "marker-failure\n" >> "$CASE_ROOT/fault.log"; exit 73; fi
+exec /usr/bin/touch "$@"

@@ -1,0 +1,61 @@
+{
+  "original_format": "jsonl",
+  "records": [
+    {
+      "args": [
+        "stage-inference.py",
+        "omarchy4g",
+        "cs-omarchy4g-inference-stage-02",
+        "--fixture",
+        "cs-inference-4g-v2.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.125,
+      "output": "{\"machine\": \"omarchy4g\", \"sha256\": \"110b0c1f00b4c4f31832d2e13187af1a566b43e3eef570c21d39748514c5db40\", \"exit_code\": 0, \"stdout\": \"{\\\"sha256\\\": \\\"110b0c1f00b4c4f31832d2e13187af1a566b43e3eef570c21d39748514c5db40\\\", \\\"bytes\\\": 4858}\\n\", \"stderr\": \"\"}\n"
+    },
+    {
+      "args": [
+        "scenario-runner.py",
+        "run",
+        "cs-omarchy4g-model-pilot-02",
+        "--machine",
+        "omarchy4g",
+        "--mode",
+        "inference",
+        "--seconds",
+        "120",
+        "--count",
+        "1",
+        "--gate-policy",
+        "pressure-v2",
+        "--preflight-seconds",
+        "5",
+        "--inference-fixture",
+        "cs-inference-4g-v2.py"
+      ],
+      "exit_code": 0,
+      "seconds": 121.31299999999464,
+      "output": "{\"label\": \"cs-omarchy4g-model-pilot-02\", \"status\": \"passed\", \"error\": null, \"host_available_gib\": 2.3764610290527344, \"output\": \"\", \"guest_summary\": {\"model_unit_exit\": 0, \"model_unit_stderr\": \"\", \"normal_stop\": true, \"correct\": true}, \"foreground_summary\": {\"missed\": 182, \"planned_count\": 2400, \"completed\": 2015, \"p50_ms\": 8.501216999775352, \"p95_ms\": 41.835449999780394, \"p99_ms\": 49.9206059998869, \"over_ms\": {\"50\": 19, \"100\": 0, \"250\": 0}, \"cpu_seconds\": 4.352418, \"nvcsw\": 1995, \"nivcsw\": 337, \"correct\": true, \"stopped\": true}, \"model_summary\": {\"exit_code\": 0, \"seconds\": 109.63320759099997, \"bench\": [{\"build_commit\": \"60081bb2b\", \"build_number\": 11046, \"cpu_info\": \"AMD Ryzen 7 7435H\", \"gpu_info\": \"\", \"backends\": \"CPU\", \"model_filename\": \"/opt/cross-system-assets/community-cpu-model-2026-12-04/qwen2.5-0.5b-instruct-q4-k-m.gguf\", \"model_type\": \"qwen2 1B Q4_K - Medium\", \"model_size\": 485452288, \"model_n_params\": 630167424, \"n_batch\": 512, \"n_ubatch\": 128, \"n_threads\": 1, \"cpu_mask\": \"0x0\", \"cpu_strict\": false, \"poll\": 0, \"type_k\": \"f16\", \"type_v\": \"f16\", \"n_gpu_layers\": 0, \"n_cpu_moe\": 0, \"split_mode\": \"layer\", \"main_gpu\": 0, \"no_kv_offload\": false, \"flash_attn\": 0, \"devices\": \"none\", \"tensor_split\": \"0.00\", \"tensor_buft_overrides\": \"none\", \"load_mode\": \"mmap\", \"lazy_mode\": \"off\", \"embeddings\": false, \"no_op_offload\": 0, \"no_host\": false, \"fit_target\": 0, \"fit_min_ctx\": 0, \"n_prompt\": 512, \"n_gen\": 0, \"n_depth\": 0, \"test_time\": \"2026-12-04T10:37:11Z\", \"avg_ns\": 21528939132, \"stddev_ns\": 0, \"avg_ts\": 23.781943, \"stddev_ts\": 0.0, \"samples_ns\": [21528939132], \"samples_ts\": [23.7819]}, {\"build_commit\": \"60081bb2b\", \"build_number\": 11046, \"cpu_info\": \"AMD Ryzen 7 7435H\", \"gpu_info\": \"\", \"backends\": \"CPU\", \"model_filename\": \"/opt/cross-system-assets/community-cpu-model-2026-12-04/qwen2.5-0.5b-instruct-q4-k-m.gguf\", \"model_type\": \"qwen2 1B Q4_K - Medium\", \"model_size\": 485452288, \"model_n_params\": 630167424, \"n_batch\": 512, \"n_ubatch\": 128, \"n_threads\": 1, \"cpu_mask\": \"0x0\", \"cpu_strict\": false, \"poll\": 0, \"type_k\": \"f16\", \"type_v\": \"f16\", \"n_gpu_layers\": 0, \"n_cpu_moe\": 0, \"split_mode\": \"layer\", \"main_gpu\": 0, \"no_kv_offload\": false, \"flash_attn\": 0, \"devices\": \"none\", \"tensor_split\": \"0.00\", \"tensor_buft_overrides\": \"none\", \"load_mode\": \"mmap\", \"lazy_mode\": \"off\", \"embeddings\": false, \"no_op_offload\": 0, \"no_host\": false, \"fit_target\": 0, \"fit_min_ctx\": 0, \"n_prompt\": 0, \"n_gen\": 64, \"n_depth\": 0, \"test_time\": \"2026-12-04T10:37:54Z\", \"avg_ns\": 6907262057, \"stddev_ns\": 0, \"avg_ts\": 9.265611, \"stddev_ts\": 0.0, \"samples_ns\": [6907262057], \"samples_ts\": [9.26561]}]}}\n"
+    },
+    {
+      "args": [
+        "model-matrix.py",
+        "omarchy4g",
+        "--tag",
+        "a"
+      ],
+      "exit_code": 0,
+      "seconds": 1456.390000000014,
+      "output": "{\"completed\": 1, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w100-rwarm\", \"exit_code\": 0}\n{\"completed\": 2, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w20-rwarm\", \"exit_code\": 0}\n{\"completed\": 3, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w100-rwarm\", \"exit_code\": 0}\n{\"completed\": 4, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w20-rwarm\", \"exit_code\": 0}\n{\"completed\": 5, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w100-rwarm\", \"exit_code\": 0}\n{\"completed\": 6, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w20-rwarm\", \"exit_code\": 0}\n{\"completed\": 7, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w20-r1\", \"exit_code\": 0}\n{\"completed\": 8, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w100-r1\", \"exit_code\": 0}\n{\"completed\": 9, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w20-r1\", \"exit_code\": 0}\n{\"completed\": 10, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w100-r1\", \"exit_code\": 0}\n{\"completed\": 11, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w20-r1\", \"exit_code\": 0}\n{\"completed\": 12, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w100-r1\", \"exit_code\": 0}\n{\"completed\": 13, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w100-r2\", \"exit_code\": 0}\n{\"completed\": 14, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w20-r2\", \"exit_code\": 0}\n{\"completed\": 15, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w100-r2\", \"exit_code\": 0}\n{\"completed\": 16, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w20-r2\", \"exit_code\": 0}\n{\"completed\": 17, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w100-r2\", \"exit_code\": 0}\n{\"completed\": 18, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w20-r2\", \"exit_code\": 0}\n{\"completed\": 19, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w20-r3\", \"exit_code\": 0}\n{\"completed\": 20, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t4-w100-r3\", \"exit_code\": 0}\n{\"completed\": 21, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w20-r3\", \"exit_code\": 0}\n{\"completed\": 22, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t2-w100-r3\", \"exit_code\": 0}\n{\"completed\": 23, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w20-r3\", \"exit_code\": 0}\n{\"completed\": 24, \"total\": 24, \"label\": \"cs-omarchy4g-model-a-t1-w100-r3\", \"exit_code\": 0}\n"
+    },
+    {
+      "args": [
+        "idle-matrix.py",
+        "omarchy4g"
+      ],
+      "exit_code": 0,
+      "seconds": 489.89100000000326,
+      "output": "{\"round\": 1, \"status\": 0}\n{\"round\": 2, \"status\": 0}\n{\"round\": 3, \"status\": 0}\n"
+    }
+  ]
+}

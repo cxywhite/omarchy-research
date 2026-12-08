@@ -1,0 +1,37 @@
+{
+  "agent": "goose",
+  "exit_code": 0,
+  "project_rule_in_request": true,
+  "skill_description_in_request": true,
+  "skill_body_in_request": false,
+  "request_count": 2,
+  "tool_schemas": [
+    {
+      "type": "function",
+      "function": {
+        "name": "load_skill",
+        "description": "Load a skill's full content into your context so you can follow its instructions.\n\nSkills are listed in your system instructions. When you need to use one, load it first to get the detailed instructions.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "title": "LoadSkillParams",
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "Name of the skill to load. Use \"skill-name/path\" to load a supporting file.",
+              "type": "string"
+            },
+            "args": {
+              "description": "Optional arguments to provide when loading the skill.",
+              "type": "string",
+              "default": null
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "strict": false
+      }
+    }
+  ]
+}

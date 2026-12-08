@@ -1,0 +1,122 @@
+{
+  "service_enable_failure": {
+    "final_active": {
+      "id": "old",
+      "agent": "pi",
+      "session": "session-old"
+    },
+    "events": [
+      {
+        "event": "enable_unit",
+        "ok": false,
+        "proposed": {
+          "id": "new",
+          "agent": "pi",
+          "session": "session-new"
+        },
+        "previous": {
+          "id": "old",
+          "agent": "pi",
+          "session": "session-old"
+        }
+      },
+      {
+        "event": "keep_previous",
+        "active": {
+          "id": "old",
+          "agent": "pi",
+          "session": "session-old"
+        }
+      }
+    ]
+  },
+  "service_enable_success": {
+    "final_active": {
+      "id": "new",
+      "agent": "pi",
+      "session": "session-new"
+    },
+    "events": [
+      {
+        "event": "enable_unit",
+        "ok": true,
+        "proposed": {
+          "id": "new",
+          "agent": "pi",
+          "session": "session-new"
+        },
+        "previous": {
+          "id": "old",
+          "agent": "pi",
+          "session": "session-old"
+        }
+      },
+      {
+        "event": "publish_state",
+        "active": {
+          "id": "new",
+          "agent": "pi",
+          "session": "session-new"
+        }
+      }
+    ]
+  },
+  "missing_directory_after_consumption": {
+    "final_active": null,
+    "events": [
+      {
+        "event": "consume_under_lock",
+        "consumed": {
+          "id": "new",
+          "agent": "pi",
+          "session": "session-new"
+        },
+        "active_after": null
+      },
+      {
+        "event": "directory_check",
+        "exists": false,
+        "launcher_called": false
+      }
+    ]
+  },
+  "concurrent_set_after_consume": {
+    "final_active": {
+      "id": "concurrent",
+      "agent": "codex",
+      "session": "session-c"
+    },
+    "events": [
+      {
+        "event": "consume_under_lock",
+        "consumed": {
+          "id": "new",
+          "agent": "pi",
+          "session": "session-new"
+        },
+        "active_after": null
+      },
+      {
+        "event": "concurrent_set_after_lock",
+        "active": {
+          "id": "concurrent",
+          "agent": "codex",
+          "session": "session-c"
+        }
+      },
+      {
+        "event": "old_launch_finishes",
+        "consumed": {
+          "id": "new",
+          "agent": "pi",
+          "session": "session-new"
+        },
+        "active_after": {
+          "id": "concurrent",
+          "agent": "codex",
+          "session": "session-c"
+        }
+      }
+    ]
+  }
+}

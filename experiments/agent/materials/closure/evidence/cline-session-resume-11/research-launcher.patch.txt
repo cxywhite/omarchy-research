@@ -1,0 +1,15 @@
+--- omarchy-agent
++++ omarchy-agent-research
+@@ -160,6 +160,12 @@
+ # with its own spelling of "don't stop to ask". Pi and Ori have none to skip.
+ resume_supported=false
+ case "$agent" in
++cline)
++  resume_supported=true
++  command=(cline --yolo)
++  [[ -n $session ]] && command+=(--id "$session")
++  [[ -n ${prompt:-} ]] && command+=("$prompt")
++  ;;
+ opencode)
+   resume_supported=true
+   command=(opencode --auto)

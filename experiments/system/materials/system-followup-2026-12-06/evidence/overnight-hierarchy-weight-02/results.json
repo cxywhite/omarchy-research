@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "deliverables\\2026-12-04\\system-comparison\\sources\\derived-kernel\\kernel\\sched\\fair.c": "6b5487a280dfd46c7046ed436df74e499df32a2d99ecec5c9ddb27f8d2739f05",
+    "experiments\\system-followup-2026-12-06\\evidence\\overnight-reweight-state-01\\fixture.c": "ee310b42ff5c614b6769745874bd3ef0cb936f0b5a4c03577fc2ff86d3ebf0a8"
+  },
+  "adaptation": "Original helper bodies and prior 0151 functions; unsigned long mapped to uint64_t for Linux64 ABI; mock task hierarchy, in-range lag and queue counts. 0153 gate alone replayed.",
+  "exit_code": 0,
+  "stderr": "",
+  "cases": [
+    {
+      "case": "no-current",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "not-enqueued",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "delayed",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "root-only",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "group-half",
+      "effective_weight": 262144,
+      "expected": 262144,
+      "queued": 2,
+      "vruntime": 600,
+      "vprot": 600
+    },
+    {
+      "case": "group-quarter",
+      "effective_weight": 131072,
+      "expected": 131072,
+      "queued": 2,
+      "vruntime": 200,
+      "vprot": 200
+    },
+    {
+      "case": "minimum-floor",
+      "effective_weight": 2,
+      "expected": 2,
+      "queued": 2,
+      "vruntime": 1000,
+      "vprot": 1000
+    },
+    {
+      "case": "weight-change-gate-0",
+      "has_parent": 0,
+      "shared_active_group": 0,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-1",
+      "has_parent": 1,
+      "shared_active_group": 0,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-2",
+      "has_parent": 0,
+      "shared_active_group": 1,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-3",
+      "has_parent": 1,
+      "shared_active_group": 1,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-4",
+      "has_parent": 0,
+      "shared_active_group": 0,
+      "different_current": 1,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-5",
+      "has_parent": 1,
+      "shared_active_group": 0,
+      "different_current": 1,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-6",
+      "has_parent": 0,
+      "shared_active_group": 1,
+      "different_current": 1,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-7",
+      "has_parent": 1,
+      "shared_active_group": 1,
+      "different_current": 1,
+      "reweight_current": 1
+    }
+  ]
+}

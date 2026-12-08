@@ -1,0 +1,156 @@
+{
+  "case": "herdr-session-hook-closure-01",
+  "classification": "source-derived-isolated-hook-execution",
+  "scope": "Omarchy target mapping plus exact embedded Herdr Codex hook request builder",
+  "sources": {
+    "omarchy_integration": {
+      "path": "<workspace>\\research-basecamp-omarchy-20261130\\bin\\omarchy-agent-integrate-herdr",
+      "sha256": "ce75684c9771e79b4abd96cd267659f5e022a72ffcfecccf4a23ebabb8ebadf1"
+    },
+    "herdr_targets": {
+      "path": "<workspace>\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\sources\\herdr\\src\\integration\\targets.rs",
+      "sha256": "b21c0571132e9f0bcd43644c5438d9ec2e2053ebd44429edbac290ec1c63b250"
+    },
+    "herdr_config_edit": {
+      "path": "<workspace>\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\sources\\herdr\\src\\integration\\config_edit.rs",
+      "sha256": "1d54c172fb9e833e54c72c4333535556639ce90a72277242b650e514f0dc772a"
+    },
+    "herdr_codex_hook": {
+      "path": "<workspace>\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\sources\\herdr\\src\\integration\\assets\\codex\\herdr-agent-state.sh",
+      "sha256": "c34709efe76f4d83614b47f5b3f5880b621a0f53bf96022393db0d4686b29340"
+    }
+  },
+  "mapping": {
+    "pi": {
+      "target": "pi",
+      "dir_expression": "$HOME/.pi/agent"
+    },
+    "omp": {
+      "target": "omp",
+      "dir_expression": "$HOME/.omp/agent"
+    },
+    "claude": {
+      "target": "claude",
+      "dir_expression": "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+    },
+    "codex": {
+      "target": "codex",
+      "dir_expression": "${CODEX_HOME:-$HOME/.codex}"
+    },
+    "grok": {
+      "target": "grok",
+      "dir_expression": "${GROK_HOME:-$HOME/.grok}"
+    },
+    "copilot": {
+      "target": "copilot",
+      "dir_expression": "$HOME/.copilot"
+    },
+    "qwen": {
+      "target": "qwen",
+      "dir_expression": "$HOME/.qwen"
+    },
+    "opencode": {
+      "target": "opencode",
+      "dir_expression": "$config/opencode"
+    },
+    "agy": {
+      "target": "antigravity-cli",
+      "dir_expression": "$HOME/.gemini/config"
+    },
+    "cursor-agent": {
+      "target": "cursor",
+      "dir_expression": "$HOME/.cursor"
+    },
+    "devin": {
+      "target": "devin",
+      "dir_expression": "$config/devin"
+    },
+    "kilo": {
+      "target": "kilo",
+      "dir_expression": "$config/kilo"
+    },
+    "kimi": {
+      "target": "kimi",
+      "dir_expression": "$HOME/.kimi-code"
+    }
+  },
+  "valid_request": {
+    "id": "herdr:codex:1796708295149:718120",
+    "method": "pane.report_agent_session",
+    "params": {
+      "pane_id": "pane-closure-01",
+      "source": "herdr:codex",
+      "agent": "codex",
+      "seq": 1796708295149428800,
+      "agent_session_id": "codex-session-closure-01",
+      "session_start_source": "resume"
+    }
+  },
+  "cases": {
+    "valid": {
+      "name": "valid-session-start",
+      "exit_code": 0,
+      "connections": [
+        {
+          "family": 1,
+          "kind": 1,
+          "timeout": 0.5,
+          "path": "/isolated/herdr-closure.sock",
+          "closed": true
+        }
+      ],
+      "requests": [
+        {
+          "id": "herdr:codex:1796708295149:718120",
+          "method": "pane.report_agent_session",
+          "params": {
+            "pane_id": "pane-closure-01",
+            "source": "herdr:codex",
+            "agent": "codex",
+            "seq": 1796708295149428800,
+            "agent_session_id": "codex-session-closure-01",
+            "session_start_source": "resume"
+          }
+        }
+      ]
+    },
+    "wrong_event": {
+      "name": "wrong-event",
+      "exit_code": 0,
+      "connections": [],
+      "requests": []
+    },
+    "inherited_mismatch": {
+      "name": "inherited-session-mismatch",
+      "exit_code": 0,
+      "connections": [],
+      "requests": []
+    }
+  },
+  "checks": {
+    "omarchy_codex_mapping": true,
+    "omarchy_antigravity_name_conversion": true,
+    "omarchy_cursor_name_conversion": true,
+    "omarchy_precreates_directory_before_install": true,
+    "herdr_codex_requires_existing_config_dir": true,
+    "herdr_writes_managed_hook_asset": true,
+    "herdr_registers_session_start": true,
+    "herdr_enables_codex_hooks": true,
+    "valid_event_emits_one_request": true,
+    "request_method": true,
+    "request_pane_id": true,
+    "request_agent_session_id": true,
+    "request_agent": true,
+    "request_start_source": true,
+    "wrong_event_is_ignored": true,
+    "inherited_mismatch_is_ignored": true
+  },
+  "all_checks_pass": true,
+  "safety": {
+    "herdr_installer_executed": false,
+    "shell_hook_executed": false,
+    "embedded_python_executed_exactly": true,
+    "filesystem_delete_or_move_used": false,
+    "reason": "The upstream installer and shell wrapper contain removal operations; the exact request-building Python block was executed with an in-memory socket."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "agent": "codex",
+  "model": "gpt-6.2-sol",
+  "client_rc": 0,
+  "elapsed_s": 6.687,
+  "answers": [
+    "{\"code\": \"def merge_intervals(intervals):\\n    ordered = sorted(intervals)\\n    merged = []\\n    for start, end in ordered:\\n        if merged and start <= merged[-1][1]:\\n            merged[-1][1] = max(merged[-1][1], end)\\n        else:\\n            merged.append([start, end])\\n    return merged\"}"
+  ],
+  "requests": [
+    {
+      "kind": "blocked_auxiliary_destination",
+      "host": "api.github.com"
+    },
+    {
+      "kind": "blocked_auxiliary_destination",
+      "host": "chatgpt.com"
+    },
+    {
+      "kind": "model_request",
+      "number": 9,
+      "model": "gpt-6.2-sol",
+      "route": "/v1/responses",
+      "stream": true,
+      "request_bytes": 59773,
+      "tool_count": 0,
+      "reasoning": {
+        "effort": "low",
+        "context": "all_turns"
+      },
+      "status": 200,
+      "usage": {
+        "input_tokens": 30545,
+        "input_tokens_details": {
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 23535
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 90,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 30635
+      },
+      "elapsed_s": 6.11
+    },
+    {
+      "kind": "blocked_auxiliary_destination",
+      "host": "ab.chatgpt.com"
+    }
+  ],
+  "error": null
+}

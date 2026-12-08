@@ -1,0 +1,38 @@
+{
+  "agent": "cline",
+  "exit_code": 0,
+  "project_rule_in_request": true,
+  "skill_description_in_request": false,
+  "skill_body_in_request": false,
+  "request_count": 1,
+  "tool_schemas": [
+    {
+      "type": "function",
+      "function": {
+        "name": "skills",
+        "description": "Execute a skill within the main conversation. When users ask you to perform tasks, check if any available skills match. When users reference a slash command, invoke it with this tool. Input: `skill` (required) and optional `args`. Example: `skill: \"pdf\"`, `skill: \"commit\", args: \"-m \\\"Fix bug\\\"\"`, `skill: \"review-pr\", args: \"123\"`, `skill: \"ms-office-suite:pdf\"`. When a skill matches the user's request, invoking this tool is a blocking requirement before any other response. Never mention a skill without invoking this tool. Available skills: lab-omarchy-supplement.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of the skill to execute."
+            },
+            "args": {
+              "description": "Arguments for the skill; use null when omitted",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "skill"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

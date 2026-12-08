@@ -1,0 +1,19 @@
+--- omarchy-agent
++++ omarchy-agent-research
+@@ -160,6 +160,16 @@
+ # with its own spelling of "don't stop to ask". Pi and Ori have none to skip.
+ resume_supported=false
+ case "$agent" in
++aider)
++  resume_supported=true
++  command=(aider --yes-always)
++  if [[ -n $session ]]; then
++    command+=(--chat-history-file "$session" --restore-chat-history --edit-format ask)
++  elif [[ $continue_last == "true" ]]; then
++    command+=(--restore-chat-history)
++  fi
++  [[ -n ${prompt:-} ]] && command+=(--message "$prompt")
++  ;;
+ opencode)
+   resume_supported=true
+   command=(opencode --auto)

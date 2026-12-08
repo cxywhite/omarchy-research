@@ -1,0 +1,262 @@
+{
+  "guest_sources": {
+    "overnight-batch06-preflight": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-batch06-preflight.json",
+      "sha256": "e640ec552146f47c61eea08b5e7246e9dc81fe31c14b53665316af4baf5fd44b"
+    },
+    "overnight-update-lock-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-update-lock-01.json",
+      "sha256": "d21fa00ecda9402a306d5797700bba994a0fff668da309bfe97bf617d2e6589c"
+    },
+    "overnight-update-lock-export-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-update-lock-export-01.json",
+      "sha256": "48ea7b273493bea7d3bf645e7685c8ee4ec51ff41d42316a477958637e73d0d6"
+    }
+  },
+  "lock_cases": [
+    {
+      "case": "LK01-held-without-fd",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "LK02-concurrent-rejected",
+      "exit_code": 1,
+      "stdout": "update.alreadyRunning\nUpdate lock acquired by PID 2914.\n",
+      "stderr": ""
+    },
+    {
+      "case": "LK03-inherited-descriptor",
+      "identity": {
+        "pid": 2914,
+        "fd": 10,
+        "inherited_held_exit": 0,
+        "closed_fd_held_exit": 1
+      },
+      "holder_exit": 0,
+      "stdout": "holder-complete\n",
+      "stderr": "",
+      "diagnostic_before": "2914\n",
+      "diagnostic_after_contender": "2914\n"
+    },
+    {
+      "case": "LK04-reacquire-existing-file",
+      "exit_code": 0,
+      "stdout": "REACQUIRED\n",
+      "stderr": ""
+    },
+    {
+      "case": "LK05-unsafe-directory",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Refusing to use an unsafe update lock directory: /var/tmp/omarchy-night-lock-20261207-01/unsafe-runtime\n"
+    },
+    {
+      "case": "LK06-nonregular-lock",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Refusing to use non-regular update lock: /var/tmp/omarchy-night-lock-20261207-01/nonregular-runtime/omarchy-update.lock\n"
+    },
+    {
+      "case": "LK07-missing-command",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "Usage: omarchy-update-lock run <command> [args...]\n"
+    }
+  ],
+  "exported_files": [
+    {
+      "path": "original-lock.sh",
+      "sha256": "a5835dc31d57b7bcbc5c70862fabe140cc0fe14ec0469a908e6730569887b673"
+    },
+    {
+      "path": "bash-env.sh",
+      "sha256": "b11cf0214f844e9f9d1a1183a82120dea61cc2263e501971a85b26449a38b387"
+    },
+    {
+      "path": "holder-diagnostic-before-contender.txt",
+      "sha256": "5e06f30df9171323069c208546d137bc7aed6a7345d91cdf74e3cde5bfa249b6"
+    },
+    {
+      "path": "released-diagnostic-before-reacquire.txt",
+      "sha256": "5e06f30df9171323069c208546d137bc7aed6a7345d91cdf74e3cde5bfa249b6"
+    },
+    {
+      "path": "runtime/omarchy-update.lock",
+      "sha256": "ea18f3a00c163daca6a85fb9bd928d8e849f2523464da9728d7ddf29c071c10f"
+    },
+    {
+      "path": "results.json",
+      "sha256": "c8508ed2970e9c994a50c445bfca5f143fe96a7e873fe55c71573893e28a1481"
+    }
+  ],
+  "space_cases": [
+    {
+      "id": "DS01-below",
+      "available_field": "10737418239",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 1,
+      "stdout": "update.needsFreeSpace 10\n",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 1
+    },
+    {
+      "id": "DS02-equal",
+      "available_field": "10737418240",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS03-above",
+      "available_field": "10737418241",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS04-empty",
+      "available_field": "",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS05-malformed",
+      "available_field": "unknown",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS06-df-failed",
+      "available_field": "",
+      "df_exit": 1,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS07-force-low",
+      "available_field": "1",
+      "df_exit": 0,
+      "force": 1,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": false,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS08-df-failed-numeric",
+      "available_field": "1",
+      "df_exit": 1,
+      "force": 0,
+      "exit_code": 1,
+      "stdout": "update.needsFreeSpace 10\n",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 1
+    }
+  ],
+  "high_memory_cases": [
+    {
+      "id": "HM01-below",
+      "total_kib": 58720255,
+      "expected_max_mib": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM02-at",
+      "total_kib": 58720256,
+      "expected_max_mib": 46080,
+      "stdout": "MemoryMax=46080M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM03-submib",
+      "total_kib": 58721279,
+      "expected_max_mib": 46080,
+      "stdout": "MemoryMax=46080M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM04-nextmib",
+      "total_kib": 58721280,
+      "expected_max_mib": 46081,
+      "stdout": "MemoryMax=46081M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM05-64g",
+      "total_kib": 67108864,
+      "expected_max_mib": 54272,
+      "stdout": "MemoryMax=54272M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM06-128g",
+      "total_kib": 134217728,
+      "expected_max_mib": 119808,
+      "stdout": "MemoryMax=119808M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM07-invalid",
+      "total_kib": "unknown",
+      "expected_max_mib": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM08-missing",
+      "total_kib": null,
+      "expected_max_mib": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    }
+  ],
+  "guards_source": {
+    "path": "evidence\\overnight-system-guards-01\\results.json",
+    "sha256": "54196f492aabb3468d2310a60aa61d547a0b0fa9febdcbae53c8b80697f02b95"
+  }
+}

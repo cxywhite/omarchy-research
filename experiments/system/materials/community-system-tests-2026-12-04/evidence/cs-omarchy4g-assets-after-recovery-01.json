@@ -1,0 +1,10 @@
+{
+  "machine": "omarchy4g",
+  "script": "mount-model-assets.py",
+  "script_sha256": "f2a18f8cab7c0143db913410003f487cea2f2e3ea70a6aae34cf832368e258ee",
+  "input": "\"\"\"Mount an already configured read-only share at its empty existing mountpoint.\"\"\"\nimport json,pathlib,subprocess\ntarget=pathlib.Path('/opt/cross-system-assets');assert target.is_dir()\nbefore=subprocess.run(['findmnt','-n','-o','FSTYPE,OPTIONS','--mountpoint',str(target)],capture_output=True,text=True)\nif before.returncode==0:\n assert before.stdout.startswith('vboxsf ') and 'ro' in before.stdout.split(None,1)[1].strip().split(',')\nelse:\n assert before.returncode==1 and not list(target.iterdir())\n subprocess.run(['mount','-t','vboxsf','-o','ro,nosuid,nodev','lab-assets',str(target)],check=True,capture_output=True,timeout=15)\nafter=subprocess.check_output(['findmnt','-n','-o','FSTYPE,OPTIONS','--mountpoint',str(target)],text=True)\nassert after.startswith('vboxsf ') and 'ro' in after.split(None,1)[1].strip().split(',')\nprint(json.dumps({'mount':after,'model_exists':(target/'community-cpu-model-2026-12-04/qwen2.5-0.5b-instruct-q4-k-m.gguf').is_file()}))\n",
+  "host_seconds": 1.062999999994645,
+  "exit_code": 0,
+  "stdout": "{\"mount\": \"vboxsf ro,nosuid,nodev,relatime,iocharset=utf8,uid=0,gid=0\\n\", \"model_exists\": true}\n",
+  "stderr": ""
+}

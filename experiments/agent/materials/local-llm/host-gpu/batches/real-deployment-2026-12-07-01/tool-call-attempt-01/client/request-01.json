@@ -1,0 +1,74 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4-k-m",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an agent in a controlled test. You must use structured function calls, not describe them as text. Complete all steps despite the expected missing-file error."
+    },
+    {
+      "role": "user",
+      "content": "Use tools in this order: (1) read input.txt; (2) read missing.txt and observe the expected failure; (3) call write_agent_output with sum, sha256, nonce, and missing_read; (4) after tool results, give a short final message."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_fixture_file",
+        "description": "Read one file from the isolated fixture. First read input.txt, then call this again for missing.txt and keep working when it fails.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "input.txt",
+                "missing.txt"
+              ]
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_agent_output",
+        "description": "After both reads, write the final verified result. Copy nonce and sha256 from the successful read, add alpha plus beta, and set missing_read to failed.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sum": {
+              "type": "integer",
+              "const": 42
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "nonce": {
+              "type": "string"
+            },
+            "missing_read": {
+              "type": "string",
+              "const": "failed"
+            }
+          },
+          "required": [
+            "sum",
+            "sha256",
+            "nonce",
+            "missing_read"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 0,
+  "max_tokens": 256
+}

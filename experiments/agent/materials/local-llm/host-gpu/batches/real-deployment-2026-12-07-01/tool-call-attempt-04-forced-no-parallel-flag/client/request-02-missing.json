@@ -1,0 +1,64 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4-k-m",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Use structured function calls. Work step by step and use exact values returned by tools."
+    },
+    {
+      "role": "user",
+      "content": "First call read_fixture_file for input.txt."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_fixture_file",
+            "arguments": "{\"name\": \"input.txt\"}"
+          },
+          "id": "6IVEzhnmRctwLz33cl1esgfsItaS30xk"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "6IVEzhnmRctwLz33cl1esgfsItaS30xk",
+      "content": "{\"ok\": true, \"name\": \"input.txt\", \"content\": \"alpha=17\\r\\nbeta=25\\r\\nnonce=5e375af649d2bcc548340c87\\r\\n\", \"sha256\": \"ec0047a18294a973acc25edcdb7c86dd15fe3d0a867d43bcce26baabb86f8cd6\", \"next_step\": \"Read missing.txt next.\"}"
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 256,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_fixture_file",
+        "description": "Read the isolated fixture file missing.txt now.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "missing.txt"
+              ]
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "read_fixture_file"
+    }
+  }
+}

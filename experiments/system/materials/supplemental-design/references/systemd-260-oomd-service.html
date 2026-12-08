@@ -1,0 +1,72 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>systemd-oomd.service</title><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot"></head><body><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="https://www.freedesktop.org/software/systemd/man/nav.js"></script><style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="https://www.freedesktop.org/software/systemd/man/260/index.html">Index </a>·
+  <a href="https://www.freedesktop.org/software/systemd/man/260/systemd.directives.html">Directives </a><span style="float:right">systemd 260.4</span><hr><div class="refentry"><a name="systemd-oomd.service"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>systemd-oomd.service, systemd-oomd — A userspace out-of-memory (OOM) killer</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><p><code class="filename">systemd-oomd.service</code></p><p><code class="filename">/usr/lib/systemd/systemd-oomd</code></p></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p><span class="command"><strong>systemd-oomd</strong></span> is a system service that uses cgroups-v2 and pressure stall
+    information (PSI) to monitor and take corrective action before an OOM occurs in the kernel space.</p><p>You can enable monitoring and actions on units by setting <code class="varname">ManagedOOMSwap=</code> and
+    <code class="varname">ManagedOOMMemoryPressure=</code> in the unit configuration, see
+    <a href="https://www.freedesktop.org/software/systemd/man/260/systemd.resource-control.html"><span class="citerefentry"><span class="refentrytitle">systemd.resource-control</span>(5)</span></a>.
+    <span class="command"><strong>systemd-oomd</strong></span> retrieves information about such units from
+    <a href="https://www.freedesktop.org/software/systemd/man/260/systemd.html"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>
+    when it starts and watches for subsequent changes.</p><p>Cgroups of units with <code class="varname">ManagedOOMSwap=</code> or
+    <code class="varname">ManagedOOMMemoryPressure=</code> set to <code class="option">kill</code> will be monitored.
+    <span class="command"><strong>systemd-oomd</strong></span> periodically polls PSI statistics for the system and those cgroups to
+    decide when to take action. If the configured limits are exceeded, <span class="command"><strong>systemd-oomd</strong></span> will
+    select a cgroup to terminate, and send <code class="constant">SIGKILL</code> to all processes in it. Note that
+    only descendant cgroups are eligible candidates for killing; the unit with its property set to
+    <code class="option">kill</code> is not a candidate (unless one of its ancestors set their property to
+    <code class="option">kill</code>). Also only leaf cgroups and cgroups with <code class="filename">memory.oom.group</code> set
+    to <code class="constant">1</code> are eligible candidates; see <code class="varname">OOMPolicy=</code> in
+    <a href="https://www.freedesktop.org/software/systemd/man/260/systemd.service.html"><span class="citerefentry"><span class="refentrytitle">systemd.service</span>(5)</span></a>.
+    </p><p><a href="https://www.freedesktop.org/software/systemd/man/260/oomctl.html"><span class="citerefentry"><span class="refentrytitle">oomctl</span>(1)</span></a> can
+    be used to list monitored cgroups and pressure information.</p><p>See <a href="https://www.freedesktop.org/software/systemd/man/260/oomd.conf.html"><span class="citerefentry"><span class="refentrytitle">oomd.conf</span>(5)</span></a>
+    for more information about the configuration of this service.</p><p>See
+    <a href="https://www.freedesktop.org/software/systemd/man/260/org.freedesktop.oom1.html"><span class="citerefentry"><span class="refentrytitle">org.freedesktop.oom1</span>(5)</span></a>
+    and
+    <a href="https://www.freedesktop.org/software/systemd/man/260/org.freedesktop.LogControl1.html"><span class="citerefentry"><span class="refentrytitle">org.freedesktop.LogControl1</span>(5)</span></a>
+    for a description of the D-Bus API.</p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="System requirements and configuration">System requirements and configuration<a class="headerlink" title="Permalink to this headline" href="#System%20requirements%20and%20configuration">¶</a></h2><p>The system must be running systemd with a full unified cgroup hierarchy for the expected cgroups-v2 features.
+    Furthermore, memory accounting must be turned on for all units monitored by <span class="command"><strong>systemd-oomd</strong></span>.
+    The easiest way to turn on memory accounting is by ensuring the value for <code class="varname">DefaultMemoryAccounting=</code>
+    is set to <code class="constant">true</code> in
+    <a href="https://www.freedesktop.org/software/systemd/man/260/systemd-system.conf.html"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p><p>The kernel must be compiled with PSI support. This is available in Linux 4.20 and above.</p><p>It is highly recommended for the system to have swap enabled for <span class="command"><strong>systemd-oomd</strong></span> to
+    function optimally. With swap enabled, the system spends enough time swapping pages to let
+    <span class="command"><strong>systemd-oomd</strong></span> react.  Without swap, the system enters a livelocked state much more
+    quickly and may prevent <span class="command"><strong>systemd-oomd</strong></span> from responding in a reasonable amount of
+    time. See <a class="ulink" href="https://chrisdown.name/2018/01/02/in-defence-of-swap.html" target="_top">"In defence of swap:
+    common misconceptions"</a> for more details on swap. Any swap-based actions on systems without swap
+    will be ignored. While <span class="command"><strong>systemd-oomd</strong></span> can perform pressure-based actions on such a
+    system, the pressure increases will be more abrupt and may require more tuning to get the desired
+    thresholds and behavior.</p><p>Be aware that if you intend to enable monitoring and actions on <code class="filename">user.slice</code>,
+    <code class="filename">user-$UID.slice</code>, or their ancestor cgroups, it is highly recommended that your
+    programs be managed by the systemd user manager to prevent running too many processes under the same
+    session scope (and thus avoid a situation where memory intensive tasks trigger
+    <span class="command"><strong>systemd-oomd</strong></span> to kill everything under the cgroup). If you're using a desktop
+    environment like GNOME or KDE, it already spawns many session components with the systemd user manager.
+    </p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="Usage Recommendations">Usage Recommendations<a class="headerlink" title="Permalink to this headline" href="#Usage%20Recommendations">¶</a></h2><p><code class="varname">ManagedOOMSwap=</code> works with the system-wide swap values, so setting it on the root slice
+    <code class="filename">-.slice</code>, and allowing all descendant cgroups to be eligible candidates may make the most
+    sense.</p><p><code class="varname">ManagedOOMMemoryPressure=</code> tends to work better on the cgroups below the root
+    slice. For units which tend to have processes that are less latency sensitive (e.g.
+    <code class="filename">system.slice</code>), a higher limit like the default of 60% may be acceptable, as those
+    processes can usually ride out slowdowns caused by lack of memory without serious consequences. However,
+    something like <code class="filename">user@$UID.service</code> may prefer a much lower value like 40%.</p></div><div class="refsect1"><a name="id-1.8"></a><h2 id="Options">Options<a class="headerlink" title="Permalink to this headline" href="#Options">¶</a></h2><div class="variablelist"><dl class="variablelist"><dt id="--dry-run"><span class="term"><code class="option">--dry-run</code></span><a class="headerlink" title="Permalink to this term" href="#--dry-run">¶</a></dt><dd><p>Do a dry run of <span class="command"><strong>systemd-oomd</strong></span>: when a kill is triggered, print it
+        to the log instead of killing the cgroup.</p><p><a name="v253"></a>Added in version 253.</p></dd><dt id="-h"><span class="term"><code class="option">-h</code>, </span><span class="term"><code class="option">--help</code></span><a class="headerlink" title="Permalink to this term" href="#-h">¶</a></dt><dd><p><a name="help-text"></a><a name="help-para"></a>Print a short help text and exit.
+    </p></dd><dt id="--version"><span class="term"><code class="option">--version</code></span><a class="headerlink" title="Permalink to this term" href="#--version">¶</a></dt><dd><p><a name="version-text"></a>Print a short version string and exit.</p></dd></dl></div></div><div class="refsect1"><a name="id-1.9"></a><h2 id="Signals">Signals<a class="headerlink" title="Permalink to this headline" href="#Signals">¶</a></h2><div class="variablelist"><dl class="variablelist"><dt id="SIGHUP"><span class="term"><code class="constant">SIGHUP</code></span><a class="headerlink" title="Permalink to this term" href="#SIGHUP">¶</a></dt><dd><p>Upon reception of the <code class="constant">SIGHUP</code> process signal
+        <span class="command"><strong>systemd-oomd</strong></span> will reload its configuration file.</p><p><a name="v258"></a>Added in version 258.</p></dd></dl></div></div><div class="refsect1"><a name="id-1.10"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p><span class="simplelist"><a href="https://www.freedesktop.org/software/systemd/man/260/systemd.html"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>, <a href="https://www.freedesktop.org/software/systemd/man/260/systemd-system.conf.html"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>, <a href="https://www.freedesktop.org/software/systemd/man/260/systemd.resource-control.html"><span class="citerefentry"><span class="refentrytitle">systemd.resource-control</span>(5)</span></a>, <a href="https://www.freedesktop.org/software/systemd/man/260/oomd.conf.html"><span class="citerefentry"><span class="refentrytitle">oomd.conf</span>(5)</span></a>, <a href="https://www.freedesktop.org/software/systemd/man/260/oomctl.html"><span class="citerefentry"><span class="refentrytitle">oomctl</span>(1)</span></a>, <a href="https://www.freedesktop.org/software/systemd/man/260/org.freedesktop.oom1.html"><span class="citerefentry"><span class="refentrytitle">org.freedesktop.oom1</span>(5)</span></a></span></p></div></div></body></html>

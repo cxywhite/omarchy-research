@@ -1,0 +1,2598 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Samuel Colvin <s@muelcolvin.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Environment :: Console",
+      "Environment :: MacOS X",
+      "Framework :: Pydantic :: 2",
+      "Intended Audience :: Developers",
+      "Intended Audience :: Information Technology",
+      "Intended Audience :: System Administrators",
+      "Operating System :: POSIX :: Linux",
+      "Operating System :: Unix",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3 :: Only",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
+      "Programming Language :: Python :: Implementation :: CPython",
+      "Programming Language :: Python :: Implementation :: GraalPy",
+      "Topic :: File Formats :: JSON"
+    ],
+    "description": "# jiter\n\n[![CI](https://github.com/pydantic/jiter/workflows/CI/badge.svg?event=push)](https://github.com/pydantic/jiter/actions?query=event%3Apush+branch%3Amain+workflow%3ACI)\n[![pypi](https://img.shields.io/pypi/v/jiter.svg)](https://pypi.python.org/pypi/jiter)\n[![versions](https://img.shields.io/pypi/pyversions/jiter.svg)](https://github.com/pydantic/jiter)\n[![license](https://img.shields.io/github/license/pydantic/jiter.svg)](https://github.com/pydantic/jiter/blob/main/LICENSE)\n\nThis is a standalone version of the JSON parser used in `pydantic-core`. The recommendation is to only use this package directly if you do not use `pydantic`.\n\nThe API is extremely minimal:\n\n```python\ndef from_json(\n    json_data: bytes,\n    /,\n    *,\n    allow_inf_nan: bool = True,\n    cache_mode: Literal[True, False, 'all', 'keys', 'none'] = 'all',\n    partial_mode: Literal[True, False, 'off', 'on', 'trailing-strings'] = False,\n    catch_duplicate_keys: bool = False,\n    float_mode: Literal['float', 'decimal', 'lossless-float'] = 'float',\n) -> Any:\n    \"\"\"\n    Parse input bytes into a JSON object.\n\n    Arguments:\n        json_data: The JSON data to parse\n        allow_inf_nan: Whether to allow infinity (`Infinity` an `-Infinity`) and `NaN` values to float fields.\n            Defaults to True.\n        cache_mode: cache Python strings to improve performance at the cost of some memory usage\n            - True / 'all' - cache all strings\n            - 'keys' - cache only object keys\n            - False / 'none' - cache nothing\n        partial_mode: How to handle incomplete strings:\n            - False / 'off' - raise an exception if the input is incomplete\n            - True / 'on' - allow incomplete JSON but discard the last string if it is incomplete\n            - 'trailing-strings' - allow incomplete JSON, and include the last incomplete string in the output\n        catch_duplicate_keys: if True, raise an exception if objects contain the same key multiple times\n        float_mode: How to return floats: as a `float`, `Decimal` or `LosslessFloat`\n\n    Returns:\n        Python object built from the JSON input.\n    \"\"\"\n\n\ndef cache_clear() -> None:\n    \"\"\"\n    Reset the string cache.\n    \"\"\"\n\n\ndef cache_usage() -> int:\n    \"\"\"\n    get the size of the string cache.\n\n    Returns:\n        Size of the string cache in bytes.\n    \"\"\"\n\n```\n\n## Examples\n\nThe main function provided by Jiter is `from_json()`, which accepts a bytes object containing JSON and returns a Python dictionary, list or other value.\n\n```python\nimport jiter\n\njson_data = b'{\"name\": \"John\", \"age\": 30}'\nparsed_data = jiter.from_json(json_data)\nprint(parsed_data)  # Output: {'name': 'John', 'age': 30}\n```\n\n### Handling Partial JSON\n\nIncomplete JSON objects can be parsed using the `partial_mode=` parameter.\n\n```python\nimport jiter\n\npartial_json = b'{\"name\": \"John\", \"age\": 30, \"city\": \"New Yor'\n\n# Raise error on incomplete JSON\ntry:\n    jiter.from_json(partial_json, partial_mode=False)\nexcept ValueError as e:\n    print(f'Error: {e}')\n\n# Parse incomplete JSON, discarding incomplete last field\nresult = jiter.from_json(partial_json, partial_mode=True)\nprint(result)  # Output: {'name': 'John', 'age': 30}\n\n# Parse incomplete JSON, including incomplete last field\nresult = jiter.from_json(partial_json, partial_mode='trailing-strings')\nprint(result)  # Output: {'name': 'John', 'age': 30, 'city': 'New Yor'}\n```\n\n### Catching Duplicate Keys\n\nThe `catch_duplicate_keys=True` option can be used to raise a `ValueError` if an object contains duplicate keys.\n\n```python\nimport jiter\n\njson_with_dupes = b'{\"foo\": 1, \"foo\": 2}'\n\n# Default behavior (last value wins)\nresult = jiter.from_json(json_with_dupes)\nprint(result)  # Output: {'foo': 2}\n\n# Catch duplicate keys\ntry:\n    jiter.from_json(json_with_dupes, catch_duplicate_keys=True)\nexcept ValueError as e:\n    print(f'Error: {e}')\n```\n\n",
+    "description_content_type": "text/markdown; charset=UTF-8; variant=GFM",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": "https://github.com/pydantic/jiter/",
+    "keywords": null,
+    "license": null,
+    "license_expression": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "jiter",
+    "package_url": "https://pypi.org/project/jiter/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/jiter/",
+    "project_urls": {
+      "Homepage": "https://github.com/pydantic/jiter/"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/jiter/0.19.0/",
+    "requires_dist": null,
+    "requires_python": ">=3.11",
+    "summary": "Fast iterable JSON parser.",
+    "version": "0.19.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 43296147,
+  "ownership": {
+    "organization": "pydantic",
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "davidhewitt"
+      },
+      {
+        "role": "Owner",
+        "user": "dmontagu"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "25c53f98ccee535b6481fc401c594d23e07ca400d940ea8f9100a06262e07d66",
+        "md5": "dd47c00a314aec95494dd9f5d2c28b68",
+        "sha256": "9e1773b9a58b76c6c5398557f9beeddc64fdbb31ba66ef940280a6d603e0b989"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-macosx_10_12_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "dd47c00a314aec95494dd9f5d2c28b68",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 289386,
+      "upload_time": "2026-11-06T15:01:03",
+      "upload_time_iso_8601": "2026-11-06T15:01:03.741016Z",
+      "url": "https://files.pythonhosted.org/packages/25/c5/3f98ccee535b6481fc401c594d23e07ca400d940ea8f9100a06262e07d66/jiter-0.19.0-cp311-cp311-macosx_10_12_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "91602e8cd6da62ef71153a7b430c3b98259802af75546ea35e5f34653c672d68",
+        "md5": "888400d118f81fe9e6c9e861fed4f43c",
+        "sha256": "af3ee9471733f88d1f13061fc58e4731a6b0141bf47e08c39a95a9bb391c3955"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "888400d118f81fe9e6c9e861fed4f43c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 318196,
+      "upload_time": "2026-11-06T15:01:05",
+      "upload_time_iso_8601": "2026-11-06T15:01:05.532939Z",
+      "url": "https://files.pythonhosted.org/packages/91/60/2e8cd6da62ef71153a7b430c3b98259802af75546ea35e5f34653c672d68/jiter-0.19.0-cp311-cp311-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "1d274605012ffeafdc3d7733694d2d5083796381770973fe41b7371dc6544e16",
+        "md5": "75f8690612395717d7b0a8c4a79ad15d",
+        "sha256": "fac2b90ad1709af1a4a5419e2031ff7d950810a584343c747a8087f842a4278e"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "75f8690612395717d7b0a8c4a79ad15d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 333702,
+      "upload_time": "2026-11-06T15:01:06",
+      "upload_time_iso_8601": "2026-11-06T15:01:06.957175Z",
+      "url": "https://files.pythonhosted.org/packages/1d/27/4605012ffeafdc3d7733694d2d5083796381770973fe41b7371dc6544e16/jiter-0.19.0-cp311-cp311-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "802bca43d02e3ca5a3d8659d2d00f4c1a58408a05bf9db07a817f551ce7c365c",
+        "md5": "90c5e8ad4f1209cdc98a0ac0b9201040",
+        "sha256": "da606acf39d7d2f2a56bfbb48a0b36f25da1d22d801cd0c9aecfce2f791e3239"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "90c5e8ad4f1209cdc98a0ac0b9201040",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 337353,
+      "upload_time": "2026-11-06T15:01:08",
+      "upload_time_iso_8601": "2026-11-06T15:01:08.311222Z",
+      "url": "https://files.pythonhosted.org/packages/80/2b/ca43d02e3ca5a3d8659d2d00f4c1a58408a05bf9db07a817f551ce7c365c/jiter-0.19.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "b29cb9725a39cec632737a82521a6320aea46b8dde418ecc1fc2c86ea0a415d8",
+        "md5": "65019f8cd34956999479e245362aa9f4",
+        "sha256": "d60d0621f0d6f330a1fd92067340a8eb4262651a07b2dfd92a87e6527d05c933"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "65019f8cd34956999479e245362aa9f4",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 323554,
+      "upload_time": "2026-11-06T15:01:09",
+      "upload_time_iso_8601": "2026-11-06T15:01:09.893488Z",
+      "url": "https://files.pythonhosted.org/packages/b2/9c/b9725a39cec632737a82521a6320aea46b8dde418ecc1fc2c86ea0a415d8/jiter-0.19.0-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "1b33f72b9252b63c3a56920cbf44360722ef4a40f3e74830ede6ec9c02a26254",
+        "md5": "041cd857ad70ac258aea7b7f997b3327",
+        "sha256": "fdc0a6ddcc9228a0955b350509041c9321af91e928c918402d0212d5fd315355"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "041cd857ad70ac258aea7b7f997b3327",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 335673,
+      "upload_time": "2026-11-06T15:01:11",
+      "upload_time_iso_8601": "2026-11-06T15:01:11.135198Z",
+      "url": "https://files.pythonhosted.org/packages/1b/33/f72b9252b63c3a56920cbf44360722ef4a40f3e74830ede6ec9c02a26254/jiter-0.19.0-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "eff9a422ccb7f89adc6238a860bea22816fae1d903a48289dccff44a1399b49b",
+        "md5": "019a6ca5febb8943fdf17dfc800a8b74",
+        "sha256": "e0238393882c0737846239bf4a553140e27d6b6781e87f570e7c3d671c916bab"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "019a6ca5febb8943fdf17dfc800a8b74",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 349297,
+      "upload_time": "2026-11-06T15:01:12",
+      "upload_time_iso_8601": "2026-11-06T15:01:12.461122Z",
+      "url": "https://files.pythonhosted.org/packages/ef/f9/a422ccb7f89adc6238a860bea22816fae1d903a48289dccff44a1399b49b/jiter-0.19.0-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "430637a1051b8fe6189c9cc87d4483fc3b30841b9678cba95caddcadc77d6ead",
+        "md5": "0cf6e3ff060d758bb2e9ef747a33b18f",
+        "sha256": "cc4a2b70ecd4f102583344c1f8cc5dc11618665b1889286bb3b4279c19b337dd"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "0cf6e3ff060d758bb2e9ef747a33b18f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 337119,
+      "upload_time": "2026-11-06T15:01:13",
+      "upload_time_iso_8601": "2026-11-06T15:01:13.961385Z",
+      "url": "https://files.pythonhosted.org/packages/43/06/37a1051b8fe6189c9cc87d4483fc3b30841b9678cba95caddcadc77d6ead/jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "20a96de8dab28150e381b7733a27adaae42bc22af52b79a198c09ad9f046c85c",
+        "md5": "f7937d15f50c2a68bcdc59727cbd104b",
+        "sha256": "23a9cd6d7779b0022b9446d7f8b19ba81bf9631d494ca371d810d3925e10fc45"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "f7937d15f50c2a68bcdc59727cbd104b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 316181,
+      "upload_time": "2026-11-06T15:01:15",
+      "upload_time_iso_8601": "2026-11-06T15:01:15.339618Z",
+      "url": "https://files.pythonhosted.org/packages/20/a9/6de8dab28150e381b7733a27adaae42bc22af52b79a198c09ad9f046c85c/jiter-0.19.0-cp311-cp311-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "eedf78e3721c6c452a7209764d2d9760746bdbe69de7c8b93797a149c5cd80f8",
+        "md5": "fae66686597d110567ae3c95c17de86b",
+        "sha256": "2777713f5c0b49fe909ee0a68320bce095cdcdb9b7611d347d49394f24afabc0"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "fae66686597d110567ae3c95c17de86b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 481784,
+      "upload_time": "2026-11-06T15:01:17",
+      "upload_time_iso_8601": "2026-11-06T15:01:17.188643Z",
+      "url": "https://files.pythonhosted.org/packages/ee/df/78e3721c6c452a7209764d2d9760746bdbe69de7c8b93797a149c5cd80f8/jiter-0.19.0-cp311-cp311-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "52af6101a311e708c24587c44ab0b142f8d077c5b4c93285c48b63c7a99a5ed2",
+        "md5": "084d267d01f69e01240a789cbcf85325",
+        "sha256": "fe16c8e0caf7513c6b4e1c6466761b153aa16c4e18a84ddcf6dcf731b2bace1a"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "084d267d01f69e01240a789cbcf85325",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 516223,
+      "upload_time": "2026-11-06T15:01:19",
+      "upload_time_iso_8601": "2026-11-06T15:01:19.004265Z",
+      "url": "https://files.pythonhosted.org/packages/52/af/6101a311e708c24587c44ab0b142f8d077c5b4c93285c48b63c7a99a5ed2/jiter-0.19.0-cp311-cp311-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "3c72d7cc3fe03ded6f0c0c49329e542969ec180f3ecdb8c947f162914bd0c097",
+        "md5": "8ac26450d8c2561afb9e37ed89eb06d0",
+        "sha256": "7f1ce80a4f1eee5570f824300bca01b5b1d4174a84ecca6d7019c1159176519b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-win32.whl",
+      "has_sig": false,
+      "md5_digest": "8ac26450d8c2561afb9e37ed89eb06d0",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 187725,
+      "upload_time": "2026-11-06T15:01:20",
+      "upload_time_iso_8601": "2026-11-06T15:01:20.655101Z",
+      "url": "https://files.pythonhosted.org/packages/3c/72/d7cc3fe03ded6f0c0c49329e542969ec180f3ecdb8c947f162914bd0c097/jiter-0.19.0-cp311-cp311-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "6b970550927e719aca463c4ef4858ade937c434efbb4a68a66a6943cb23167fd",
+        "md5": "3a0c7a9c37565cc748b411f965d05338",
+        "sha256": "7b9107bb4ec6889f943c948d69cee0f0ef64f5c5a7f6a8a6a6c5f23e8ff5f557"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "3a0c7a9c37565cc748b411f965d05338",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 226786,
+      "upload_time": "2026-11-06T15:01:22",
+      "upload_time_iso_8601": "2026-11-06T15:01:22.018183Z",
+      "url": "https://files.pythonhosted.org/packages/6b/97/0550927e719aca463c4ef4858ade937c434efbb4a68a66a6943cb23167fd/jiter-0.19.0-cp311-cp311-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "f01ab437e2536ff37ee461f0bfd8fd7c99f541753b3737ae3c4be22a03ed9707",
+        "md5": "1525daa2912c6c42f18f2e02efc1bf01",
+        "sha256": "9cd6b141ccfac1fa05c49b579717505304caa0cfb41ab569baffcc109077e492"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp311-cp311-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "1525daa2912c6c42f18f2e02efc1bf01",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp311",
+      "requires_python": ">=3.11",
+      "size": 185632,
+      "upload_time": "2026-11-06T15:01:23",
+      "upload_time_iso_8601": "2026-11-06T15:01:23.470396Z",
+      "url": "https://files.pythonhosted.org/packages/f0/1a/b437e2536ff37ee461f0bfd8fd7c99f541753b3737ae3c4be22a03ed9707/jiter-0.19.0-cp311-cp311-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "8ccd88cf9efec4d4b6cb816233a6fbfcd842e9675012b2827c6abee4f87e53f1",
+        "md5": "45cc4ed94fce6f8a31e376f4efc99c58",
+        "sha256": "0282eae10bbccfabcb6001ced6a20abc5e05e26c6316e7729c8fc1510bd3b8e1"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-macosx_10_12_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "45cc4ed94fce6f8a31e376f4efc99c58",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 290088,
+      "upload_time": "2026-11-06T15:01:25",
+      "upload_time_iso_8601": "2026-11-06T15:01:25.103331Z",
+      "url": "https://files.pythonhosted.org/packages/8c/cd/88cf9efec4d4b6cb816233a6fbfcd842e9675012b2827c6abee4f87e53f1/jiter-0.19.0-cp312-cp312-macosx_10_12_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "8656371651ed5fdbab064b9ca39f5ceddd1bad2175bc1d4c81915eb63ac1fa3d",
+        "md5": "cf4895909c414511e0784db5600d5998",
+        "sha256": "730b0387fbea21b71b86b6975e20da7a364b04c4428eba0d15e6f0a7b20aa59b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "cf4895909c414511e0784db5600d5998",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 314238,
+      "upload_time": "2026-11-06T15:01:26",
+      "upload_time_iso_8601": "2026-11-06T15:01:26.672498Z",
+      "url": "https://files.pythonhosted.org/packages/86/56/371651ed5fdbab064b9ca39f5ceddd1bad2175bc1d4c81915eb63ac1fa3d/jiter-0.19.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "7156357172c32d0763f5cf8eb1afb8f5ded5ba314856eccbdb600fc82efe8b18",
+        "md5": "9fb549923b84fb76270539aa14db05b7",
+        "sha256": "cfbf731056b76d2d600f11ee895ca5d4d39d22d881562d65ada3ecbaf6053d25"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "9fb549923b84fb76270539aa14db05b7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 332123,
+      "upload_time": "2026-11-06T15:01:28",
+      "upload_time_iso_8601": "2026-11-06T15:01:28.273124Z",
+      "url": "https://files.pythonhosted.org/packages/71/56/357172c32d0763f5cf8eb1afb8f5ded5ba314856eccbdb600fc82efe8b18/jiter-0.19.0-cp312-cp312-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "b1a89c0e83f11fd067d1973e8f801e78d0c2ea1186aef7cd6bf9e7c847c16836",
+        "md5": "b9f3c69843a4d12d06757123cb227612",
+        "sha256": "fcce75459e06cf811395581f6d256e2535d165ec4d223b809115a59b4ea6f398"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "b9f3c69843a4d12d06757123cb227612",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 335561,
+      "upload_time": "2026-11-06T15:01:29",
+      "upload_time_iso_8601": "2026-11-06T15:01:29.834768Z",
+      "url": "https://files.pythonhosted.org/packages/b1/a8/9c0e83f11fd067d1973e8f801e78d0c2ea1186aef7cd6bf9e7c847c16836/jiter-0.19.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "0ae9d49c126dad2bc47d8e02392eb7ffae797134f021f4dcfc15bccc3b704c7a",
+        "md5": "b859f7579a441a69bb57cfc32c091ca1",
+        "sha256": "10e863d52095bc1106d22a4b9285bbe722a56d7f3e65f9a5d09ec9814a31be43"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "b859f7579a441a69bb57cfc32c091ca1",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 322601,
+      "upload_time": "2026-11-06T15:01:31",
+      "upload_time_iso_8601": "2026-11-06T15:01:31.313121Z",
+      "url": "https://files.pythonhosted.org/packages/0a/e9/d49c126dad2bc47d8e02392eb7ffae797134f021f4dcfc15bccc3b704c7a/jiter-0.19.0-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "add39085b225b080218f7ae7f3f33b746686cabefa99cbc34895fd35221df4d6",
+        "md5": "09defcc283dff0e7b787c09da59315fc",
+        "sha256": "bafc856de75f6d4400e2d839189a6aefa1c985a151893743262811495917c20c"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "09defcc283dff0e7b787c09da59315fc",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 333667,
+      "upload_time": "2026-11-06T15:01:33",
+      "upload_time_iso_8601": "2026-11-06T15:01:33.032026Z",
+      "url": "https://files.pythonhosted.org/packages/ad/d3/9085b225b080218f7ae7f3f33b746686cabefa99cbc34895fd35221df4d6/jiter-0.19.0-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "fb2dd71dbb7bb2f5954e2f33151de25721abf03771fb5368acda88f781b419d0",
+        "md5": "f03e16b2d7afaf344eaa76675c9887ec",
+        "sha256": "562d329189727922d9ee2e58f37382de1d0ec0d7a69b8d9670a23ef7ea216a49"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "f03e16b2d7afaf344eaa76675c9887ec",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 348693,
+      "upload_time": "2026-11-06T15:01:34",
+      "upload_time_iso_8601": "2026-11-06T15:01:34.541880Z",
+      "url": "https://files.pythonhosted.org/packages/fb/2d/d71dbb7bb2f5954e2f33151de25721abf03771fb5368acda88f781b419d0/jiter-0.19.0-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "8c4122f74631763c50a6ec76fec1e6a9557ffba181fe5048135520284a5746f3",
+        "md5": "0af11719fa4ccbf14b3c79cd45d393de",
+        "sha256": "0956b5f58b804221dfb929c120e6d4032138fed20c1cc0ef683a2d1326255e46"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "0af11719fa4ccbf14b3c79cd45d393de",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 338071,
+      "upload_time": "2026-11-06T15:01:35",
+      "upload_time_iso_8601": "2026-11-06T15:01:35.871506Z",
+      "url": "https://files.pythonhosted.org/packages/8c/41/22f74631763c50a6ec76fec1e6a9557ffba181fe5048135520284a5746f3/jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "9b4a66e5d347e63b452eb160b549d1bb9bc88b2e7ad4d55c900afd278b8ec85b",
+        "md5": "b63482a61f1c246e69f51b9867ab06b1",
+        "sha256": "aa8e941d7569417134d14ed982bd5cef2c9baa55748bd70601f29e59b65497a9"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "b63482a61f1c246e69f51b9867ab06b1",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 314409,
+      "upload_time": "2026-11-06T15:01:38",
+      "upload_time_iso_8601": "2026-11-06T15:01:38.148314Z",
+      "url": "https://files.pythonhosted.org/packages/9b/4a/66e5d347e63b452eb160b549d1bb9bc88b2e7ad4d55c900afd278b8ec85b/jiter-0.19.0-cp312-cp312-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "cf19919970ab010e41cc8daae6e3b225cf457b09f9ce1a8458a0b949272d312d",
+        "md5": "1f0992f8a2e6b9c841cda4548eefd3f3",
+        "sha256": "39032d61473b11a6201300a710d6f912935bb3c783f3b564f94caa4d8ea34f40"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "1f0992f8a2e6b9c841cda4548eefd3f3",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 480350,
+      "upload_time": "2026-11-06T15:01:39",
+      "upload_time_iso_8601": "2026-11-06T15:01:39.515679Z",
+      "url": "https://files.pythonhosted.org/packages/cf/19/919970ab010e41cc8daae6e3b225cf457b09f9ce1a8458a0b949272d312d/jiter-0.19.0-cp312-cp312-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "6c53fef6d7566fdc019201be101bb63056a01ac3746c4f072901318593c65a2b",
+        "md5": "955a3c4a6a1b768b89ea55d123a6ab7c",
+        "sha256": "1427fd34cf36db7c13d9643465a9fe00bfcc9ba969d8a633e43a4e2525afb565"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "955a3c4a6a1b768b89ea55d123a6ab7c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 515375,
+      "upload_time": "2026-11-06T15:01:40",
+      "upload_time_iso_8601": "2026-11-06T15:01:40.900610Z",
+      "url": "https://files.pythonhosted.org/packages/6c/53/fef6d7566fdc019201be101bb63056a01ac3746c4f072901318593c65a2b/jiter-0.19.0-cp312-cp312-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "50940eb1a877a9e34fe757aa6fbcb9e19a996540283fafa4826c4fff816087bc",
+        "md5": "8ef95537b919769226c84cf7f8f7c7bc",
+        "sha256": "178bdffd86ccaf25fda33dee522b046720b1f617f5b72864a720a4e88d574fc6"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-win32.whl",
+      "has_sig": false,
+      "md5_digest": "8ef95537b919769226c84cf7f8f7c7bc",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 185353,
+      "upload_time": "2026-11-06T15:01:42",
+      "upload_time_iso_8601": "2026-11-06T15:01:42.628683Z",
+      "url": "https://files.pythonhosted.org/packages/50/94/0eb1a877a9e34fe757aa6fbcb9e19a996540283fafa4826c4fff816087bc/jiter-0.19.0-cp312-cp312-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "107f9d1dd194cc52698a9c7116b0b464826cc1a2feda2afd12fa562182ff27d6",
+        "md5": "bb6685ec699c974ba1e1a3c49c7b52b7",
+        "sha256": "f64154096d9aa5462ef3c4f48d624492602d0073d54d30c20c08793387f67e42"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "bb6685ec699c974ba1e1a3c49c7b52b7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 225500,
+      "upload_time": "2026-11-06T15:01:43",
+      "upload_time_iso_8601": "2026-11-06T15:01:43.975730Z",
+      "url": "https://files.pythonhosted.org/packages/10/7f/9d1dd194cc52698a9c7116b0b464826cc1a2feda2afd12fa562182ff27d6/jiter-0.19.0-cp312-cp312-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "98d95065590d951e03216b7b0beba984d397d1e724201dc57184503f79d696eb",
+        "md5": "85ea76c6cb35f18bd500ea2e9dbf0168",
+        "sha256": "d9cf0a878f99f97335023f51bf07e1f81c19ce13636b06347c8b548e3a26bc70"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp312-cp312-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "85ea76c6cb35f18bd500ea2e9dbf0168",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp312",
+      "requires_python": ">=3.11",
+      "size": 181832,
+      "upload_time": "2026-11-06T15:01:45",
+      "upload_time_iso_8601": "2026-11-06T15:01:45.279764Z",
+      "url": "https://files.pythonhosted.org/packages/98/d9/5065590d951e03216b7b0beba984d397d1e724201dc57184503f79d696eb/jiter-0.19.0-cp312-cp312-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "c4b09af5c95d02e75ec5ee2c45ab37a7ead761cfbf1807b6b568944baa371699",
+        "md5": "6b5464c62f88d1b0f07b13c4a2fa4d0b",
+        "sha256": "ee63ba51f837d5a4bc2d79f6255ef0e754922519b172099fe4b9e8b1a6c85513"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-macosx_10_12_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "6b5464c62f88d1b0f07b13c4a2fa4d0b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 289637,
+      "upload_time": "2026-11-06T15:01:46",
+      "upload_time_iso_8601": "2026-11-06T15:01:46.615770Z",
+      "url": "https://files.pythonhosted.org/packages/c4/b0/9af5c95d02e75ec5ee2c45ab37a7ead761cfbf1807b6b568944baa371699/jiter-0.19.0-cp313-cp313-macosx_10_12_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "7231826662abf9197a96ac347f4f7456bca96e751de71ad8983de1ae06f210ef",
+        "md5": "b061df89302216bc15834b2829d895e3",
+        "sha256": "9ea284d5a9391fa7b6bec676569a91463325298532887d3b324b27d541f6ffc1"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "b061df89302216bc15834b2829d895e3",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 315796,
+      "upload_time": "2026-11-06T15:01:48",
+      "upload_time_iso_8601": "2026-11-06T15:01:48.327252Z",
+      "url": "https://files.pythonhosted.org/packages/72/31/826662abf9197a96ac347f4f7456bca96e751de71ad8983de1ae06f210ef/jiter-0.19.0-cp313-cp313-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "76c2a4e62a7af0cd7f17423593437b721f4035b025b1d4ac0f2b996ed6d059c4",
+        "md5": "3f749d58973d365c64acd7d56318791e",
+        "sha256": "345f9f5dc1496a17b83cbbe7c351f94ddcd77b853518b0382b82702652353c9e"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "3f749d58973d365c64acd7d56318791e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 331137,
+      "upload_time": "2026-11-06T15:01:49",
+      "upload_time_iso_8601": "2026-11-06T15:01:49.675682Z",
+      "url": "https://files.pythonhosted.org/packages/76/c2/a4e62a7af0cd7f17423593437b721f4035b025b1d4ac0f2b996ed6d059c4/jiter-0.19.0-cp313-cp313-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "aa60edd90b139888ec1f40ff1d37b5d446447164806dc607706b933172277ab3",
+        "md5": "a517516c07e6dd4bf9a0676827b8b040",
+        "sha256": "d056e8cf0ad1c4676ae559311d4a90b2613ca415452f5072bee62ee7424a094a"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "a517516c07e6dd4bf9a0676827b8b040",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 335268,
+      "upload_time": "2026-11-06T15:01:51",
+      "upload_time_iso_8601": "2026-11-06T15:01:51.172379Z",
+      "url": "https://files.pythonhosted.org/packages/aa/60/edd90b139888ec1f40ff1d37b5d446447164806dc607706b933172277ab3/jiter-0.19.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "cfd15a5a8684097942c24854f4308b36cf630ed573a94b06305dc146c74e0bb7",
+        "md5": "a61ffc27585c6f968ba53cab5fa51cfb",
+        "sha256": "62fda39be2cd67deca433e8ff9b125b285a592c5b5a439a5e80ba18337a73d2a"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "a61ffc27585c6f968ba53cab5fa51cfb",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 321592,
+      "upload_time": "2026-11-06T15:01:52",
+      "upload_time_iso_8601": "2026-11-06T15:01:52.580565Z",
+      "url": "https://files.pythonhosted.org/packages/cf/d1/5a5a8684097942c24854f4308b36cf630ed573a94b06305dc146c74e0bb7/jiter-0.19.0-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "fc94f4466e2ada992e82f4967021953121039998b8e4ad83ebfb2b6e2c2a401c",
+        "md5": "7ee1ea94ebe9b3fa078f250d7c77daec",
+        "sha256": "a09edc861155f4df705a382e0d241e0ba4bf504a1438a6cd3a94e8d3fe2cf37d"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "7ee1ea94ebe9b3fa078f250d7c77daec",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 332880,
+      "upload_time": "2026-11-06T15:01:53",
+      "upload_time_iso_8601": "2026-11-06T15:01:53.849083Z",
+      "url": "https://files.pythonhosted.org/packages/fc/94/f4466e2ada992e82f4967021953121039998b8e4ad83ebfb2b6e2c2a401c/jiter-0.19.0-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "1fb311a1d37dcdca6edc003ac6f2512c1dd37b0f0c2dbf7c988e5213e1b29d19",
+        "md5": "62e4935e7b032b742ab91fc6e70ca3ed",
+        "sha256": "fc13db05062df81357bdb926fc6b1014ce8ebef511a0fe7520b818f43b74fe5b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "62e4935e7b032b742ab91fc6e70ca3ed",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 348166,
+      "upload_time": "2026-11-06T15:01:55",
+      "upload_time_iso_8601": "2026-11-06T15:01:55.216835Z",
+      "url": "https://files.pythonhosted.org/packages/1f/b3/11a1d37dcdca6edc003ac6f2512c1dd37b0f0c2dbf7c988e5213e1b29d19/jiter-0.19.0-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "30f175de49da39833a8be13b47468b99876c1f4a96b301c6a3fa3ad6a7d87e7d",
+        "md5": "cb97c309125a430867f16811805fd6c5",
+        "sha256": "3b27d6bec319dc17cdced13e495f90ce066676ca296fc56f2dd2128f6a7599ed"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "cb97c309125a430867f16811805fd6c5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 335970,
+      "upload_time": "2026-11-06T15:01:56",
+      "upload_time_iso_8601": "2026-11-06T15:01:56.493782Z",
+      "url": "https://files.pythonhosted.org/packages/30/f1/75de49da39833a8be13b47468b99876c1f4a96b301c6a3fa3ad6a7d87e7d/jiter-0.19.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "6a956ceb994aae2511e94da56a3def4795e0b797357af252c824bdfdaae70323",
+        "md5": "3d3be2db85a183cd459d8febc8c24a8d",
+        "sha256": "541669df0273fafdc506e89d7750afd528b6094586f87c01291c62f3273575ed"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "3d3be2db85a183cd459d8febc8c24a8d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 313765,
+      "upload_time": "2026-11-06T15:01:57",
+      "upload_time_iso_8601": "2026-11-06T15:01:57.768258Z",
+      "url": "https://files.pythonhosted.org/packages/6a/95/6ceb994aae2511e94da56a3def4795e0b797357af252c824bdfdaae70323/jiter-0.19.0-cp313-cp313-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "02a9ee7f3f2ceacb6e4593cfe9d9b7eff3b2b404efe2e05e152070a50abe42a9",
+        "md5": "aff136cce2e04fb5571d8ec1e1882020",
+        "sha256": "bcf434316c96f58b4623500c01498506cc1d3fb689e948158a5955dc245202a4"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "aff136cce2e04fb5571d8ec1e1882020",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 479932,
+      "upload_time": "2026-11-06T15:01:59",
+      "upload_time_iso_8601": "2026-11-06T15:01:59.149648Z",
+      "url": "https://files.pythonhosted.org/packages/02/a9/ee7f3f2ceacb6e4593cfe9d9b7eff3b2b404efe2e05e152070a50abe42a9/jiter-0.19.0-cp313-cp313-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "f550127a653d5292c6d9e6ec993c3948e3b9f3d0fbc6af91094dbab175ee8d3e",
+        "md5": "f2d98083172a137fb5854ef97f3ed669",
+        "sha256": "8b9d75a51df8f3b6fa7e25a0c0d7c4735e9d2196d6441e5a7c5b4ef1b76cd8bd"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "f2d98083172a137fb5854ef97f3ed669",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 514729,
+      "upload_time": "2026-11-06T15:02:00",
+      "upload_time_iso_8601": "2026-11-06T15:02:00.695443Z",
+      "url": "https://files.pythonhosted.org/packages/f5/50/127a653d5292c6d9e6ec993c3948e3b9f3d0fbc6af91094dbab175ee8d3e/jiter-0.19.0-cp313-cp313-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "542317c033c7336a5ec7d4c6b10edb851c96ffc9c0652d9f5b14ea5bae6028de",
+        "md5": "902ca16f6b9b17b967c226ac5c308524",
+        "sha256": "a39f45078cc2b75ac91b48833093c033e374f8224ad38576ebba06398a1de96b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-win32.whl",
+      "has_sig": false,
+      "md5_digest": "902ca16f6b9b17b967c226ac5c308524",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 184740,
+      "upload_time": "2026-11-06T15:02:02",
+      "upload_time_iso_8601": "2026-11-06T15:02:02.231510Z",
+      "url": "https://files.pythonhosted.org/packages/54/23/17c033c7336a5ec7d4c6b10edb851c96ffc9c0652d9f5b14ea5bae6028de/jiter-0.19.0-cp313-cp313-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "2dcec11a38ccc9d4fdb0c092cf583919ecff62724d39ad3556b5324173dad1ee",
+        "md5": "50b812f2119f53c909a75f333ab12c6c",
+        "sha256": "050dd505e407c028aa76b9b4a379a06f79f484c3b256d99a7fea118d863c9a79"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "50b812f2119f53c909a75f333ab12c6c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 223145,
+      "upload_time": "2026-11-06T15:02:03",
+      "upload_time_iso_8601": "2026-11-06T15:02:03.485451Z",
+      "url": "https://files.pythonhosted.org/packages/2d/ce/c11a38ccc9d4fdb0c092cf583919ecff62724d39ad3556b5324173dad1ee/jiter-0.19.0-cp313-cp313-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "4e54d63c0ed96e4d2b6f4a64ada70a8eaedbd8849416045821d70c27d26c2dcb",
+        "md5": "dffbf2777553f91b9482afde88de6e62",
+        "sha256": "96b8d6795c8e8121d0a99b2c8f60ca4db02ff8063205bf2c9712e2714a52ea9f"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp313-cp313-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "dffbf2777553f91b9482afde88de6e62",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp313",
+      "requires_python": ">=3.11",
+      "size": 181228,
+      "upload_time": "2026-11-06T15:02:04",
+      "upload_time_iso_8601": "2026-11-06T15:02:04.664927Z",
+      "url": "https://files.pythonhosted.org/packages/4e/54/d63c0ed96e4d2b6f4a64ada70a8eaedbd8849416045821d70c27d26c2dcb/jiter-0.19.0-cp313-cp313-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "217c4e294eece8901d8b56cb7c7d8504ad4da16a402867d89af1505034a0df93",
+        "md5": "1dd8df3b305b6dad7bbef5b17aad92fa",
+        "sha256": "cfcf2473b941e8695b496ce9dc155f772ad97d98be5071ebf1e4e4bbfe00f632"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-macosx_10_12_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "1dd8df3b305b6dad7bbef5b17aad92fa",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 291741,
+      "upload_time": "2026-11-06T15:02:05",
+      "upload_time_iso_8601": "2026-11-06T15:02:05.931556Z",
+      "url": "https://files.pythonhosted.org/packages/21/7c/4e294eece8901d8b56cb7c7d8504ad4da16a402867d89af1505034a0df93/jiter-0.19.0-cp314-cp314-macosx_10_12_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "70d2c81dfd6c0c60891341ac7ae7e8d0a4c7eea5d9693a3ad205e053f6c50d4a",
+        "md5": "39d05c71bf8a1769fcf6d33d7dde858c",
+        "sha256": "e8dc4fb0fe3a5e36a373933340f4353da816c6de684a57908633504df3c2c90b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "39d05c71bf8a1769fcf6d33d7dde858c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 316068,
+      "upload_time": "2026-11-06T15:02:07",
+      "upload_time_iso_8601": "2026-11-06T15:02:07.193734Z",
+      "url": "https://files.pythonhosted.org/packages/70/d2/c81dfd6c0c60891341ac7ae7e8d0a4c7eea5d9693a3ad205e053f6c50d4a/jiter-0.19.0-cp314-cp314-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "8f515960eb532971f27ac0962f8a05c438224d1f9cd548772df14c4064a0c7fa",
+        "md5": "32d3d1d095a5e625d30034f22d40d059",
+        "sha256": "d2358442c7c45e1761b546b458a3c5bcd7d571838e2340a397464475f688494d"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "32d3d1d095a5e625d30034f22d40d059",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 334264,
+      "upload_time": "2026-11-06T15:02:08",
+      "upload_time_iso_8601": "2026-11-06T15:02:08.514359Z",
+      "url": "https://files.pythonhosted.org/packages/8f/51/5960eb532971f27ac0962f8a05c438224d1f9cd548772df14c4064a0c7fa/jiter-0.19.0-cp314-cp314-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "e57f3b131a083dd46d495120ee92318f2dd07870eae853df3ab8c0a8f977f1a3",
+        "md5": "9a97c367bcace32ddb449d4a83f4cfcb",
+        "sha256": "95b75f42a112e39ddd0b8683b4ccf6319a182460afdc4bb6828423eeeef97a6f"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "9a97c367bcace32ddb449d4a83f4cfcb",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 338039,
+      "upload_time": "2026-11-06T15:02:09",
+      "upload_time_iso_8601": "2026-11-06T15:02:09.819400Z",
+      "url": "https://files.pythonhosted.org/packages/e5/7f/3b131a083dd46d495120ee92318f2dd07870eae853df3ab8c0a8f977f1a3/jiter-0.19.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "d92c62c8ae6b16f3e369ed2d95690ba747b8319d0a96693d1d57ec2d306bf256",
+        "md5": "5ec755fe30c22e59c507a3f00e6f85da",
+        "sha256": "d5cdf03154ba3867707f48454e3f9235df7a0f772cf4c9f57e4004f7c67d9821"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "5ec755fe30c22e59c507a3f00e6f85da",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 324016,
+      "upload_time": "2026-11-06T15:02:11",
+      "upload_time_iso_8601": "2026-11-06T15:02:11.195030Z",
+      "url": "https://files.pythonhosted.org/packages/d9/2c/62c8ae6b16f3e369ed2d95690ba747b8319d0a96693d1d57ec2d306bf256/jiter-0.19.0-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "f7e3516e16d89f93b657bc62fbc010cf96cff967c58b23874da8ea494d420b08",
+        "md5": "aff3b79f9c07adf56cd42367da8b4232",
+        "sha256": "dac2525467cca169c3f8049e04e69334eecbd38caa1b0b10a11d9cf07c7d5871"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "aff3b79f9c07adf56cd42367da8b4232",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 335866,
+      "upload_time": "2026-11-06T15:02:12",
+      "upload_time_iso_8601": "2026-11-06T15:02:12.701211Z",
+      "url": "https://files.pythonhosted.org/packages/f7/e3/516e16d89f93b657bc62fbc010cf96cff967c58b23874da8ea494d420b08/jiter-0.19.0-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "dd3d0899ef2a0cc7a31935a450a0cadd9708754cd1e3498268d3bce44760f9a3",
+        "md5": "b4b2ef46cd1d9a57b09ae99736a42ca7",
+        "sha256": "71361b3484086f538674ad37af5b4d5e86c04c39ca79b026cbd41cb63476dc72"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "b4b2ef46cd1d9a57b09ae99736a42ca7",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 350517,
+      "upload_time": "2026-11-06T15:02:14",
+      "upload_time_iso_8601": "2026-11-06T15:02:14.103896Z",
+      "url": "https://files.pythonhosted.org/packages/dd/3d/0899ef2a0cc7a31935a450a0cadd9708754cd1e3498268d3bce44760f9a3/jiter-0.19.0-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "d06a8ec186d2307054a54a7656cb0fe1a186970f7b8740c08701874e3dffcf82",
+        "md5": "77a339b1edde7b946e72ded8120d3023",
+        "sha256": "def1f12b5cef4f53c30ec89d1644c6c5500b343f1ec5e9ac8010dad8c0a41d7b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "77a339b1edde7b946e72ded8120d3023",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 338365,
+      "upload_time": "2026-11-06T15:02:15",
+      "upload_time_iso_8601": "2026-11-06T15:02:15.515695Z",
+      "url": "https://files.pythonhosted.org/packages/d0/6a/8ec186d2307054a54a7656cb0fe1a186970f7b8740c08701874e3dffcf82/jiter-0.19.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "4c4d1f0c4a9d0e529025e5292416f52b0a0efff7f9b9efac56f345aea91ed0e7",
+        "md5": "c94b6503d632bc8d3f3c113fcae6dfe6",
+        "sha256": "62d0ab327933a8cc5cba2ff2a1ff83400eb10bee1694eb1cc0c4c83296855d56"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "c94b6503d632bc8d3f3c113fcae6dfe6",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 316480,
+      "upload_time": "2026-11-06T15:02:16",
+      "upload_time_iso_8601": "2026-11-06T15:02:16.918595Z",
+      "url": "https://files.pythonhosted.org/packages/4c/4d/1f0c4a9d0e529025e5292416f52b0a0efff7f9b9efac56f345aea91ed0e7/jiter-0.19.0-cp314-cp314-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "95c872f6f2a6ce44d5aca96440498d5144abd2a509c58e0f53e4a039bdebbf7a",
+        "md5": "84c09249375f2255b84ca9b00c0efa38",
+        "sha256": "9b9e55e0182f9ff9da2e34ee92492f30ab99bd276cad496fa56feb7a64148dd8"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "84c09249375f2255b84ca9b00c0efa38",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 482150,
+      "upload_time": "2026-11-06T15:02:18",
+      "upload_time_iso_8601": "2026-11-06T15:02:18.285720Z",
+      "url": "https://files.pythonhosted.org/packages/95/c8/72f6f2a6ce44d5aca96440498d5144abd2a509c58e0f53e4a039bdebbf7a/jiter-0.19.0-cp314-cp314-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "2a53f78cf27995858d32f212ff825addb32eabd70c896a530e624f36d20ac1f0",
+        "md5": "e0524c79345dc23952c58b63e1eda9ba",
+        "sha256": "1433a914536ac5da69f91cc7743ac2f64d3705db2de52f0715ecd00fed2c95fa"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "e0524c79345dc23952c58b63e1eda9ba",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 516946,
+      "upload_time": "2026-11-06T15:02:19",
+      "upload_time_iso_8601": "2026-11-06T15:02:19.661690Z",
+      "url": "https://files.pythonhosted.org/packages/2a/53/f78cf27995858d32f212ff825addb32eabd70c896a530e624f36d20ac1f0/jiter-0.19.0-cp314-cp314-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "ceaa14e436a6a0fa643a66867f32e68e9683e5ccfaa8ff6df13781611dc62783",
+        "md5": "beefb6648398e06e09c8e246515dd581",
+        "sha256": "707b8194222a343c4a5e1574df95f5ade03e3f1cbdba77d8c89c6af0f40d92cd"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "has_sig": false,
+      "md5_digest": "beefb6648398e06e09c8e246515dd581",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 111991,
+      "upload_time": "2026-11-06T15:02:21",
+      "upload_time_iso_8601": "2026-11-06T15:02:21.062074Z",
+      "url": "https://files.pythonhosted.org/packages/ce/aa/14e436a6a0fa643a66867f32e68e9683e5ccfaa8ff6df13781611dc62783/jiter-0.19.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "16b05f5bfb4fa82b85f6027eb9e46e4001a0d2ba3f92370c3cff565d87706419",
+        "md5": "99e5fc82675aa4c5a006961945211260",
+        "sha256": "d0b16e19a7ea17ab0fc6089ded12040d46afbd9681c7978012044dc7ff0073aa"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "99e5fc82675aa4c5a006961945211260",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 317990,
+      "upload_time": "2026-11-06T15:02:26",
+      "upload_time_iso_8601": "2026-11-06T15:02:26.154776Z",
+      "url": "https://files.pythonhosted.org/packages/16/b0/5f5bfb4fa82b85f6027eb9e46e4001a0d2ba3f92370c3cff565d87706419/jiter-0.19.0-cp314-cp314t-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "79fc99ec7c673c2b5eff83e52bc1fd23265c4fac8a5236b19d21ddde05cbffc9",
+        "md5": "7f1a65fc37680a6c673588eabd2c67b5",
+        "sha256": "6f476b368da302a9cf6dece5af4979dac8b71a8986d69e47ce5a71f2cdea08ec"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "7f1a65fc37680a6c673588eabd2c67b5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 334774,
+      "upload_time": "2026-11-06T15:02:27",
+      "upload_time_iso_8601": "2026-11-06T15:02:27.530853Z",
+      "url": "https://files.pythonhosted.org/packages/79/fc/99ec7c673c2b5eff83e52bc1fd23265c4fac8a5236b19d21ddde05cbffc9/jiter-0.19.0-cp314-cp314t-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "cd6e95ccd4c6770eeb9946733bea3eb19882cf170c02a5cabe23c3dc675ddb29",
+        "md5": "16e40b10e68b3e93a3f7ff7b6d68f2e8",
+        "sha256": "c094e472d6e54bfed6c78ef8595c27cf46b76d287f5cebb5264569f9b02b3737"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "16e40b10e68b3e93a3f7ff7b6d68f2e8",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 336708,
+      "upload_time": "2026-11-06T15:02:28",
+      "upload_time_iso_8601": "2026-11-06T15:02:28.897988Z",
+      "url": "https://files.pythonhosted.org/packages/cd/6e/95ccd4c6770eeb9946733bea3eb19882cf170c02a5cabe23c3dc675ddb29/jiter-0.19.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "38d88abec81697c8d6d6c0c55712ef6a57233e30913e849a4248fdfa859d1fdd",
+        "md5": "6a17514b3c873e1f0ed44eb364395e0e",
+        "sha256": "825a0b9c30ff5b12698cec9d034b568a1f26b2bc888acd1bd009d0efa1de081d"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "6a17514b3c873e1f0ed44eb364395e0e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 322945,
+      "upload_time": "2026-11-06T15:02:30",
+      "upload_time_iso_8601": "2026-11-06T15:02:30.174356Z",
+      "url": "https://files.pythonhosted.org/packages/38/d8/8abec81697c8d6d6c0c55712ef6a57233e30913e849a4248fdfa859d1fdd/jiter-0.19.0-cp314-cp314t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "420a159a0276519b1b30335e3f10b9518c696dd7a982208eb78d22ec7b595866",
+        "md5": "cd5b73a2f9164cd3043e8cb0b5489180",
+        "sha256": "e8f7d3072bd68b6ccc264bfe6600b0f730997bb414c7a274c317804f8f90c871"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "cd5b73a2f9164cd3043e8cb0b5489180",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 335349,
+      "upload_time": "2026-11-06T15:02:32",
+      "upload_time_iso_8601": "2026-11-06T15:02:32.366647Z",
+      "url": "https://files.pythonhosted.org/packages/42/0a/159a0276519b1b30335e3f10b9518c696dd7a982208eb78d22ec7b595866/jiter-0.19.0-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "6cf41dbc8a61d109985a65262972a9ce5bb59249585542d3ffd2d0cf7d6f1152",
+        "md5": "804515e278e8c14b5c84d3f075aa2081",
+        "sha256": "ab7a041b4c4a0afb160470839bbcafa3f5fea5572e0d1d46bd5239beeb30b19a"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "804515e278e8c14b5c84d3f075aa2081",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 350611,
+      "upload_time": "2026-11-06T15:02:34",
+      "upload_time_iso_8601": "2026-11-06T15:02:34.094579Z",
+      "url": "https://files.pythonhosted.org/packages/6c/f4/1dbc8a61d109985a65262972a9ce5bb59249585542d3ffd2d0cf7d6f1152/jiter-0.19.0-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "d6590a6944592a79a78104cec927cb5ce68400c152299a9129fea63e1dc296ae",
+        "md5": "6e375f6c637e8ae72270583c052375e8",
+        "sha256": "f7cf95dcab93e61fb58f395eedd4924557c8b08cc044933a4b7918c3d20751d7"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "6e375f6c637e8ae72270583c052375e8",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 338402,
+      "upload_time": "2026-11-06T15:02:35",
+      "upload_time_iso_8601": "2026-11-06T15:02:35.352949Z",
+      "url": "https://files.pythonhosted.org/packages/d6/59/0a6944592a79a78104cec927cb5ce68400c152299a9129fea63e1dc296ae/jiter-0.19.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "3ceb1ff411f106d18026527a12af8e4f2b0a4c589d64bec71d4f6eae3344fdd5",
+        "md5": "fa86cc091e88f95df9bc940b0979c5e2",
+        "sha256": "a01d50640fb033259858f9203292aaf4dc9eb903d5646c529ba5be655a982a9b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "fa86cc091e88f95df9bc940b0979c5e2",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 316165,
+      "upload_time": "2026-11-06T15:02:37",
+      "upload_time_iso_8601": "2026-11-06T15:02:37.140933Z",
+      "url": "https://files.pythonhosted.org/packages/3c/eb/1ff411f106d18026527a12af8e4f2b0a4c589d64bec71d4f6eae3344fdd5/jiter-0.19.0-cp314-cp314t-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "e47317b8c34e48dc33c30a5db75550769cf930cc62de37d46b8c540f613081a2",
+        "md5": "f8b78cfb63c4261e13e96b5d62092b2e",
+        "sha256": "4ddc2617d3725c37501737f9725694fac10f2fb3f274adbfabc521bea7200d9a"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "f8b78cfb63c4261e13e96b5d62092b2e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 481091,
+      "upload_time": "2026-11-06T15:02:39",
+      "upload_time_iso_8601": "2026-11-06T15:02:39.009718Z",
+      "url": "https://files.pythonhosted.org/packages/e4/73/17b8c34e48dc33c30a5db75550769cf930cc62de37d46b8c540f613081a2/jiter-0.19.0-cp314-cp314t-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "1d1a2ecaab02af01e885a216a0dc0930e060325b81f5580c80cd69cfdf1d9827",
+        "md5": "6e016b4f3df85cd0d98c59e0a00d0e84",
+        "sha256": "c528273371289b506762bfda85094b55e298082b7cc2259f0d01ee30d61b771c"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "6e016b4f3df85cd0d98c59e0a00d0e84",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 515502,
+      "upload_time": "2026-11-06T15:02:40",
+      "upload_time_iso_8601": "2026-11-06T15:02:40.505849Z",
+      "url": "https://files.pythonhosted.org/packages/1d/1a/2ecaab02af01e885a216a0dc0930e060325b81f5580c80cd69cfdf1d9827/jiter-0.19.0-cp314-cp314t-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "ed879c3917a60c381132af4d06eab58210a171b74a18060a27590f338dbf21b3",
+        "md5": "d6aad3123911369624fd25b28ff882a2",
+        "sha256": "521438d81c8c42293e09297441de331731f576ba647e7dd6c05698d873c17c34"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-win32.whl",
+      "has_sig": false,
+      "md5_digest": "d6aad3123911369624fd25b28ff882a2",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 185092,
+      "upload_time": "2026-11-06T15:02:41",
+      "upload_time_iso_8601": "2026-11-06T15:02:41.810325Z",
+      "url": "https://files.pythonhosted.org/packages/ed/87/9c3917a60c381132af4d06eab58210a171b74a18060a27590f338dbf21b3/jiter-0.19.0-cp314-cp314t-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "4ef50aea271de1d0194634c235d5d864006658282fad462beee2e5268ea57dd5",
+        "md5": "ea09202ac5252c12959a36f01c51a378",
+        "sha256": "f2531f55026fca2c448148c7d9371117f801e0df7a084af62133b3d775564ebd"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "ea09202ac5252c12959a36f01c51a378",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 227614,
+      "upload_time": "2026-11-06T15:02:43",
+      "upload_time_iso_8601": "2026-11-06T15:02:43.234709Z",
+      "url": "https://files.pythonhosted.org/packages/4e/f5/0aea271de1d0194634c235d5d864006658282fad462beee2e5268ea57dd5/jiter-0.19.0-cp314-cp314t-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "91da69a37a4c11a9d5a2f70e9704081474489a05a379e5baece7454fad5a7481",
+        "md5": "d82696acb4dff75b618c65ef5d5045de",
+        "sha256": "8167c2cd6fd39b2b9428061cbb03889ba17a45df2285307750eb720b9befee03"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314t-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "d82696acb4dff75b618c65ef5d5045de",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 183029,
+      "upload_time": "2026-11-06T15:02:44",
+      "upload_time_iso_8601": "2026-11-06T15:02:44.597007Z",
+      "url": "https://files.pythonhosted.org/packages/91/da/69a37a4c11a9d5a2f70e9704081474489a05a379e5baece7454fad5a7481/jiter-0.19.0-cp314-cp314t-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "c7e3d80e254dd1a85d585943046b9ba652cf01b3338beabb2035a7f5df82a906",
+        "md5": "b932727ad22781b6a5722baec3ffbb3f",
+        "sha256": "512b07721e67a3036db5966173885bebbffd1b0b1583b56f08bd52723865b382"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-win32.whl",
+      "has_sig": false,
+      "md5_digest": "b932727ad22781b6a5722baec3ffbb3f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 186542,
+      "upload_time": "2026-11-06T15:02:22",
+      "upload_time_iso_8601": "2026-11-06T15:02:22.323220Z",
+      "url": "https://files.pythonhosted.org/packages/c7/e3/d80e254dd1a85d585943046b9ba652cf01b3338beabb2035a7f5df82a906/jiter-0.19.0-cp314-cp314-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "62020a387aedb729da03acb860ba38330a2abb94893809b47d3ce5088f3edc43",
+        "md5": "7e8383d2283f928cce1289f79a952510",
+        "sha256": "76cb5b95b07f853911a39835de285da6954f44634890c26dd6ecdfc465fc977c"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "7e8383d2283f928cce1289f79a952510",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 225421,
+      "upload_time": "2026-11-06T15:02:23",
+      "upload_time_iso_8601": "2026-11-06T15:02:23.586112Z",
+      "url": "https://files.pythonhosted.org/packages/62/02/0a387aedb729da03acb860ba38330a2abb94893809b47d3ce5088f3edc43/jiter-0.19.0-cp314-cp314-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "8ecfce7abfc44da37c7807d244a400309c69d211a4704b2b37b2a3d022ea0897",
+        "md5": "a3b1dbaaa6a10874bb51e0b8ec20855d",
+        "sha256": "12d90242083e7ce352d12dc8b04daee4b6c29314385bc84ecd2b809d0607fbc3"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp314-cp314-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "a3b1dbaaa6a10874bb51e0b8ec20855d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.11",
+      "size": 182873,
+      "upload_time": "2026-11-06T15:02:24",
+      "upload_time_iso_8601": "2026-11-06T15:02:24.874091Z",
+      "url": "https://files.pythonhosted.org/packages/8e/cf/ce7abfc44da37c7807d244a400309c69d211a4704b2b37b2a3d022ea0897/jiter-0.19.0-cp314-cp314-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "74b7ec514207195a7dbe7437239f9b55f36de1cd577716eddcc3cc69b5e8064c",
+        "md5": "0003d5490588728f28a7ade9c70db15a",
+        "sha256": "1ed2bfe0518f584fb0dc22b36412d7c6d19529b5682de79e67b44666034938bd"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-macosx_10_12_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "0003d5490588728f28a7ade9c70db15a",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 291909,
+      "upload_time": "2026-11-06T15:02:46",
+      "upload_time_iso_8601": "2026-11-06T15:02:46.018985Z",
+      "url": "https://files.pythonhosted.org/packages/74/b7/ec514207195a7dbe7437239f9b55f36de1cd577716eddcc3cc69b5e8064c/jiter-0.19.0-cp315-cp315-macosx_10_12_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "686609e6ba7930810191b798549c4cccbab65e5825bd27aa44b63caf8e303e67",
+        "md5": "c718100ec5e52292fd3f307c58b4b6bb",
+        "sha256": "baab631aa2a8bd139db09e56bd2f6358aebb5d7dddcac0713d07ac7fb0861ebb"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "c718100ec5e52292fd3f307c58b4b6bb",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 318969,
+      "upload_time": "2026-11-06T15:02:47",
+      "upload_time_iso_8601": "2026-11-06T15:02:47.354708Z",
+      "url": "https://files.pythonhosted.org/packages/68/66/09e6ba7930810191b798549c4cccbab65e5825bd27aa44b63caf8e303e67/jiter-0.19.0-cp315-cp315-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "ee5c7b4171cd22912b9c2bbc561e0d065439b4d65724d2c565aaeb0798c12db7",
+        "md5": "ae6e1923988b48a6d9c5723881e06acc",
+        "sha256": "13c916eed31210fcf3b5d070709adaa6c2a39fdb0ad003962663460dd5cebcaa"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "ae6e1923988b48a6d9c5723881e06acc",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 334730,
+      "upload_time": "2026-11-06T15:02:49",
+      "upload_time_iso_8601": "2026-11-06T15:02:49.221828Z",
+      "url": "https://files.pythonhosted.org/packages/ee/5c/7b4171cd22912b9c2bbc561e0d065439b4d65724d2c565aaeb0798c12db7/jiter-0.19.0-cp315-cp315-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "e0af4119de31e174a529f20b9b51cf73f90cdbc89d3c6e9dc138fa3c0dbf8efe",
+        "md5": "9ff44d4b9757ee2c27dbf03e6ecf375f",
+        "sha256": "63e17a237323b240cbb9be6c4157fcdb2b4edaf8aa267cefc52157ff6b27514e"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "9ff44d4b9757ee2c27dbf03e6ecf375f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 338040,
+      "upload_time": "2026-11-06T15:02:50",
+      "upload_time_iso_8601": "2026-11-06T15:02:50.471034Z",
+      "url": "https://files.pythonhosted.org/packages/e0/af/4119de31e174a529f20b9b51cf73f90cdbc89d3c6e9dc138fa3c0dbf8efe/jiter-0.19.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "3c6ed5b972d66811a6be98bc85087416a4cc7f38276903647fed708390862460",
+        "md5": "5baf3121bfac51a8a8742a5080ebb354",
+        "sha256": "86946bc97afcc82c79b12ca8acc87223acc2fee9b25ed3455e6abb0f3c40f722"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "5baf3121bfac51a8a8742a5080ebb354",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 324217,
+      "upload_time": "2026-11-06T15:02:51",
+      "upload_time_iso_8601": "2026-11-06T15:02:51.723520Z",
+      "url": "https://files.pythonhosted.org/packages/3c/6e/d5b972d66811a6be98bc85087416a4cc7f38276903647fed708390862460/jiter-0.19.0-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "15042ad357983c345a45474d029dee9f4b6f9f88a603e79692a4f5348b05568a",
+        "md5": "58d2d59ca67c69d963240bc979617ffc",
+        "sha256": "f614930e5bfcaed1b18fc46c197b2df5f4172180ca07d7a2690b542cb21103a2"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "58d2d59ca67c69d963240bc979617ffc",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 335734,
+      "upload_time": "2026-11-06T15:02:53",
+      "upload_time_iso_8601": "2026-11-06T15:02:53.221048Z",
+      "url": "https://files.pythonhosted.org/packages/15/04/2ad357983c345a45474d029dee9f4b6f9f88a603e79692a4f5348b05568a/jiter-0.19.0-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "d0b187f22901550c631b39de77f9376fc218d6e6c2055fe673904061f93cf812",
+        "md5": "774daaadd181cb2e3cb2cce3347f4ad0",
+        "sha256": "5315406c0c95b18e07359113fcd96d219fafac94227be2b4e77d0e30ef6225ce"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "774daaadd181cb2e3cb2cce3347f4ad0",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 350498,
+      "upload_time": "2026-11-06T15:02:54",
+      "upload_time_iso_8601": "2026-11-06T15:02:54.576139Z",
+      "url": "https://files.pythonhosted.org/packages/d0/b1/87f22901550c631b39de77f9376fc218d6e6c2055fe673904061f93cf812/jiter-0.19.0-cp315-cp315-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "675168340023ea8bbaf3abe4d37568d53c6a7f07bf498e2e9b0573d67614a493",
+        "md5": "eb620088b78a846ae59b4f58bf0c354e",
+        "sha256": "daa5bd8317d7b9a56d95af3b0b054f0d06c94a8cb68e332943d4532ef8611eef"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "eb620088b78a846ae59b4f58bf0c354e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 338750,
+      "upload_time": "2026-11-06T15:02:55",
+      "upload_time_iso_8601": "2026-11-06T15:02:55.916094Z",
+      "url": "https://files.pythonhosted.org/packages/67/51/68340023ea8bbaf3abe4d37568d53c6a7f07bf498e2e9b0573d67614a493/jiter-0.19.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "34542e2e218e9b931cb7392e43902a05517d9ddbef687b3a081aa1669a65f0ae",
+        "md5": "1dfa8ef943a59ea42b35bc1879c18c60",
+        "sha256": "977b59124adddc535a794ee75eb27f223c4dd677822a3fd74e0d17be6a52c39b"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "1dfa8ef943a59ea42b35bc1879c18c60",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 316619,
+      "upload_time": "2026-11-06T15:02:57",
+      "upload_time_iso_8601": "2026-11-06T15:02:57.249330Z",
+      "url": "https://files.pythonhosted.org/packages/34/54/2e2e218e9b931cb7392e43902a05517d9ddbef687b3a081aa1669a65f0ae/jiter-0.19.0-cp315-cp315-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "d13cfdf1690bde9ca32e53424f92a0728576399bee18490b221603e5590fbb5c",
+        "md5": "face432ea7430532701adcf964980664",
+        "sha256": "be19151fceb1a7fcdbe7b187cadf914dc54e6f0fcfe88df7a0616ee0baa71a2d"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "face432ea7430532701adcf964980664",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 482123,
+      "upload_time": "2026-11-06T15:02:58",
+      "upload_time_iso_8601": "2026-11-06T15:02:58.559194Z",
+      "url": "https://files.pythonhosted.org/packages/d1/3c/fdf1690bde9ca32e53424f92a0728576399bee18490b221603e5590fbb5c/jiter-0.19.0-cp315-cp315-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "e9f03e9c6d18b9618a4d8cfdd5ffe320004cd78459eb70c20bfd4de0b0827580",
+        "md5": "c7628b85711856d4ad4ee7da1e51fac9",
+        "sha256": "fa03bfa89a25915283cb748153db3da0fbd8fb298ed55abfba32bf3bf23d2b68"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "c7628b85711856d4ad4ee7da1e51fac9",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 516970,
+      "upload_time": "2026-11-06T15:03:00",
+      "upload_time_iso_8601": "2026-11-06T15:03:00.011000Z",
+      "url": "https://files.pythonhosted.org/packages/e9/f0/3e9c6d18b9618a4d8cfdd5ffe320004cd78459eb70c20bfd4de0b0827580/jiter-0.19.0-cp315-cp315-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "69a42b95137709553f7820e3011389d6b5cac6a66fceec2484283d0b8e0be445",
+        "md5": "10b6fb828534534e0fb555126ddbf250",
+        "sha256": "c3c3099dff0565e08ad503f2f9cf1ab8ec4a5b474042264c72517afc652e3285"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "10b6fb828534534e0fb555126ddbf250",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 316134,
+      "upload_time": "2026-11-06T15:03:05",
+      "upload_time_iso_8601": "2026-11-06T15:03:05.247276Z",
+      "url": "https://files.pythonhosted.org/packages/69/a4/2b95137709553f7820e3011389d6b5cac6a66fceec2484283d0b8e0be445/jiter-0.19.0-cp315-cp315t-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "eaa905205b79e08d710bcc62de5472e7b208365cc047361d917a829421486da2",
+        "md5": "24b74062b46e7b516ebb224d3ecf36bb",
+        "sha256": "2b26727103c0121ed2ec2e78ea23d669db71dad09128d274f1ba0aa4c07f96c5"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux1_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "24b74062b46e7b516ebb224d3ecf36bb",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 335277,
+      "upload_time": "2026-11-06T15:03:07",
+      "upload_time_iso_8601": "2026-11-06T15:03:07.090210Z",
+      "url": "https://files.pythonhosted.org/packages/ea/a9/05205b79e08d710bcc62de5472e7b208365cc047361d917a829421486da2/jiter-0.19.0-cp315-cp315t-manylinux1_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "06fe2be55dea9b0d14d44245200ed306302c8bc0e5a73977749ae5925ffb7c47",
+        "md5": "25673f80b28c64a1a933b63506f8b9a6",
+        "sha256": "80d85202190ba13c3958bb01134bde8d81300a6530e2d5cfe73b63ae9a55f408"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "25673f80b28c64a1a933b63506f8b9a6",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 336622,
+      "upload_time": "2026-11-06T15:03:08",
+      "upload_time_iso_8601": "2026-11-06T15:03:08.366649Z",
+      "url": "https://files.pythonhosted.org/packages/06/fe/2be55dea9b0d14d44245200ed306302c8bc0e5a73977749ae5925ffb7c47/jiter-0.19.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "32eb9383e49faaf67b19f8ddb1b08963668a1c1cbd236ea25f22de19e3aa4908",
+        "md5": "17cdcd32a73aff7f972077dfd6a82878",
+        "sha256": "cb7458f07137ed895d01344d321205f050fb15fa8597a29e5d9bdaac140d4678"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "has_sig": false,
+      "md5_digest": "17cdcd32a73aff7f972077dfd6a82878",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 323119,
+      "upload_time": "2026-11-06T15:03:09",
+      "upload_time_iso_8601": "2026-11-06T15:03:09.847249Z",
+      "url": "https://files.pythonhosted.org/packages/32/eb/9383e49faaf67b19f8ddb1b08963668a1c1cbd236ea25f22de19e3aa4908/jiter-0.19.0-cp315-cp315t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "cd9f75816f1f9cc27e5212991a27c99d14f9995d92e6cda2562ab527a3400f7f",
+        "md5": "853706cd05646845169f66d0a6b6748c",
+        "sha256": "7a01b76a206200d8a55111ac3d8fdc131dfdbefeaee0efca72597854aa71d6ea"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "has_sig": false,
+      "md5_digest": "853706cd05646845169f66d0a6b6748c",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 335134,
+      "upload_time": "2026-11-06T15:03:11",
+      "upload_time_iso_8601": "2026-11-06T15:03:11.786235Z",
+      "url": "https://files.pythonhosted.org/packages/cd/9f/75816f1f9cc27e5212991a27c99d14f9995d92e6cda2562ab527a3400f7f/jiter-0.19.0-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "d83b9fcb38a871223a8759d46514594b2d146d4fd50890110e3b0e47d9b7775a",
+        "md5": "236687ad781d4d8d037769bec1fb7b5e",
+        "sha256": "a628bd3603bb4a9f73d6bf659fbf8565e30902b4d7ba915e125d00aa2c3cacf7"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "has_sig": false,
+      "md5_digest": "236687ad781d4d8d037769bec1fb7b5e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 350588,
+      "upload_time": "2026-11-06T15:03:13",
+      "upload_time_iso_8601": "2026-11-06T15:03:13.177588Z",
+      "url": "https://files.pythonhosted.org/packages/d8/3b/9fcb38a871223a8759d46514594b2d146d4fd50890110e3b0e47d9b7775a/jiter-0.19.0-cp315-cp315t-manylinux2014_s390x.manylinux_2_17_s390x.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "7ee0297733d77491186cad6b239ed87231bfd670d4224f6348217656e547ca47",
+        "md5": "55366e090e2a4fff307a410424c78285",
+        "sha256": "ca0bb11753d4e24d07f579ec4b62413bb43f88d8736216b57996f4011906b20c"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "55366e090e2a4fff307a410424c78285",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 338023,
+      "upload_time": "2026-11-06T15:03:14",
+      "upload_time_iso_8601": "2026-11-06T15:03:14.546396Z",
+      "url": "https://files.pythonhosted.org/packages/7e/e0/297733d77491186cad6b239ed87231bfd670d4224f6348217656e547ca47/jiter-0.19.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "c733bfe34cf6f72ee13090169390e829b8339d769264fe3e92f2b8f211915782",
+        "md5": "d2285202c3f815b51b3e615caeda177f",
+        "sha256": "f19ebbeeae0eade71b798efc2afacdfb07402e0fcc7c0943529759f31476985e"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-manylinux_2_31_riscv64.whl",
+      "has_sig": false,
+      "md5_digest": "d2285202c3f815b51b3e615caeda177f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 315871,
+      "upload_time": "2026-11-06T15:03:15",
+      "upload_time_iso_8601": "2026-11-06T15:03:15.857122Z",
+      "url": "https://files.pythonhosted.org/packages/c7/33/bfe34cf6f72ee13090169390e829b8339d769264fe3e92f2b8f211915782/jiter-0.19.0-cp315-cp315t-manylinux_2_31_riscv64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "3d122c095a7929daa0421e0ce631b12ce7374b41ac19a9a9141e79411d483868",
+        "md5": "25a23418afd94cb32230c7e71634a66b",
+        "sha256": "49610246ac2dd94392659d94a53c8d71f2b2c92dc22f2b15a4d1b0d774f74c52"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-musllinux_1_1_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "25a23418afd94cb32230c7e71634a66b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 480771,
+      "upload_time": "2026-11-06T15:03:17",
+      "upload_time_iso_8601": "2026-11-06T15:03:17.113173Z",
+      "url": "https://files.pythonhosted.org/packages/3d/12/2c095a7929daa0421e0ce631b12ce7374b41ac19a9a9141e79411d483868/jiter-0.19.0-cp315-cp315t-musllinux_1_1_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "2dd70df9bcc5a35180d05f3b1af2813434af1eeaa9ee4dd2f54cd79cddb7ef0f",
+        "md5": "92a22edaeb51c3fa1600139fc1abdb17",
+        "sha256": "1c77841a8e98c7c765fcc804f9c1c4f66905340cab7a81c3ebdca5c4d68bfe4a"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-musllinux_1_1_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "92a22edaeb51c3fa1600139fc1abdb17",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 515629,
+      "upload_time": "2026-11-06T15:03:18",
+      "upload_time_iso_8601": "2026-11-06T15:03:18.408089Z",
+      "url": "https://files.pythonhosted.org/packages/2d/d7/0df9bcc5a35180d05f3b1af2813434af1eeaa9ee4dd2f54cd79cddb7ef0f/jiter-0.19.0-cp315-cp315t-musllinux_1_1_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "cf988c2a5ab47b4a8b4a9d9b6c12354a3a1497c20b779c44d38732a02e14e1c7",
+        "md5": "febc02ffcc9164872e4a8445b8aaa611",
+        "sha256": "3694d60669e7d8277f6366170a6944f8b9779d85417b3ee6dda3897300528141"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-win32.whl",
+      "has_sig": false,
+      "md5_digest": "febc02ffcc9164872e4a8445b8aaa611",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 185198,
+      "upload_time": "2026-11-06T15:03:19",
+      "upload_time_iso_8601": "2026-11-06T15:03:19.882833Z",
+      "url": "https://files.pythonhosted.org/packages/cf/98/8c2a5ab47b4a8b4a9d9b6c12354a3a1497c20b779c44d38732a02e14e1c7/jiter-0.19.0-cp315-cp315t-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "ea6f736254f4a132622ee3481d90cf7a521b3b3d0f8c6e3794a87bb10b88388b",
+        "md5": "0e2fcdffe7cef45fa6058c1f9667f62e",
+        "sha256": "093add0b9c12cfa04920cb9fcdc9845ff580fb374ca6a645f6d74f471a5d25f7"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "0e2fcdffe7cef45fa6058c1f9667f62e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 224870,
+      "upload_time": "2026-11-06T15:03:21",
+      "upload_time_iso_8601": "2026-11-06T15:03:21.225225Z",
+      "url": "https://files.pythonhosted.org/packages/ea/6f/736254f4a132622ee3481d90cf7a521b3b3d0f8c6e3794a87bb10b88388b/jiter-0.19.0-cp315-cp315t-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "49cc9bf0f4ea335a7b9468f7e72c2cc5d19a77f7d9ddf77f7fd9af69f82f489e",
+        "md5": "cd7fca4dbbbc3e0af3a5dce9647c9ead",
+        "sha256": "9f5ac1f8d1b0eda36d98ab5266c98deddf4d8dc5ff7e031c51f9e9f632abee2f"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315t-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "cd7fca4dbbbc3e0af3a5dce9647c9ead",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 183185,
+      "upload_time": "2026-11-06T15:03:22",
+      "upload_time_iso_8601": "2026-11-06T15:03:22.475745Z",
+      "url": "https://files.pythonhosted.org/packages/49/cc/9bf0f4ea335a7b9468f7e72c2cc5d19a77f7d9ddf77f7fd9af69f82f489e/jiter-0.19.0-cp315-cp315t-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "f2d693533d76fc10e7e06e97abf2bb6aa5bd83b9ec513e911a42cda4c7c6839a",
+        "md5": "d7240083215588f3e3f857320da7750d",
+        "sha256": "11f14da1ec8f4bc673a4fa475e84c5c7261b0239e18e0db03af55294919b5be8"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-win32.whl",
+      "has_sig": false,
+      "md5_digest": "d7240083215588f3e3f857320da7750d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 186648,
+      "upload_time": "2026-11-06T15:03:01",
+      "upload_time_iso_8601": "2026-11-06T15:03:01.346420Z",
+      "url": "https://files.pythonhosted.org/packages/f2/d6/93533d76fc10e7e06e97abf2bb6aa5bd83b9ec513e911a42cda4c7c6839a/jiter-0.19.0-cp315-cp315-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "bf6d9b480cd3bb00423c8251e322e147c9659fe8120fc345dbc0e0e8b128872a",
+        "md5": "51ae08a32bbeae3602ca6ca83d088fd4",
+        "sha256": "7981d17671689181d8b6806fac508ba6a794381f9486e62c598ead75ac857704"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "51ae08a32bbeae3602ca6ca83d088fd4",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 227504,
+      "upload_time": "2026-11-06T15:03:02",
+      "upload_time_iso_8601": "2026-11-06T15:03:02.762160Z",
+      "url": "https://files.pythonhosted.org/packages/bf/6d/9b480cd3bb00423c8251e322e147c9659fe8120fc345dbc0e0e8b128872a/jiter-0.19.0-cp315-cp315-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ac1a99c366992f6d4db9661600efe385d1bbadd4d4cf531bab976b1397691c78"
+      },
+      "digests": {
+        "blake2b_256": "3eee6e552e437dca26dc447fd1d44141b2d37d1b00530bfb3c0b92fa61ca7c53",
+        "md5": "7862b8d8d18e0bca25e8854cda715d11",
+        "sha256": "50522b7e6f3d86f038b6d3be748fcd352c1611235d54442e70458b26de324df2"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-cp315-cp315-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "7862b8d8d18e0bca25e8854cda715d11",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.11",
+      "size": 183098,
+      "upload_time": "2026-11-06T15:03:03",
+      "upload_time_iso_8601": "2026-11-06T15:03:03.971778Z",
+      "url": "https://files.pythonhosted.org/packages/3e/ee/6e552e437dca26dc447fd1d44141b2d37d1b00530bfb3c0b92fa61ca7c53/jiter-0.19.0-cp315-cp315-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "4c6766164d4be8991d7f3b7163be80c7c5e94040cc7d9ba62b4e4e4113da5f79",
+        "md5": "4ecde74d38e760b16ed1896adf8c19da",
+        "sha256": "e7682cfd9561bcdc47dbd10d2546b5b37640b4bef407f76fb434c30e4cb0ae81"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy312-graalpy250_312_native-macosx_10_12_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "4ecde74d38e760b16ed1896adf8c19da",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy312",
+      "requires_python": ">=3.11",
+      "size": 287293,
+      "upload_time": "2026-11-06T15:03:23",
+      "upload_time_iso_8601": "2026-11-06T15:03:23.746773Z",
+      "url": "https://files.pythonhosted.org/packages/4c/67/66164d4be8991d7f3b7163be80c7c5e94040cc7d9ba62b4e4e4113da5f79/jiter-0.19.0-graalpy312-graalpy250_312_native-macosx_10_12_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "ba8f94f8b4d9be8cbf8e0be61c21b368ba367d8cb57d8f5d0ef71bcc8f61ef3d",
+        "md5": "1e885454f28878cd429f482cefa9a684",
+        "sha256": "bee08505baeb38c891d884e977b20924ec13bbedfc3ff1d32cfd66a867f8e9b1"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "1e885454f28878cd429f482cefa9a684",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy312",
+      "requires_python": ">=3.11",
+      "size": 277813,
+      "upload_time": "2026-11-06T15:03:25",
+      "upload_time_iso_8601": "2026-11-06T15:03:25.476715Z",
+      "url": "https://files.pythonhosted.org/packages/ba/8f/94f8b4d9be8cbf8e0be61c21b368ba367d8cb57d8f5d0ef71bcc8f61ef3d/jiter-0.19.0-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "b35e1ba251fae0c9d689cc40b4dbedc9a6674db0d5ef5dae2af0a7a4ccaa8886",
+        "md5": "cedcf2e6c8e00e5808ad813008939043",
+        "sha256": "dd34bb5493184ca9816fc4ffb19ea7377940d5171512cfc107356a3a145a4ba2"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy312-graalpy250_312_native-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "cedcf2e6c8e00e5808ad813008939043",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy312",
+      "requires_python": ">=3.11",
+      "size": 300193,
+      "upload_time": "2026-11-06T15:03:26",
+      "upload_time_iso_8601": "2026-11-06T15:03:26.882739Z",
+      "url": "https://files.pythonhosted.org/packages/b3/5e/1ba251fae0c9d689cc40b4dbedc9a6674db0d5ef5dae2af0a7a4ccaa8886/jiter-0.19.0-graalpy312-graalpy250_312_native-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "7b0003f9750ce7fc6882c00e030f5843afaec7ab06813ebe2f0d363acaadb973",
+        "md5": "3bbd493bd0087b7d09a453638bd1136e",
+        "sha256": "885673d25907536b3bce8d61accd67a534eb3ad5fa2dc7ebfa67c4842b3b0060"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy312-graalpy250_312_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "3bbd493bd0087b7d09a453638bd1136e",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy312",
+      "requires_python": ">=3.11",
+      "size": 301132,
+      "upload_time": "2026-11-06T15:03:28",
+      "upload_time_iso_8601": "2026-11-06T15:03:28.217928Z",
+      "url": "https://files.pythonhosted.org/packages/7b/00/03f9750ce7fc6882c00e030f5843afaec7ab06813ebe2f0d363acaadb973/jiter-0.19.0-graalpy312-graalpy250_312_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "c143f7adc61beb4d2f9990ad802856324cfa5968f6b54c9dff91e16acc866b0b",
+        "md5": "041683c1376689e472b8f85cda352d4a",
+        "sha256": "50f9e5bde6bef0eef6a12315088e635b19d50cbceec745615eb8614f6bf4b52c"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy313-graalpy253_313_native-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "041683c1376689e472b8f85cda352d4a",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy313",
+      "requires_python": ">=3.11",
+      "size": 277105,
+      "upload_time": "2026-11-06T15:03:29",
+      "upload_time_iso_8601": "2026-11-06T15:03:29.514057Z",
+      "url": "https://files.pythonhosted.org/packages/c1/43/f7adc61beb4d2f9990ad802856324cfa5968f6b54c9dff91e16acc866b0b/jiter-0.19.0-graalpy313-graalpy253_313_native-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "5d569d34c6a580f010259c136a1354d0e51cbe1293aef4def5f6c42347c73727",
+        "md5": "bed230cd75c759c0bb5844eb174b7776",
+        "sha256": "42efe1a711c0745b6098b8bff931b0a2e7fff36098cbc2dc16b76497f1cbe834"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy313-graalpy253_313_native-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "bed230cd75c759c0bb5844eb174b7776",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy313",
+      "requires_python": ">=3.11",
+      "size": 300134,
+      "upload_time": "2026-11-06T15:03:30",
+      "upload_time_iso_8601": "2026-11-06T15:03:30.774438Z",
+      "url": "https://files.pythonhosted.org/packages/5d/56/9d34c6a580f010259c136a1354d0e51cbe1293aef4def5f6c42347c73727/jiter-0.19.0-graalpy313-graalpy253_313_native-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a22290eab5db80d7ae66777f5bf3c994f0d8e5da30c21efee8d1ba4472309a87"
+      },
+      "digests": {
+        "blake2b_256": "e7b7dd4360ad780ea1455ff2607b43cd9fcd0fd785ae366c8a632785010e92ff",
+        "md5": "7e98460c5daea255bb9e134d5bb39839",
+        "sha256": "2c82005ee84b348cee72a8df6672b5d6c9fe9db4b81c98b84a28155d447d2348"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0-graalpy313-graalpy253_313_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "7e98460c5daea255bb9e134d5bb39839",
+      "packagetype": "bdist_wheel",
+      "python_version": "graalpy313",
+      "requires_python": ">=3.11",
+      "size": 300943,
+      "upload_time": "2026-11-06T15:03:32",
+      "upload_time_iso_8601": "2026-11-06T15:03:32.042781Z",
+      "url": "https://files.pythonhosted.org/packages/e7/b7/dd4360ad780ea1455ff2607b43cd9fcd0fd785ae366c8a632785010e92ff/jiter-0.19.0-graalpy313-graalpy253_313_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "67de8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a",
+        "md5": "cbf7d013ea49d22ba4914f350e5cc50e",
+        "sha256": "ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195"
+      },
+      "downloads": -1,
+      "filename": "jiter-0.19.0.tar.gz",
+      "has_sig": false,
+      "md5_digest": "cbf7d013ea49d22ba4914f350e5cc50e",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.11",
+      "size": 665248,
+      "upload_time": "2026-11-06T15:03:33",
+      "upload_time_iso_8601": "2026-11-06T15:03:33.462276Z",
+      "url": "https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

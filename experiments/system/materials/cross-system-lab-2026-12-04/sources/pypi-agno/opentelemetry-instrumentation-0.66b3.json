@@ -1,0 +1,122 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "OpenTelemetry Authors <cncf-opentelemetry-contributors@lists.cncf.io>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14"
+    ],
+    "description": "OpenTelemetry Instrumentation\n=============================\n\n|pypi|\n\n.. |pypi| image:: https://badge.fury.io/py/opentelemetry-instrumentation.svg\n   :target: https://pypi.org/project/opentelemetry-instrumentation/\n\nInstallation\n------------\n\n::\n\n    pip install opentelemetry-instrumentation\n\n\nThis package provides commands that help automatically instrument a program:\n\n.. note::\n    You need to install a distro package to get auto instrumentation working. The ``opentelemetry-distro``\n    package contains the default distro and configurator and automatically configures some of the common options for users.\n    For more info about ``opentelemetry-distro`` check `here <https://opentelemetry-python.readthedocs.io/en/latest/examples/distro/README.html>`__\n    ::\n\n        pip install \"opentelemetry-distro[otlp]\"\n\n    When creating a custom distro and/or configurator, be sure to add entry points for each under ``opentelemetry_distro`` and ``opentelemetry_configurator`` respectfully.\n    If you have entry points for multiple distros or configurators present in your environment, you should specify the entry point name of the distro and configurator you want to be used via the ``OTEL_PYTHON_DISTRO`` and ``OTEL_PYTHON_CONFIGURATOR`` environment variables.\n\n\nopentelemetry-bootstrap\n-----------------------\n\n::\n\n    opentelemetry-bootstrap [-a |--action=][install|requirements]\n\nThis command install default instrumentation packages and detects active Python site-packages\nto figure out which instrumentation packages the user might want to install. By default, it\nprints out a list of the default and detected instrumentation packages that can be added to a\nrequirements.txt file. It also supports installing the packages when run with\n:code:`--action=install` or :code:`-a install` flag. All default and detectable\ninstrumentation packages are defined `here <https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/opentelemetry-instrumentation/src/opentelemetry/instrumentation/bootstrap_gen.py>`__.\n\n\nopentelemetry-instrument\n------------------------\n\n::\n\n    opentelemetry-instrument python program.py\n\nThe instrument command will try to automatically detect packages used by your python program\nand when possible, apply automatic tracing instrumentation on them. This means your program\nwill get automatic distributed tracing without having to make any code changes. This will\nalso configure a global tracer and tracing exporter as well as a meter and meter exporter.\nBy default, the instrument command will use the OTLP exporter but this can be overridden.\n\nThe command supports the following configuration options as CLI arguments and environment\nvariables:\n\n\n* ``--traces_exporter`` or ``OTEL_TRACES_EXPORTER``\n* ``--metrics_exporter`` or ``OTEL_METRICS_EXPORTER``\n* ``--distro`` or ``OTEL_PYTHON_DISTRO``\n* ``--configurator`` or ``OTEL_PYTHON_CONFIGURATOR``\n\nThe exporter options define what exporter destination to use and can be set to one or more\nexporter names (see below). You can pass multiple values to configure multiple exporters\n(e.g., ``zipkin_json,otlp``).\n\n    - Defaults to ``otlp``.\n    - Can be set to ``none`` to disable automatic tracer initialization.\n    - Can be set to ``console`` to display JSON results locally.\n\nTrace exporter names:\n\n    - jaeger_proto\n    - jaeger_thrift\n    - opencensus\n    - otlp\n    - otlp_proto_grpc (``deprecated``)\n    - otlp_proto_http (``deprecated``)\n    - zipkin_json\n    - zipkin_proto\n\nMetric exporter names:\n\n    - otlp\n    - otlp_proto_grpc (``deprecated``)\n    - prometheus\n\nNote: The default transport protocol for ``otlp`` is gRPC.\n\n* ``--id-generator`` or ``OTEL_PYTHON_ID_GENERATOR``\n\nUsed to specify which IDs Generator to use for the global Tracer Provider. By default, it\nwill use the random IDs generator.\n\nThe code in ``program.py`` needs to use one of the packages for which there is\nan OpenTelemetry integration. For a list of the available integrations please\ncheck `here <https://opentelemetry-python.readthedocs.io/en/stable/index.html#integrations>`_\n\n* ``OTEL_PYTHON_DISABLED_INSTRUMENTATIONS``\n\nIf set by the user, opentelemetry-instrument will read this environment variable to disable specific instrumentations.\ne.g OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=\"requests,django\"\n\nIf the variables contains ``*`` as member no instrumentation will be enabled.\n\n* ``OTEL_PYTHON_AUTO_INSTRUMENTATION_EXPERIMENTAL_GEVENT_PATCH``\n\nIf set by the user to ``patch_all`` , opentelemetry instrument will call the gevent monkeypatching method ``patch_all``.\nThis is considered experimental but can be useful to instrument gevent applications.\ne.g OTEL_PYTHON_AUTO_INSTRUMENTATION_EXPERIMENTAL_GEVENT_PATCH=patch_all\n\n\nExamples\n^^^^^^^^\n\n::\n\n    opentelemetry-instrument --traces_exporter console flask run --port=3000\n\nThe above command will pass ``--traces_exporter console`` to the instrument command and ``--port=3000`` to ``flask run``.\n\n::\n\n    opentelemetry-instrument --traces_exporter zipkin_json,otlp celery -A tasks worker --loglevel=info\n\nThe above command will configure global trace provider, attach zipkin and otlp exporters to it and then\nstart celery with the rest of the arguments.\n\n::\n\n    opentelemetry-instrument --id_generator random flask run --port=3000\n\nThe above command will configure the global trace provider to use the Random IDs Generator, and then\npass ``--port=3000`` to ``flask run``.\n\nProgrammatic Auto-instrumentation\n---------------------------------\n\n::\n\n    from opentelemetry.instrumentation import auto_instrumentation\n    auto_instrumentation.initialize()\n\n\nIf you are in an environment where you cannot use opentelemetry-instrument to inject auto-instrumentation you can do so programmatically with\nthe code above. Please note that some instrumentations may require the ``initialize()`` method to be called before the library they\ninstrument is imported.\n\nReferences\n----------\n\n* `OpenTelemetry Project <https://opentelemetry.io/>`_\n",
+    "description_content_type": "text/x-rst",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "Apache-2.0",
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "opentelemetry-instrumentation",
+    "package_url": "https://pypi.org/project/opentelemetry-instrumentation/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/opentelemetry-instrumentation/",
+    "project_urls": {
+      "Homepage": "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/opentelemetry-instrumentation",
+      "Repository": "https://github.com/open-telemetry/opentelemetry-python-contrib"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/opentelemetry-instrumentation/0.66b3/",
+    "requires_dist": [
+      "opentelemetry-api~=1.4",
+      "opentelemetry-semantic-conventions==0.66b3",
+      "packaging>=18.0",
+      "wrapt<3.0.0,>=1.0.0"
+    ],
+    "requires_python": ">=3.10",
+    "summary": "Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python",
+    "version": "0.66b3",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 44419297,
+  "ownership": {
+    "organization": "opentelemetry",
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "LeightonC"
+      },
+      {
+        "role": "Owner",
+        "user": "codeboten"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "3be03a9c3491e97999e8c1c8ac071d73479e48c8f1d302b3ebfa42907f81c399"
+      },
+      "digests": {
+        "blake2b_256": "8e5b7aab3526be04fe7f1a538dc945d92d8a5951dedca9a11f2868d854138d59",
+        "md5": "f7ecb56a799865ddd10cee09ac3189c7",
+        "sha256": "fed05fca3f372e28ef6d66e0ae128c33cdd822b6926fd9d6ca2a24948b0d3447"
+      },
+      "downloads": -1,
+      "filename": "opentelemetry_instrumentation-0.66b3-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "f7ecb56a799865ddd10cee09ac3189c7",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 36902,
+      "upload_time": "2026-12-01T09:40:29",
+      "upload_time_iso_8601": "2026-12-01T09:40:29.627421Z",
+      "url": "https://files.pythonhosted.org/packages/8e/5b/7aab3526be04fe7f1a538dc945d92d8a5951dedca9a11f2868d854138d59/opentelemetry_instrumentation-0.66b3-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "511587dd11c84ef825a5def064c13dcd1c33bfc17f63411c12183c939700b03e",
+        "md5": "6efa95bb50df0a42283529cb97781eed",
+        "sha256": "1b180c16b783b9ad0ffbe95f5a31867df3a2957d4b79b7128e152b6fd31fff87"
+      },
+      "downloads": -1,
+      "filename": "opentelemetry_instrumentation-0.66b3.tar.gz",
+      "has_sig": false,
+      "md5_digest": "6efa95bb50df0a42283529cb97781eed",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.10",
+      "size": 43311,
+      "upload_time": "2026-12-01T09:41:18",
+      "upload_time_iso_8601": "2026-12-01T09:41:18.059407Z",
+      "url": "https://files.pythonhosted.org/packages/51/15/87dd11c84ef825a5def064c13dcd1c33bfc17f63411c12183c939700b03e/opentelemetry_instrumentation-0.66b3.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

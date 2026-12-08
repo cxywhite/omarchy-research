@@ -1,0 +1,16 @@
+--- original/omarchy-agent
++++ adapted/omarchy-agent
+@@ -56,6 +56,13 @@
+ # Agents launched from the keybinding or menu run unattended, so each one starts
+ # with its own spelling of "don't stop to ask". Pi and Ori have none to skip.
+ case "$agent" in
++goose)
++  if [[ -n ${prompt:-} ]]; then
++    command=(goose run --interactive --text "$prompt")
++  else
++    command=(goose session)
++  fi
++  ;;
+ opencode)
+   command=(opencode --auto)
+   [[ -n ${prompt:-} ]] && command+=(--prompt "$prompt")

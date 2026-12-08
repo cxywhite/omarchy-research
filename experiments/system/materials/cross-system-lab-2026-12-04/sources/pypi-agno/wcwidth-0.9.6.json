@@ -1,0 +1,771 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Jeff Quast <contact@jeffquast.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Environment :: Console",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: MIT License",
+      "Natural Language :: English",
+      "Operating System :: POSIX",
+      "Programming Language :: Python :: 3 :: Only",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Software Development :: Internationalization",
+      "Topic :: Software Development :: Libraries",
+      "Topic :: Software Development :: Localization",
+      "Topic :: Terminals",
+      "Typing :: Typed"
+    ],
+    "description": "|pypi_downloads| |codecov| |license|\n\n============\nIntroduction\n============\n\nThis Python and C11 library is mainly for CLI/TUI programs that carefully produce output for\nTerminals.  This page is about the Python library, see libwcwidth_ for the portable C11 library.\n\nInstallation\n------------\n\nThe stable version of this package is maintained on pypi, install or upgrade, using pip::\n\n    pip install --upgrade wcwidth\n\nProblem\n-------\n\nAll Python string-formatting functions, `textwrap.wrap()`_, `str.ljust()`_, `str.rjust()`_, and\n`str.center()`_ **incorrectly** measure the displayed width of a string as equal to the number of\ntheir codepoints.\n\nSome examples of **incorrect results**:\n\n.. code-block:: python\n\n    >>> # result consumes 16 total cells, 11 expected,\n    >>> 'コンニチハ'.rjust(11, 'X')\n    'XXXXXXコンニチハ'\n\n    >>> # combining acute accent: result consumes 5 total cells, 6 expected,\n    >>> 'cafe\\u0301'.center(6, 'X')\n    'caféX'\n\nSolution\n--------\n\nThe lowest-level functions in this library are derived from POSIX.1-2001 and POSIX.1-2008\n`wcwidth(3)`_ and `wcswidth(3)`_, which this library precisely copies by interface as `wcwidth()`_\nand `wcswidth()`_.  These functions return -1 when C0 and C1 control codes are present.\n\nAn easy-to-use `width()`_ function is provided as a wrapper of `wcswidth()`_ that is also capable of\nmeasuring most terminal control codes and sequences, like colors, bold, tabstops, and horizontal\ncursor movement. `width()`_ argument ``term_program`` may provide more accurate terminal measurement\nCorrections_ as a wrapper of `wcstwidth()`_.\n\nText-justification is solved by the sequence-aware functions `ljust()`_, `rjust()`_, `center()`_,\nand the grapheme-aware function `wrap()`_, serving as drop-in replacements to python standard\nfunctions.\n\nThe `clip()`_ function extracts substrings by their displayed column positions, and\n`strip_sequences()`_ removes terminal escape sequences from text altogether.\n\nThe iterator functions `iter_graphemes()`_ and `iter_sequences()`_ allow for careful navigation of\ngrapheme and terminal control sequence boundaries as required by editors or REPLs with cursor\ncontrol.  `iter_graphemes_reverse()`_ and `grapheme_boundary_before()`_ are necessary for backward\ncursor control over complex unicode.\n\nDiscrepancies\n-------------\n\nYou may find that support *varies* for complex unicode sequences or codepoints.\n\nThis library may be considered to presume the terminal is enabled for DEC Private Mode 2027\n(\"Grapheme Clustering\") by default, which may require to be enabled by a TUI application but\nis often the default mode for those terminals that support it.\n\nThis library provides Corrections_ for terminals using \"legacy width\" measurements or lacking basic\nemoji or grapheme support, through its existing width APIs.\n\nSee also:\n\n- `terminal-unicode-core.tex`_ (2021)\n- `Grapheme Clusters and Terminal Emulators`_ (2023)\n- `State of Terminal Emulators in 2025`_\n- `Perfecting Terminal Character Width Using Correction Tables`_ (2026)\n\nThe `jquast/ucs-detect`_ project publishes automatic results of compliance to our standard for Wide\ncharacter, Languages, grapheme clustering, complex or combining scripts, emojis, zero-width joiner,\nvariations, and regional indicator (flags) as a `General Tabulated Summary`_ by terminal emulator\nsoftware and version. The results of the ucs-detect project create our correction tables.\n\nUnlikely Sequences\n------------------\n\nMost any codepoint may be concatenated with any other codepoint and terminal sequence, with\ndisastrous and sometimes varying widths across different terminals. These are a kind of randomized\nstream of inputs, often analyzed by fuzzing or automatic AI code analysis.  For text unlikely to\nappear in any text published in any world language, or sequences emitted or handled by any known\nterminal, this project is likely to reject these as \"bug fixes\".\n\nSome examples:\n\n- improve word-wrapping of ascii hyphen with combining character `#309`_\n- VS15 applying more than once to the same base character `#244`_\n- VS15 on a basic emoji, with even its intended width contested, `#211`_, `#234`_\n- unlikely zero-width joiner sequence, swallowing the following character `#230`_\n- a non-recommended emoji sequence `#134`_, discussion `#203`_.\n- OSC 8 hyperlink using custom metadata `#325`_.\n\nSupport for non-recommended sequences varies between terminals, and the permutations of \"possible,\nbut unlikely\" combining, variation, joiner, and terminal sequences are too many to enumerate with\ncorrection tables. Checking for unlikely sequences sometimes has a resource cost with arguably no\nbenefit. The displayed width of these is considered like C's undefined behavior, the width is not\nexpected to be accurate and we don't necessarily strive to. In cases where performance cost is\nnegligible, or the code is simplified, these changes may sometimes be accepted anyway.\n\n========\nOverview\n========\n\nA brief overview, through examples, for all of the public API functions.\n\nFull API Documentation at https://wcwidth.readthedocs.io/en/latest/api.html\n\nwcwidth()\n---------\n\nMeasures width of a single codepoint,\n\n.. code-block:: python\n\n    >>> # '♀' narrow emoji\n    >>> wcwidth.wcwidth('\\u2640')\n    1\n\nUse function `wcwidth()`_ to determine the length of a *single unicode character*.\n\nSee specification_ of character measurements. Note that ``-1`` is returned for control codes.\n\nwcswidth()\n----------\n\nMeasures width of a string, returns -1 for control codes.\n\n.. code-block:: python\n\n    >>> # '♀️' emoji w/vs-16\n    >>> wcwidth.wcswidth('\\u2640\\ufe0f')\n    2\n\nUse function `wcswidth()`_ to determine the length of many, a *string of unicode characters*.\n\nSee specification_ of character measurements. Note that ``-1`` is returned if control codes occurs\nanywhere in the string.\n\nwcstwidth()\n-----------\n\n`wcstwidth()`_ is a variant of `wcswidth()`_ that provides terminal-specific Corrections_, reading\n``TERM_PROGRAM`` or ``TERM`` when ``True`` (default), or caller can provide terminal query\nXTVERSION_ or ENQ_ response:\n\n.. code-block:: python\n\n    >>> # '♀️' emoji w/vs-16, uncorrected:\n    >>> wcwidth.wcswidth('\\u2640\\ufe0f')\n    2\n    >>> # corrected,\n    >>> wcwidth.wcstwidth('\\u2640\\ufe0f', term_program='vte')\n    1\n\nwidth()\n-------\n\nUse function `width()`_ to measure a string with improved handling of ``control_codes`` and\nmeasurement Corrections_ through ``term_program``:\n\n.. code-block:: python\n\n    >>> # same support as wcswidth(), eg. regional indicator flag:\n    >>> wcwidth.width('\\U0001F1FF\\U0001F1FC')\n    2\n    >>> # set term_program=True to use wcstwidth()\n    >>> wcwidth.width('\\U0001F1FF\\U0001F1FC', term_program=True)\n    1\n    >>> # or set term_program for measurement of a specific terminal\n    >>> wcwidth.width('\\U0001F1FF\\U0001F1FC', term_program='contour')\n    2\n    >>> # but also supports sequences, like SGR colored text, \"WARN\", followed by reset\n    >>> wcwidth.width('\\x1b[38;2;255;150;100mWARN\\x1b[0m')\n    4\n    >>> # tabs are measured as though the string begins at a tabstop,\n    >>> wcwidth.width('\\t', tabsize=4)\n    4\n    >>> # or, all control characters can be ignored (including tab)\n    >>> wcwidth.width('\\t\\n\\a\\r', control_codes='ignore')\n    0\n    >>> # sequences with \"indeterminate\" effects like Home + Clear are zero-width\n    >>> wcwidth.width('\\x1b[H\\x1b[2J')\n    0\n    >>> # horizontal cursor movements are parsed,\n    >>> wcwidth.width('hello\\b\\b\\b\\b\\bworld')\n    5\n    >>> wcwidth.width('hello\\x1b[5Dworld')\n    5\n    >>> # or ignored,\n    >>> wcwidth.width('hello\\x1b[5Dworld', control_codes='ignore')\n    10\n    >>> # Measure width of text using kitty text sizing protocol (OSC 66),\n    >>> width('\\x1b]66;w=2;XY\\x07')\n    2\n    >>> # Scaled text sizing: each grapheme occupies 'scale' cells\n    >>> width('\\x1b]66;s=2;ABC\\x07')\n    6\n\nUse ``control_codes='ignore'`` when the input is known not to contain any control characters or\nterminal sequences for slightly improved performance. Note that TAB (``'\\t'``) is a control\ncharacter and is also ignored, you may want to use `str.expandtabs()`_, first.\n\nUse ``control_codes='strict'`` when input is known to contain some control sequences, such as\nSGR color, bold, hyperlinks and cursor movement. Any sequence that cannot be accurately parsed\nfor horizontal measurement, such as clearing the screen, vertical, or absolute cursor movement will\nraise ``ValueError``:\n\n.. code-block:: python\n\n    >>> # or, raise ValueError for \"indeterminate\" effects using control_codes='strict'\n    >>> wcwidth.width('\\n', control_codes='strict')\n    Traceback (most recent call last):\n    ...\n    ValueError: Vertical movement character 0xa at position 0\n\n\n    >>> wcwidth.width('\\x1b[H\\x1b[2J', control_codes='strict')\n    Traceback (most recent call last):\n    ...\n    ValueError: Indeterminate cursor sequence at position 0, '\\x1b[H'\n\n\n    >>> # cursor left movement beyond string start raises in strict mode,\n    >>> wcwidth.width('a\\x1b[5Da', control_codes='strict')\n    Traceback (most recent call last):\n    ...\n    ValueError: Cursor left movement at position 1 would move 5 cells left from column 1, exceeding string start\n\niter_sequences()\n----------------\n\nIterates through text, segmented by terminal sequence,\n\n.. code-block:: python\n\n    >>> list(wcwidth.iter_sequences('hello'))\n    [('hello', False)]\n    >>> list(wcwidth.iter_sequences('\\x1b[31mred\\x1b[0m'))\n    [('\\x1b[31m', True), ('red', False), ('\\x1b[0m', True)]\n\nUse `iter_sequences()`_ to split text into segments of plain text and escape sequences. Each tuple\ncontains the segment string and a boolean indicating whether it is an escape sequence (``True``) or\ntext (``False``).\n\niter_graphemes()\n----------------\n\nUse `iter_graphemes()`_ to iterate over *grapheme clusters* of a string.\n\n.. code-block:: python\n\n    >>> from wcwidth import iter_graphemes\n    >>> # ok + Regional Indicator 'Z', 'W' (Zimbabwe)\n    >>> list(wcwidth.iter_graphemes('ok\\U0001F1FF\\U0001F1FC'))\n    ['o', 'k', '🇿🇼']\n\n    >>> # cafe + combining acute accent\n    >>> list(wcwidth.iter_graphemes('cafe\\u0301'))\n    ['c', 'a', 'f', 'é']\n\n    >>> # ok + Emoji Man + ZWJ + Woman + ZWJ + Girl\n    >>> list(wcwidth.iter_graphemes('ok\\U0001F468\\u200D\\U0001F469\\u200D\\U0001F467'))\n    ['o', 'k', '👨\\u200d👩\\u200d👧']\n\nA grapheme cluster is what a user perceives as a single character, even if it is composed of\nmultiple Unicode codepoints. This function implements `Unicode Standard Annex #29`_ grapheme cluster\nboundary rules.\n\nljust()\n-------\n\nUse `ljust()`_ as replacement of `str.ljust()`_:\n\n.. code-block:: python\n\n    >>> 'コンニチハ'.ljust(11, '*')             # don't do this\n    'コンニチハ******'\n    >>> wcwidth.ljust('コンニチハ', 11, '*')    # do this!\n    'コンニチハ*'\n\nrjust()\n-------\n\nUse `rjust()`_ as replacement of `str.rjust()`_:\n\n.. code-block:: python\n\n    >>> 'コンニチハ'.rjust(11, '*')             # don't do this\n    '******コンニチハ'\n    >>> wcwidth.rjust('コンニチハ', 11, '*')    # do this!\n    '*コンニチハ'\n\ncenter()\n--------\n\nUse `center()`_ as replacement of `str.center()`_:\n\n.. code-block:: python\n\n    >>> 'cafe\\u0301'.center(6, '*')             # don't do this\n    'café*'\n    >>> wcwidth.center('cafe\\u0301', 6, '*')\n    '*café*'                                    # do this!\n\nwrap()\n------\n\nUse function `wrap()`_ to wrap text containing terminal sequences, Unicode grapheme\nclusters, and wide characters to a given display width.\n\n.. code-block:: python\n\n    >>> from wcwidth import wrap\n    >>> # Basic wrapping\n    >>> wrap('hello world', 5)\n    ['hello', 'world']\n\n    >>> # Wrapping CJK text (each character is 2 cells wide)\n    >>> wrap('コンニチハ', 4)\n    ['コン', 'ニチ', 'ハ']\n\n    >>> # Text with ANSI color sequences - SGR codes are propagated by default\n    >>> # Each line ends with reset, next line starts with restored style\n    >>> wrap('\\x1b[1;31mhello world\\x1b[0m', 5)\n    ['\\x1b[1;31mhello\\x1b[0m', '\\x1b[1;31mworld\\x1b[0m']\n\nclip()\n------\n\nUse `clip()`_ to extract a substring by column positions, preserving terminal sequences.\n\n.. code-block:: python\n\n    >>> from wcwidth import clip\n    >>> # Wide characters split to Narrow boundaries using fillchar=' '\n    >>> clip('中文字', 0, 3)\n    '中 '\n    >>> clip('中文字', 1, 5, fillchar='.')\n    '.文.'\n\n    >>> # 'end' defaults to -1, meaning \"to the end of the line\"\n    >>> clip('中文字', 1)\n    ' 文字'\n    >>> clip('\\x1b[1;31mHello world\\x1b[0m', 6)\n    '\\x1b[1;31mworld\\x1b[0m'\n\n    >>> # SGR codes are propagated by default - result begins with active style\n    >>> # and ends with reset if styles are active\n    >>> clip('\\x1b[1;31mHello world\\x1b[0m', 6, 11)\n    '\\x1b[1;31mworld\\x1b[0m'\n\n    >>> # Disable SGR propagation to preserve sequence order outside of clip boundary\n    >>> clip('\\x1b[31m中文\\x1b[32m', 0, 3, propagate_sgr=False)\n    '\\x1b[31m中 \\x1b[32m'\n\n    >>> # Cursor-left overwrites previous text (painter's algorithm)\n    >>> clip('hello\\x1b[2DXY', 0, 5)\n    'helXY'\n    >>> # Carriage return resets to column 0, overwriting earlier cells\n    >>> clip('abc\\rXY', 0, 5)\n    'XYc'\n\n    >>> # even OSC 8 hyperlink text may be clipped, 'Click This link' -> 'is link' !\n    >>> clip('\\x1b]8;;http://example.com\\x07Click This link\\x1b]8;;\\x07', 8, 15)\n    '\\x1b]8;;http://example.com\\x07is link\\x1b]8;;\\x07'\n\n    >>> # and OSC 66 kitty text sizing, supporting width and scale, 'Look' -> '...ook'\n    >>> clip('\\x1b]66;w=4:s=4;Look\\x07', 1, 16, fillchar='.')\n    '...\\x1b]66;s=4:w=3;ook\\x07'\n\nUse ``overtyping=False`` when the input is known not to contain any cursor movement characters\n(``\\b``, ``\\r``, ``CSI C``, ``CSI D``, ``CSI G``) for improved performance.  When\n``overtyping=None`` (default), a slower \"Painter's algorithm\" may be used after testing for the\npresence of these characters. ``overtyping`` has no effect when ``control_codes='ignore'``.\n\nstrip_sequences()\n-----------------\n\nUse `strip_sequences()`_ to remove all terminal escape sequences from text.\n\n.. code-block:: python\n\n    >>> from wcwidth import strip_sequences\n    >>> strip_sequences('\\x1b[31mred\\x1b[0m')\n    'red'\n\n.. _ambiguous_width:\n\nAmbiguous Width\n---------------\n\nSome Unicode characters have \"East Asian Ambiguous\" (A) width. These characters display as 1 cell by\ndefault, matching Western terminal contexts, but many CJK (Chinese, Japanese, Korean) environments\nmay have a preference for 2 cells.  This is often found as boolean option, \"Ambiguous width as wide\"\nin Terminal Emulator software preferences.\n\nThe ``ambiguous_width`` parameter is available on all width-measuring functions: `wcwidth()`_,\n`wcswidth()`_, `width()`_, `ljust()`_, `rjust()`_, `center()`_, `wrap()`_, and `clip()`_.\n\nBy default, wcwidth treats ambiguous characters as narrow (width 1). For CJK environments where your\nterminal is configured to display ambiguous characters as double-width, pass ``ambiguous_width=2``:\n\n.. code-block:: python\n\n    >>> # CIRCLED DIGIT ONE - ambiguous width\n    >>> wcwidth.width('\\u2460')\n    1\n    >>> wcwidth.width('\\u2460', ambiguous_width=2)\n    2\n\n**Terminal Detection**\n\nThe most reliable method to detect whether a terminal profile is set for \"Ambiguous width as wide\"\nmode is to display an ambiguous character surrounded by a pair of Cursor Position Report (CPR)\nqueries with a terminal in cooked or raw mode, and to parse the responses for their ``(y, x)``\nlocations and measure the difference ``x``.\n\nThis code should also be careful to check whether it is attached to a terminal and be careful of\npossible timeout, slow network, or non-response when working with \"dumb terminals\" like a CI build.\n\n`jquast/blessed`_ library provides such a helping `Terminal.detect_ambiguous_width()`_ method:\n\n.. code-block:: python\n\n    >>> import blessed, functools\n    >>> # Detect terminal ambiguous width as wide (2) or narrow (1)\n    >>> ambiguous_width = blessed.Terminal().detect_ambiguous_width()\n    >>> # Define a new 'width' function with this argument\n    >>> awidth = functools.partial(wcwidth.width, ambiguous_width=ambiguous_width)\n    >>> # result depends on attached terminal mode\n    >>> awidth('\\u2460')\n    1\n\nCorrections\n-----------\n\nCorrections may be automatically applied depending on the detected or given terminal software name\nbeginning with wcwidth release 0.8.0. This allows to correct widths for terminal software that\ndiffers from the python wcwidth specification_.  These corrections are sourced from the\n`jquast/ucs-detect`_ project.\n\nThe ``term_program`` parameter is available on all width-measuring functions: `wcstwidth()`_,\n`width()`_, `ljust()`_, `rjust()`_, `center()`_, `wrap()`_, and `clip()`_.\n\n`wcstwidth()`_ defaults to ``term_program=True``, auto-detecting the terminal from the\n``TERM_PROGRAM`` or ``TERM`` environment variable.  All other functions default to\n``term_program=False``, disabling corrections.  Use ``term_program=True`` for automatic\ndetection by environment values of ``TERM`` and ``TERM_PROGRAM``.\n\n.. code-block:: python\n\n    # VTE terminals (Gnome Terminal Et al.) still render trigrams as narrow (1 cell), but their\n    # definition was changed to wide in Unicode 16 (September 2024).\n    >>> wcwidth.wcswidth('\\u2630')\n    2\n    >>> wcwidth.wcstwidth('\\u2630', term_program='vte')\n    1\n\n    # account for Alacritty non-support of emoji ZWJ:\n    # man + ZWJ + woman + ZWJ + girl + ZWJ + boy\n    >>> family = '\\U0001F468\\u200D\\U0001F469\\u200D\\U0001F467\\u200D\\U0001F466'\n    >>> wcwidth.wcswidth(family)\n    2\n    >>> wcwidth.wcstwidth(family, term_program='alacritty')\n    8\n\nOnly detectable_ terminals are included: those that identify themselves by XTVERSION_, ENQ_, any\n``TERM_PROGRAM`` or a unique ``TERM`` environment value.  For the most accurate correction tables,\nquery the terminal's software version via XTVERSION_ (``CSI > q``) using a higher-level interactive\nterminal library like `jquast/blessed`_:\n\n.. code-block:: python\n\n    >>> import blessed, wcwidth\n    >>> term = blessed.Terminal()\n    >>> sw_ver = term.get_software_version()\n    >>> print(sw_ver)\n    SoftwareVersion(name='VTE', version='7600')\n    >>> wcwidth.width('\\u2630', term_program=sw_ver.name)\n    1\n\nThis is important because ``TERM_PROGRAM`` is not forwarded for remote hosts, like SSH, and many\nterminals may only be identified using XTVERSION_ or ENQ_.  Use `list_term_programs()`_ to see all\nrecognized names:\n\n.. BEGIN_LIST_TERM_PROGRAMS\n.. code-block:: python\n\n    >>> wcwidth.list_term_programs()\n    ('absolutetelnet', 'absolutetelnet/ssh', 'alacritty', 'apple_terminal',\n     'bobcat', 'contour', 'extraterm', 'foot', 'ghostty', 'guacamole', 'hyper',\n     'iterm.app', 'iterm2', 'kitty', 'konsole', 'mintty', 'mlterm', 'pterm',\n     'putty', 'rio', 'rxvt', 'rxvt-unicode-256color', 'st', 'st-256color',\n     'tabby', 'tecolot', 'terminology', 'termy', 'urxvt', 'vscode', 'vte',\n     'warp', 'warpterminal', 'wezterm', 'xterm', 'xterm-ghostty',\n     'xterm-kitty', 'xterm.js', 'xterm.net')\n\n.. END_LIST_TERM_PROGRAMS\n\nSome terminals are *intentionally not included*. Multiplexers (tmux, screen, zellij) are excluded\nbecause their results vary by host terminal. Terminals that do not identify themselves by XTVERSION,\nENQ, ``TERM_PROGRAM``, or a unique ``TERM`` value are also excluded:\n|undetectable_terminals|\n\n.. |undetectable_terminals| replace:: conemu, otty, qtermwidget, securecrt,\n   teraterm, weston-terminal, windowsterminal, zutty\n\n``term_program=False`` (the default for `width()`_, `ljust()`_, `rjust()`_, `center()`_,\n`wrap()`_, and `clip()`_) disables terminal corrections.\n\nFor automatic tests and other purposes that require cross-environment consistency, set static values\nor unset ``TERM`` and ``TERM_PROGRAM`` environment values, such as in ``conftest.py`` with pytest:\n\n.. code-block:: python\n\n    @pytest.fixture(autouse=True)\n    def _clear_term_program():\n        \"\"\"unset TERM/TERM_PROGRAM before each test.\"\"\"\n        saved_term = os.environ.pop('TERM', None)\n        saved_tprog = os.environ.pop('TERM_PROGRAM', None)\n        yield\n        if saved_term is not None:\n            os.environ['TERM'] = saved_term\n        if saved_tprog is not None:\n            os.environ['TERM_PROGRAM'] = saved_tprog\n\nMore documentation\n------------------\n\nDeveloper documentation, for building and contributing to this project, at\nhttps://wcwidth.readthedocs.io/en/latest/developing.html\n\nProjects using wcwidth, and implementations in other languages, at\nhttps://wcwidth.readthedocs.io/en/latest/related.html\n\n.. _`specification`: https://wcwidth.readthedocs.io/en/latest/specs.html\n.. _`jquast/blessed`: https://github.com/jquast/blessed\n.. _`wcwidth(3)`:  https://man7.org/linux/man-pages/man3/wcwidth.3.html\n.. _`wcswidth(3)`: https://man7.org/linux/man-pages/man3/wcswidth.3.html\n.. _`jquast/ucs-detect`: https://github.com/jquast/ucs-detect\n.. _#134: https://github.com/jquast/wcwidth/issues/134\n.. _#203: https://github.com/jquast/wcwidth/discussions/203\n.. _#211: https://github.com/jquast/wcwidth/issues/211\n.. _#230: https://github.com/jquast/wcwidth/pull/230\n.. _#234: https://github.com/jquast/wcwidth/discussions/234\n.. _#244: https://github.com/jquast/wcwidth/pull/244\n.. _#308: https://github.com/jquast/wcwidth/pull/308\n.. _#309: https://github.com/jquast/wcwidth/pull/309\n.. _#325: https://github.com/jquast/wcwidth/pull/325\n.. _`textwrap.wrap()`: https://docs.python.org/3/library/textwrap.html#textwrap.wrap\n.. _`str.ljust()`: https://docs.python.org/3/library/stdtypes.html#str.ljust\n.. _`str.rjust()`: https://docs.python.org/3/library/stdtypes.html#str.rjust\n.. _`str.center()`: https://docs.python.org/3/library/stdtypes.html#str.center\n.. _`str.expandtabs()`: https://docs.python.org/3/library/stdtypes.html#str.expandtabs\n.. _`General Tabulated Summary`: https://ucs-detect.readthedocs.io/results.html#general-tabulated-summary\n.. _`wcwidth()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.wcwidth\n.. _`wcswidth()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.wcswidth\n.. _`wcstwidth()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.wcstwidth\n.. _`width()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.width\n.. _`iter_graphemes()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.iter_graphemes\n.. _`iter_graphemes_reverse()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.iter_graphemes_reverse\n.. _`grapheme_boundary_before()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.grapheme_boundary_before\n.. _`ljust()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.ljust\n.. _`rjust()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.rjust\n.. _`center()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.center\n.. _`wrap()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.wrap\n.. _`clip()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.clip\n.. _`strip_sequences()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.strip_sequences\n.. _`iter_sequences()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.iter_sequences\n.. _`list_term_programs()`: https://wcwidth.readthedocs.io/en/latest/api.html#wcwidth.list_term_programs\n.. _`Unicode Standard Annex #29`: https://www.unicode.org/reports/tr29/\n.. _`Terminal.detect_ambiguous_width()`: https://blessed.readthedocs.io/en/latest/api/terminal.html#blessed.terminal.Terminal.detect_ambiguous_width\n.. _`Grapheme Clusters and Terminal Emulators`: https://mitchellh.com/writing/grapheme-clusters-in-terminals\n.. _`terminal-unicode-core.tex`: https://github.com/contour-terminal/terminal-unicode-core/blob/master/spec/terminal-unicode-core.tex\n.. _`State of Terminal Emulators in 2025`: https://www.jeffquast.com/post/state-of-terminal-emulation-2025/\n.. _`Perfecting Terminal Character Width Using Correction Tables`: https://www.jeffquast.com/post/perfecting-terminal-character-width-using-correction-tables/\n.. _XTVERSION: https://vtdn.dev/docs/dcs/xtversion/\n.. _ENQ: https://documentation.help/PuTTY/config-answerback.html\n.. _detectable: https://ucs-detect.readthedocs.io/results.html#terminal-identification\n.. _libwcwidth: https://wcwidth.readthedocs.io/en/latest/libwcwidth.html\n.. |pypi_downloads| image:: https://img.shields.io/pypi/dm/wcwidth.svg?logo=pypi\n    :alt: Downloads\n    :target: https://pypi.org/project/wcwidth/\n.. |codecov| image:: https://codecov.io/gh/jquast/wcwidth/branch/master/graph/badge.svg\n    :alt: codecov.io Code Coverage\n    :target: https://app.codecov.io/gh/jquast/wcwidth/\n.. |license| image:: https://img.shields.io/pypi/l/wcwidth.svg\n    :target: https://pypi.org/project/wcwidth/\n    :alt: MIT License\n\n",
+    "description_content_type": "text/x-rst",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "License-File"
+    ],
+    "home_page": null,
+    "keywords": "cjk, combining, console, eastasian, emoji, emulator, terminal, unicode, wcswidth, wcwidth, xterm",
+    "license": null,
+    "license_expression": null,
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "wcwidth",
+    "package_url": "https://pypi.org/project/wcwidth/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/wcwidth/",
+    "project_urls": {
+      "Homepage": "https://github.com/jquast/wcwidth"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/wcwidth/0.9.6/",
+    "requires_dist": null,
+    "requires_python": ">=3.9",
+    "summary": "Measures the displayed width of unicode strings in a terminal",
+    "version": "0.9.6",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 44537032,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "jquast"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "87e47ae068d2f79d9a9251f1dda5e830aa337a233f80b66fe21f971ca0475e82",
+        "md5": "95d9bafa6aaf61b8a0225e50f3475592",
+        "sha256": "282021de86c9a0df4e256368e23fb3051e125a796e3e1c23a127a0f7facfe08c"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-macosx_10_9_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "95d9bafa6aaf61b8a0225e50f3475592",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 636404,
+      "upload_time": "2026-12-03T15:40:49",
+      "upload_time_iso_8601": "2026-12-03T15:40:49.210314Z",
+      "url": "https://files.pythonhosted.org/packages/87/e4/7ae068d2f79d9a9251f1dda5e830aa337a233f80b66fe21f971ca0475e82/wcwidth-0.9.6-cp310-abi3-macosx_10_9_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "6830899d780b74db3c81ab3ccf0d9b33e9c0ece66d44ef339d57522a27e73d97",
+        "md5": "3cd88f5be04edae1a37377c937438d06",
+        "sha256": "588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "3cd88f5be04edae1a37377c937438d06",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 643260,
+      "upload_time": "2026-12-03T15:40:50",
+      "upload_time_iso_8601": "2026-12-03T15:40:50.778715Z",
+      "url": "https://files.pythonhosted.org/packages/68/30/899d780b74db3c81ab3ccf0d9b33e9c0ece66d44ef339d57522a27e73d97/wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "5e6b2b958541fe586272ce88fcce208b05403746a3df57a9ed93cbb07f83bf9c",
+        "md5": "0101a627465437566feac9c9ef06211a",
+        "sha256": "8851572a108e44d248e2b5c20d071c450056e66170398fac7b129284b30cb13a"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "0101a627465437566feac9c9ef06211a",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 819166,
+      "upload_time": "2026-12-03T15:40:52",
+      "upload_time_iso_8601": "2026-12-03T15:40:52.165508Z",
+      "url": "https://files.pythonhosted.org/packages/5e/6b/2b958541fe586272ce88fcce208b05403746a3df57a9ed93cbb07f83bf9c/wcwidth-0.9.6-cp310-abi3-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "d06da603120be0b156ad124850be49c4f6aab6a930b400b75fa2ee2e766a5b04",
+        "md5": "c844c7c863898986214132d5ce02ba86",
+        "sha256": "8250f11f3f4bf48fe4bacb076ebea90ccf68bd01e95fc93bf2899e28536f9d56"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "c844c7c863898986214132d5ce02ba86",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 830282,
+      "upload_time": "2026-12-03T15:40:53",
+      "upload_time_iso_8601": "2026-12-03T15:40:53.443919Z",
+      "url": "https://files.pythonhosted.org/packages/d0/6d/a603120be0b156ad124850be49c4f6aab6a930b400b75fa2ee2e766a5b04/wcwidth-0.9.6-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "b85ebdc1d849bea14c735c8a9f467c7b807e6618b63a7dba2e90bee43a122492",
+        "md5": "bcce643be4caaebd8d0189020ecfa36f",
+        "sha256": "d71521ccee1bf117a6cc7d1fed8c8d926e908e5b8cda9bc6f84fef386be7233b"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "bcce643be4caaebd8d0189020ecfa36f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 827267,
+      "upload_time": "2026-12-03T15:40:55",
+      "upload_time_iso_8601": "2026-12-03T15:40:55.094170Z",
+      "url": "https://files.pythonhosted.org/packages/b8/5e/bdc1d849bea14c735c8a9f467c7b807e6618b63a7dba2e90bee43a122492/wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "47ddc7de87459dac47fc536abac2c57f16a4150095c62fc2772b503e20b72c46",
+        "md5": "11ed79a1d28d969d6876f802c2e04bbf",
+        "sha256": "e9dd836195f96d88671ca00e6ae1df2023c86017210bf6357daebd3ce7f2ebdc"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-musllinux_1_2_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "11ed79a1d28d969d6876f802c2e04bbf",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 837971,
+      "upload_time": "2026-12-03T15:40:56",
+      "upload_time_iso_8601": "2026-12-03T15:40:56.727513Z",
+      "url": "https://files.pythonhosted.org/packages/47/dd/c7de87459dac47fc536abac2c57f16a4150095c62fc2772b503e20b72c46/wcwidth-0.9.6-cp310-abi3-musllinux_1_2_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "4b4e5d3043433bfd8e60f61afc48d1d2929f06a43579f662ec2ecbddb5c5f1fb",
+        "md5": "12bc37a79ac2a295591fd5340a9b4276",
+        "sha256": "31c16847c5eac31d5d3a50236b01a34a4844173cc32d135733306ec8c832c431"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-musllinux_1_2_i686.whl",
+      "has_sig": false,
+      "md5_digest": "12bc37a79ac2a295591fd5340a9b4276",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 833843,
+      "upload_time": "2026-12-03T15:40:58",
+      "upload_time_iso_8601": "2026-12-03T15:40:58.145872Z",
+      "url": "https://files.pythonhosted.org/packages/4b/4e/5d3043433bfd8e60f61afc48d1d2929f06a43579f662ec2ecbddb5c5f1fb/wcwidth-0.9.6-cp310-abi3-musllinux_1_2_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "363f41be4b96de42e7a289249f8b5746480ab751509b71470c72bca08045dcd2",
+        "md5": "988f187b9f6af1cf253e6b6d52c7364b",
+        "sha256": "eab8b5b9a702918a4ecfc9461005020a6fc358df583c4be25fb198455624bd65"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-musllinux_1_2_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "988f187b9f6af1cf253e6b6d52c7364b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 838922,
+      "upload_time": "2026-12-03T15:40:59",
+      "upload_time_iso_8601": "2026-12-03T15:40:59.529800Z",
+      "url": "https://files.pythonhosted.org/packages/36/3f/41be4b96de42e7a289249f8b5746480ab751509b71470c72bca08045dcd2/wcwidth-0.9.6-cp310-abi3-musllinux_1_2_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "3f1e8bb63bfe6260551521d22eca6a9e0e01a5949db19b1c6b59d7201118e795",
+        "md5": "69dc8ad9756f433f7b13246cb78f00c1",
+        "sha256": "184a2d155a4d4a3a751a4313f238fbcade384f8dac318ed3a10ddd8cef65e1de"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-win32.whl",
+      "has_sig": false,
+      "md5_digest": "69dc8ad9756f433f7b13246cb78f00c1",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 616302,
+      "upload_time": "2026-12-03T15:41:00",
+      "upload_time_iso_8601": "2026-12-03T15:41:00.923333Z",
+      "url": "https://files.pythonhosted.org/packages/3f/1e/8bb63bfe6260551521d22eca6a9e0e01a5949db19b1c6b59d7201118e795/wcwidth-0.9.6-cp310-abi3-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "7981c60d05fc0430850c8d0c775aca04aec293c021ab072f7261337a64eeff8b",
+        "md5": "d995da87adfe87a8bd6bb88ec820a91e",
+        "sha256": "b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "d995da87adfe87a8bd6bb88ec820a91e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 620547,
+      "upload_time": "2026-12-03T15:41:02",
+      "upload_time_iso_8601": "2026-12-03T15:41:02.412229Z",
+      "url": "https://files.pythonhosted.org/packages/79/81/c60d05fc0430850c8d0c775aca04aec293c021ab072f7261337a64eeff8b/wcwidth-0.9.6-cp310-abi3-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "e23c438c52131a7c6cd12d5e6491d1984d71376a3fa479e57c8bf63fa43b581a",
+        "md5": "f30987eec747d3c474e6a66d89f9cae8",
+        "sha256": "651cfec43b0d5ac47a27df78223a669769339e50c2c65611c0372ead38d683d7"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp310-abi3-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "f30987eec747d3c474e6a66d89f9cae8",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.9",
+      "size": 620513,
+      "upload_time": "2026-12-03T15:41:03",
+      "upload_time_iso_8601": "2026-12-03T15:41:03.968682Z",
+      "url": "https://files.pythonhosted.org/packages/e2/3c/438c52131a7c6cd12d5e6491d1984d71376a3fa479e57c8bf63fa43b581a/wcwidth-0.9.6-cp310-abi3-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "d21fa291f18ddab2e30f1a876ad1c99ae5b62875dda4d1819bcf3007bf565b02",
+        "md5": "91def98714d7b5a9dbad784b4c6d3574",
+        "sha256": "ecc548b03f4746bc1d9a58e2f2905a8a2f466a1de3750dac49038edf8a5387cd"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-macosx_10_15_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "91def98714d7b5a9dbad784b4c6d3574",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 637937,
+      "upload_time": "2026-12-03T15:41:05",
+      "upload_time_iso_8601": "2026-12-03T15:41:05.511355Z",
+      "url": "https://files.pythonhosted.org/packages/d2/1f/a291f18ddab2e30f1a876ad1c99ae5b62875dda4d1819bcf3007bf565b02/wcwidth-0.9.6-cp314-cp314t-macosx_10_15_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "ded5f97f9301a1e7dcb8721fee12c48f1db7bae0625168878bf9dfb13e94b243",
+        "md5": "a139b2267d67360735f85cd334187d12",
+        "sha256": "953708dc8962586891e3215843b153d2dd48d7ff661a6c87c3d0a937a9d4793e"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "a139b2267d67360735f85cd334187d12",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 644087,
+      "upload_time": "2026-12-03T15:41:07",
+      "upload_time_iso_8601": "2026-12-03T15:41:07.025233Z",
+      "url": "https://files.pythonhosted.org/packages/de/d5/f97f9301a1e7dcb8721fee12c48f1db7bae0625168878bf9dfb13e94b243/wcwidth-0.9.6-cp314-cp314t-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "a5ffb3aacb7efc4e61d214e41e68cf196261f7bb6339035b06ec4a0843bffc19",
+        "md5": "ec21f166a6e9a52d3419f0d5e6cce96e",
+        "sha256": "a848982eaa43024f13ca2a44f63cf9d56df272ebdebd4b70ac1214a7bcd47434"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "ec21f166a6e9a52d3419f0d5e6cce96e",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 835802,
+      "upload_time": "2026-12-03T15:41:08",
+      "upload_time_iso_8601": "2026-12-03T15:41:08.295222Z",
+      "url": "https://files.pythonhosted.org/packages/a5/ff/b3aacb7efc4e61d214e41e68cf196261f7bb6339035b06ec4a0843bffc19/wcwidth-0.9.6-cp314-cp314t-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "20082f72e5d9147bcf368f675be3ea7e366e5b751eaff775b8a446a69154d1e0",
+        "md5": "11cef8421b9702fa406dbf079c002120",
+        "sha256": "f5abf60c3663c16585af59769d54413db6325e74e5bce43708c99cf61e4c85fc"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "11cef8421b9702fa406dbf079c002120",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 847941,
+      "upload_time": "2026-12-03T15:41:09",
+      "upload_time_iso_8601": "2026-12-03T15:41:09.738224Z",
+      "url": "https://files.pythonhosted.org/packages/20/08/2f72e5d9147bcf368f675be3ea7e366e5b751eaff775b8a446a69154d1e0/wcwidth-0.9.6-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "3fdbc9ec44cfd7256c02a83f66b89f5cbb88aea51243bdfed2dcb017bd9e5568",
+        "md5": "f8fd64acd9450bc95586f4406e30914d",
+        "sha256": "6f7d5697e8bf788c3f1a319ba702d2ed4d954c8c070a5249086e7d54399b4a21"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "f8fd64acd9450bc95586f4406e30914d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 844760,
+      "upload_time": "2026-12-03T15:41:11",
+      "upload_time_iso_8601": "2026-12-03T15:41:11.263543Z",
+      "url": "https://files.pythonhosted.org/packages/3f/db/c9ec44cfd7256c02a83f66b89f5cbb88aea51243bdfed2dcb017bd9e5568/wcwidth-0.9.6-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "706c5384eb850623a00d310cc4704cc8cae2add609da6f85eccc879218c15dd7",
+        "md5": "42418ee5bfbfea29cf5e300bbf7e157b",
+        "sha256": "75c7699f57541e954bf497fbaa81207c733e0c765f5b66c98b304b11ecc5bcd0"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-win32.whl",
+      "has_sig": false,
+      "md5_digest": "42418ee5bfbfea29cf5e300bbf7e157b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 620549,
+      "upload_time": "2026-12-03T15:41:12",
+      "upload_time_iso_8601": "2026-12-03T15:41:12.855835Z",
+      "url": "https://files.pythonhosted.org/packages/70/6c/5384eb850623a00d310cc4704cc8cae2add609da6f85eccc879218c15dd7/wcwidth-0.9.6-cp314-cp314t-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "90d5ff35b99758d43ccd3436c315907947b34d1e772c2a7ca8d853f67425e3b0",
+        "md5": "9248748d27efafc641c797968b42978f",
+        "sha256": "eb5cc04dfb8aaa825148fbad9c1641bc0ab839a9bd451c7c7c4c680a58f68915"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "9248748d27efafc641c797968b42978f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 626586,
+      "upload_time": "2026-12-03T15:41:14",
+      "upload_time_iso_8601": "2026-12-03T15:41:14.305068Z",
+      "url": "https://files.pythonhosted.org/packages/90/d5/ff35b99758d43ccd3436c315907947b34d1e772c2a7ca8d853f67425e3b0/wcwidth-0.9.6-cp314-cp314t-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "11916a56fa416474e1883c718e95703c48b1633b7057781c02fa5cd6bc20bbd0",
+        "md5": "65c4974a6889bc4937a2361087e99413",
+        "sha256": "12b8f1ff92432e94c5089c3a612eaaa1d1637be20409935b1ca19903cccab998"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp314-cp314t-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "65c4974a6889bc4937a2361087e99413",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp314",
+      "requires_python": ">=3.9",
+      "size": 625006,
+      "upload_time": "2026-12-03T15:41:15",
+      "upload_time_iso_8601": "2026-12-03T15:41:15.820842Z",
+      "url": "https://files.pythonhosted.org/packages/11/91/6a56fa416474e1883c718e95703c48b1633b7057781c02fa5cd6bc20bbd0/wcwidth-0.9.6-cp314-cp314t-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "7ed1769512108a3d97785912d22e6c0c82c0d608196f34458bed4b1f63a3d088",
+        "md5": "229919a9f1de2e38c9f2073353d60c7d",
+        "sha256": "e673703e345d569ba3eca824db26387ce8d5ffeabc86fb702cbf1f508cb79242"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-macosx_10_15_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "229919a9f1de2e38c9f2073353d60c7d",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 638008,
+      "upload_time": "2026-12-03T15:41:17",
+      "upload_time_iso_8601": "2026-12-03T15:41:17.372161Z",
+      "url": "https://files.pythonhosted.org/packages/7e/d1/769512108a3d97785912d22e6c0c82c0d608196f34458bed4b1f63a3d088/wcwidth-0.9.6-cp315-cp315t-macosx_10_15_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "1f9d16c015f8f6e60f88272808b715f4a5523ab1ff827e81cfc5a28b37e754e2",
+        "md5": "5144ead7d0c6a200de21af182b5973d9",
+        "sha256": "fa1f2b5e307ddaa6ca2aa2d8ecc035a1770cc7ce50589a27f7eba007748498e2"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-macosx_11_0_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "5144ead7d0c6a200de21af182b5973d9",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 644252,
+      "upload_time": "2026-12-03T15:41:18",
+      "upload_time_iso_8601": "2026-12-03T15:41:18.816857Z",
+      "url": "https://files.pythonhosted.org/packages/1f/9d/16c015f8f6e60f88272808b715f4a5523ab1ff827e81cfc5a28b37e754e2/wcwidth-0.9.6-cp315-cp315t-macosx_11_0_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "d0aefbd8ac47e12bb059e70ab0f98d160205e54e08b6cefc21f6603705d2e64a",
+        "md5": "a72179ef57b0f06e0b991f4441fe9707",
+        "sha256": "170328b904118978fcd41503e8d6336db448b23af31805a5d4e9d4c34cb91951"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
+      "has_sig": false,
+      "md5_digest": "a72179ef57b0f06e0b991f4441fe9707",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 837083,
+      "upload_time": "2026-12-03T15:41:20",
+      "upload_time_iso_8601": "2026-12-03T15:41:20.408647Z",
+      "url": "https://files.pythonhosted.org/packages/d0/ae/fbd8ac47e12bb059e70ab0f98d160205e54e08b6cefc21f6603705d2e64a/wcwidth-0.9.6-cp315-cp315t-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "507366879dbffa2853e7a6cb908545c41b87dc5de2dcc97af390fe03f1fc0872",
+        "md5": "cd8701346e31af595b1713fd6035344b",
+        "sha256": "d4493dd567eb04b8475cd61c8ec0bbc1594de859250d5f1a5aae5bb4f19d0d89"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "has_sig": false,
+      "md5_digest": "cd8701346e31af595b1713fd6035344b",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 847374,
+      "upload_time": "2026-12-03T15:41:21",
+      "upload_time_iso_8601": "2026-12-03T15:41:21.927790Z",
+      "url": "https://files.pythonhosted.org/packages/50/73/66879dbffa2853e7a6cb908545c41b87dc5de2dcc97af390fe03f1fc0872/wcwidth-0.9.6-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "9d9a55f473d49b3363de68333c2914e3da60621f5026e54cf77f01ebfef2b58f",
+        "md5": "1289f353bb1498af2daaf3d4f0105246",
+        "sha256": "989db87979f31b8939a22e7cc97a2a6c022e1fd337edaf434503e0418459e37f"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "1289f353bb1498af2daaf3d4f0105246",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 846381,
+      "upload_time": "2026-12-03T15:41:24",
+      "upload_time_iso_8601": "2026-12-03T15:41:24.009373Z",
+      "url": "https://files.pythonhosted.org/packages/9d/9a/55f473d49b3363de68333c2914e3da60621f5026e54cf77f01ebfef2b58f/wcwidth-0.9.6-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "2566d1293dbc943e6abc27fcebba2c599943f6fdc0fa097cba5dc97c3bc21873",
+        "md5": "d7b036ae083317f4e5fb58694b745d08",
+        "sha256": "c5e4449bd63103afe44692665091b286ad9527a49d29d0cf83804c44135de22f"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-win32.whl",
+      "has_sig": false,
+      "md5_digest": "d7b036ae083317f4e5fb58694b745d08",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 620547,
+      "upload_time": "2026-12-03T15:41:25",
+      "upload_time_iso_8601": "2026-12-03T15:41:25.349512Z",
+      "url": "https://files.pythonhosted.org/packages/25/66/d1293dbc943e6abc27fcebba2c599943f6fdc0fa097cba5dc97c3bc21873/wcwidth-0.9.6-cp315-cp315t-win32.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "765124f5c0587fcf736826a8cfc2a9f0e419d55a5aee647e1f2e7316f18bf04c",
+        "md5": "e210035f496ebf0ae239b64a515691d5",
+        "sha256": "ace2d1ec80464ae5bd0e4413da13e2abc8ed170dbc0fc1c08455bfc6be12d6e4"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-win_amd64.whl",
+      "has_sig": false,
+      "md5_digest": "e210035f496ebf0ae239b64a515691d5",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 626592,
+      "upload_time": "2026-12-03T15:41:26",
+      "upload_time_iso_8601": "2026-12-03T15:41:26.738428Z",
+      "url": "https://files.pythonhosted.org/packages/76/51/24f5c0587fcf736826a8cfc2a9f0e419d55a5aee647e1f2e7316f18bf04c/wcwidth-0.9.6-cp315-cp315t-win_amd64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "15ccc3d36acfae0dfabb5bf28a60b1001467c5e6dc1123071813bcf697079418"
+      },
+      "digests": {
+        "blake2b_256": "30660ce6bba4510e5306ebcef710bfa1d2a47064edd54c3ebf215f83ba0a5a7f",
+        "md5": "eec6f433913619d0bdf75bc55daa6c5f",
+        "sha256": "0b5a38cef327b072e608a27f2bbe6a5110c3ebe5e9afc353122dc8129d788b93"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-cp315-cp315t-win_arm64.whl",
+      "has_sig": false,
+      "md5_digest": "eec6f433913619d0bdf75bc55daa6c5f",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp315",
+      "requires_python": ">=3.9",
+      "size": 625207,
+      "upload_time": "2026-12-03T15:41:28",
+      "upload_time_iso_8601": "2026-12-03T15:41:28.293420Z",
+      "url": "https://files.pythonhosted.org/packages/30/66/0ce6bba4510e5306ebcef710bfa1d2a47064edd54c3ebf215f83ba0a5a7f/wcwidth-0.9.6-cp315-cp315t-win_arm64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "64c8eea0f330709ab883c340326a554f5d43890929bfed30d32608125a9fc280"
+      },
+      "digests": {
+        "blake2b_256": "d0fa11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799",
+        "md5": "bf6b52d4632d77acaa1203902a622116",
+        "sha256": "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "bf6b52d4632d77acaa1203902a622116",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.9",
+      "size": 329650,
+      "upload_time": "2026-12-03T15:41:29",
+      "upload_time_iso_8601": "2026-12-03T15:41:29.774359Z",
+      "url": "https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "26a747de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d",
+        "md5": "abae19fa088b1a7ee4888d688cdb58e2",
+        "sha256": "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
+      },
+      "downloads": -1,
+      "filename": "wcwidth-0.9.6.tar.gz",
+      "has_sig": false,
+      "md5_digest": "abae19fa088b1a7ee4888d688cdb58e2",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.9",
+      "size": 1029157,
+      "upload_time": "2026-12-03T15:41:31",
+      "upload_time_iso_8601": "2026-12-03T15:41:31.089476Z",
+      "url": "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

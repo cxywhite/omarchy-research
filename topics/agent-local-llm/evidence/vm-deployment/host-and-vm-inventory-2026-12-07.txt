@@ -1,0 +1,30 @@
+Read-only inventory performed 2026-12-07 Asia/Shanghai
+
+VirtualBox binary: D:\App\VirtualBox\VBoxManage.exe
+Running VM reported by VBoxManage:
+- Arch-Comparison-20261204
+
+Omarchy VM:
+- state: saved
+- state change time: 2026-12-03T19:00:10Z
+- guest type: Arch Linux (64-bit)
+- configured RAM: 6144 MiB
+- configured vCPU: 6
+- video RAM: 256 MiB
+- graphics controller: VBoxSVGA
+- network: NAT
+
+Host resources observed:
+- total visible RAM: 15.74 GiB
+- free physical RAM: 4.20 GiB
+- D drive free space: 27.26 GiB
+
+Concurrency checks:
+- no historical relay listener found on ports 4445-4448, 5555, 8765, 9000, 11434, 11435
+- no separate Omarchy controller process found; only the current read-only query process matched
+- no keyboard input, VM start, guest command, download, install, or guest write was performed
+
+Decision:
+- do not start the 6 GiB Omarchy VM while only 4.20 GiB host RAM is free and another VirtualBox VM is running
+- do not download a local model with only 27.26 GiB free on D drive
+- guest versions and component states were not inspected because that would require starting or accessing the saved guest

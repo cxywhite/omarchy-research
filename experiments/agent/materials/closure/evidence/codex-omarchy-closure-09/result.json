@@ -1,0 +1,199 @@
+{
+  "case": "codex-omarchy-closure-09",
+  "classification": "fixed-omarchy-launcher-real-codex-responses-provider-and-session-closure",
+  "source": {
+    "path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/source/omarchy-agent",
+    "original_sha256": "CE29CE6873DF97C8277E31FFCDAD96D8D4A79B56CF4BDC7ADF25394F71E26FAF",
+    "execution_copy_sha256": "8D379AA8589007CF1CC71FE7204BC842BAB7CBC94783D0027BC71237D9210522",
+    "execution_copy_change": "CRLF converted to LF so the Linux shebang is executable"
+  },
+  "codex": {
+    "path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-standalone-download-05/runtime/bin/codex",
+    "version": "0.174.0",
+    "config_path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home/config.toml"
+  },
+  "canaries": {
+    "specified_session": "CODEX_SESSION_MEMORY_2026_12_08_R9",
+    "continue_last": "CODEX_CONTINUE_MEMORY_2026_12_08_R9"
+  },
+  "session_id": "e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3",
+  "runs": [
+    {
+      "label": "new-session",
+      "argv": [
+        "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/source/omarchy-agent",
+        "--inline",
+        "--agent",
+        "codex",
+        "--prompt",
+        "Remember this session canary: CODEX_SESSION_MEMORY_2026_12_08_R9. Reply with exactly the canary and no other text."
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 4.608,
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `qwen2.5-0.5b-instruct-q4-k-m` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (6726 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":6726,\\\"n_ctx\\\":4096}}\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (6726 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":6726,\\\"n_ctx\\\":4096}}\"}}\n",
+      "stderr": ""
+    },
+    {
+      "label": "specified-session",
+      "argv": [
+        "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/source/omarchy-agent",
+        "--inline",
+        "--agent",
+        "codex",
+        "--session",
+        "e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3",
+        "--prompt",
+        "What was the first line I asked you to remember? Reply with only that line."
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 2.46,
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `qwen2.5-0.5b-instruct-q4-k-m` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (7744 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":7744,\\\"n_ctx\\\":4096}}\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (7744 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":7744,\\\"n_ctx\\\":4096}}\"}}\n",
+      "stderr": ""
+    },
+    {
+      "label": "continue-last",
+      "argv": [
+        "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/source/omarchy-agent",
+        "--inline",
+        "--agent",
+        "codex",
+        "--continue",
+        "--prompt",
+        "Remember the newest session canary: CODEX_CONTINUE_MEMORY_2026_12_08_R9. Reply with exactly the canary and no other text."
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 2.243,
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `qwen2.5-0.5b-instruct-q4-k-m` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (7785 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":7785,\\\"n_ctx\\\":4096}}\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (7785 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":7785,\\\"n_ctx\\\":4096}}\"}}\n",
+      "stderr": ""
+    },
+    {
+      "label": "continue-last-followup",
+      "argv": [
+        "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/source/omarchy-agent",
+        "--inline",
+        "--agent",
+        "codex",
+        "--continue",
+        "--prompt",
+        "What was the second line I asked you to remember? Reply with only that line."
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 2.103,
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `qwen2.5-0.5b-instruct-q4-k-m` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (7807 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":7807,\\\"n_ctx\\\":4096}}\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"request (7807 tokens) exceeds the available context size (4096 tokens), try increasing it\\\",\\\"type\\\":\\\"exceed_context_size_error\\\",\\\"n_prompt_tokens\\\":7807,\\\"n_ctx\\\":4096}}\"}}\n",
+      "stderr": ""
+    }
+  ],
+  "launcher_calls": [
+    {
+      "argv": [
+        "--approve-for-me",
+        "--",
+        "Remember this session canary: CODEX_SESSION_MEMORY_2026_12_08_R9. Reply with exactly the canary and no other text."
+      ],
+      "cwd": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/work",
+      "CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home",
+      "OMARCHY_AGENT_CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home"
+    },
+    {
+      "argv": [
+        "--approve-for-me",
+        "resume",
+        "e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3",
+        "--",
+        "What was the first line I asked you to remember? Reply with only that line."
+      ],
+      "cwd": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/work",
+      "CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home",
+      "OMARCHY_AGENT_CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home"
+    },
+    {
+      "argv": [
+        "--approve-for-me",
+        "resume",
+        "--last",
+        "--",
+        "Remember the newest session canary: CODEX_CONTINUE_MEMORY_2026_12_08_R9. Reply with exactly the canary and no other text."
+      ],
+      "cwd": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/work",
+      "CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home",
+      "OMARCHY_AGENT_CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home"
+    },
+    {
+      "argv": [
+        "--approve-for-me",
+        "resume",
+        "--last",
+        "--",
+        "What was the second line I asked you to remember? Reply with only that line."
+      ],
+      "cwd": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/work",
+      "CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home",
+      "OMARCHY_AGENT_CODEX_HOME": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/codex-omarchy-closure-09/codex-home"
+    }
+  ],
+  "model_requests": [
+    {
+      "method": "POST",
+      "path": "/v1/responses",
+      "request_bytes": 43525,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "stream": true,
+      "input_items": 4,
+      "status": 400,
+      "response_bytes": 195
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses",
+      "request_bytes": 48716,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "stream": true,
+      "input_items": 7,
+      "status": 400,
+      "response_bytes": 195
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses",
+      "request_bytes": 48962,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "stream": true,
+      "input_items": 8,
+      "status": 400,
+      "response_bytes": 195
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses",
+      "request_bytes": 49163,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "stream": true,
+      "input_items": 9,
+      "status": 400,
+      "response_bytes": 195
+    }
+  ],
+  "persisted_jsonl_files": [
+    "sessions/2026/12/08/rollout-2026-12-08T14-57-59-e0fb8ca3-9f59-83e5-5641-be6c83f8e3f3.jsonl"
+  ],
+  "checks": {
+    "fixed_omarchy_source_hash_matches": true,
+    "execution_copy_is_only_lf_normalized": true,
+    "codex_version_0174": true,
+    "new_session_returncode_zero": false,
+    "new_session_answer_matches_fixture": false,
+    "new_session_id_created": true,
+    "specified_session_returncode_zero": false,
+    "specified_session_answer_restores_context": false,
+    "specified_session_route_used": true,
+    "continue_returncode_zero": false,
+    "continue_latest_answer_matches_fixture": false,
+    "continue_followup_restores_context": false,
+    "continue_route_used": true,
+    "all_responses_requests_succeeded": false,
+    "all_model_requests_use_expected_model": true,
+    "session_records_persisted_in_isolated_codex_home": true,
+    "isolated_home_used_for_all_calls": true,
+    "all_checks_pass": false
+  }
+}

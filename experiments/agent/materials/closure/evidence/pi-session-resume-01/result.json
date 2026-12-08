@@ -1,0 +1,92 @@
+{
+  "case": "pi-session-resume-01",
+  "canary": "PI_RESUME_CANARY_2026_12_08_7K3P",
+  "session_path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/pi-session-resume-01/pi-sessions/closure-session.jsonl",
+  "formal_overlay_stdout": [
+    "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/pi-session-resume-01/home/test-user/omarchy/agent-local/overlays/pi-qwen2.5-0.5b-instruct-q4-k-m.ts",
+    "omarchy-local",
+    "qwen2.5-0.5b-instruct-q4-k-m"
+  ],
+  "original_pi_args": [
+    [
+      "--session",
+      "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/pi-session-resume-01/pi-sessions/closure-session.jsonl",
+      "Remember this exact marker for the next turn: PI_RESUME_CANARY_2026_12_08_7K3P. Reply only SAVED.",
+      "--extension",
+      "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/pi-session-resume-01/home/test-user/omarchy/agent-local/overlays/pi-qwen2.5-0.5b-instruct-q4-k-m.ts",
+      "--provider",
+      "omarchy-local",
+      "--model",
+      "qwen2.5-0.5b-instruct-q4-k-m"
+    ],
+    [
+      "--session",
+      "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/pi-session-resume-01/pi-sessions/closure-session.jsonl",
+      "Return the exact marker I asked you to remember in the previous turn. Return only the marker.",
+      "--extension",
+      "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/pi-session-resume-01/home/test-user/omarchy/agent-local/overlays/pi-qwen2.5-0.5b-instruct-q4-k-m.ts",
+      "--provider",
+      "omarchy-local",
+      "--model",
+      "qwen2.5-0.5b-instruct-q4-k-m"
+    ]
+  ],
+  "first": {
+    "returncode": 0,
+    "elapsed_seconds": 5.653,
+    "assistant_texts": [
+      "SA"
+    ],
+    "stderr": ""
+  },
+  "second": {
+    "returncode": 0,
+    "elapsed_seconds": 4.129,
+    "assistant_texts": [
+      "PI"
+    ],
+    "stderr": ""
+  },
+  "request_metadata": [
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 2972,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "stream": true,
+      "message_count": 2,
+      "tool_names": [
+        "read"
+      ],
+      "response_status": 200,
+      "response_bytes": 1360
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 3119,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "stream": true,
+      "message_count": 3,
+      "tool_names": [
+        "read"
+      ],
+      "response_status": 200,
+      "response_bytes": 1347
+    }
+  ],
+  "session_bytes": 5474,
+  "checks": {
+    "source_hashes_match": true,
+    "formal_overlay_three_line_contract": true,
+    "formal_overlay_fields": true,
+    "both_launcher_calls_succeeded": true,
+    "both_calls_mapped_session_and_overlay": true,
+    "session_file_created": true,
+    "session_contains_both_prompts": true,
+    "second_request_includes_history": false,
+    "second_answer_contains_canary": false,
+    "json_outputs_parse": true,
+    "all_checks_pass": false
+  }
+}

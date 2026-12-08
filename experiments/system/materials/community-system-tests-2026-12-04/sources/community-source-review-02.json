@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://www.gnugent.com/omarchy-has-its-own-kernels-now-and-one-of-them-is-special",
+      "role": "CS01 scenario origin",
+      "finding": "The author describes idle, sustained and bursty contention and kernel operation tests; the article says KBench will be put on Git. The local fixture is a scenario adaptation."
+    },
+    {
+      "url": "https://github.com/omacom/try-omarchy/blob/main/docs/performance.md",
+      "role": "CS04 mechanism motivation",
+      "finding": "The audio bridge changed from periodic pactl queries to a subscription stream, with retry backoff and module-removal confirmation. Published timing belongs to QEMU/HVF on an M-series Mac. Local mechanism tests use a synthetic fixed event stream."
+    },
+    {
+      "url": "https://github.com/omacom/omarchy/discussions/10518",
+      "role": "CS05 research question",
+      "finding": "Suggestion posted by a community user on 2026-09-06. It is an optimization proposal, not a released implementation or verified benchmark."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/60081bb2b/tools/llama-bench/llama-bench.cpp",
+      "role": "CS05 measurement semantics",
+      "finding": "Prompt and generation tests use synthetic random token IDs. KV memory is cleared for each repetition; depth defaults to zero. JSON exports per-repetition samples_ns and samples_ts. Timing excludes initial model load. Separate -p512 and -n64 run pp512 and tg64 cases. It is not a user-facing conversation quality or TTFT benchmark."
+    },
+    {
+      "url": "https://docs.kernel.org/virt/kvm/x86/timekeeping.html",
+      "role": "Timer investigation reference",
+      "finding": "Separates clocks used for measuring time from timer interrupt delivery. This conceptual distinction motivates separate busy-loop and blocking wakeup diagnostics."
+    }
+  ]
+}

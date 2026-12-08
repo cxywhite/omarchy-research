@@ -1,0 +1,20 @@
+{
+  "label": "dependencies-installed",
+  "exit_code": 0,
+  "seconds": 2.280999999959022,
+  "stdout": "\u001b[32m\nupdate.migration 1795790700\u001b[0m\nProtect desktop session file cache and tighten OOM pressure response\n",
+  "stderr": "",
+  "markers": [
+    "1795790700.sh"
+  ],
+  "boundary_calls": [
+    "systemctl show -p MemoryLow --value user.slice",
+    "systemctl is-active --quiet systemd-oomd.service",
+    "systemctl daemon-reload",
+    "systemctl try-restart systemd-oomd.service",
+    "systemctl --user show-environment",
+    "systemctl --user show -p MemoryLow --value session.slice",
+    "systemctl --user daemon-reload",
+    "notification-dismiss Omarchy Migrations"
+  ]
+}

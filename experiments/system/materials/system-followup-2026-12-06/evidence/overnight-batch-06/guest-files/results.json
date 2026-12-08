@@ -1,0 +1,79 @@
+{
+  "root": "/var/tmp/omarchy-night-lock-20261207-01",
+  "source_sha256": "a9e5ae98d2f0cc7c95511e933624101311674039c4f8e7bef6e3f88e7eeddedc",
+  "execution_source_sha256": "a5835dc31d57b7bcbc5c70862fabe140cc0fe14ec0469a908e6730569887b673",
+  "cases": [
+    {
+      "case": "LK01-held-without-fd",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "LK02-concurrent-rejected",
+      "exit_code": 1,
+      "stdout": "update.alreadyRunning\nUpdate lock acquired by PID 2914.\n",
+      "stderr": ""
+    },
+    {
+      "case": "LK03-inherited-descriptor",
+      "identity": {
+        "pid": 2914,
+        "fd": 10,
+        "inherited_held_exit": 0,
+        "closed_fd_held_exit": 1
+      },
+      "holder_exit": 0,
+      "stdout": "holder-complete\n",
+      "stderr": "",
+      "diagnostic_before": "2914\n",
+      "diagnostic_after_contender": "2914\n"
+    },
+    {
+      "case": "LK04-reacquire-existing-file",
+      "exit_code": 0,
+      "stdout": "REACQUIRED\n",
+      "stderr": ""
+    },
+    {
+      "case": "LK05-unsafe-directory",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Refusing to use an unsafe update lock directory: /var/tmp/omarchy-night-lock-20261207-01/unsafe-runtime\n"
+    },
+    {
+      "case": "LK06-nonregular-lock",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Refusing to use non-regular update lock: /var/tmp/omarchy-night-lock-20261207-01/nonregular-runtime/omarchy-update.lock\n"
+    },
+    {
+      "case": "LK07-missing-command",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "Usage: omarchy-update-lock run <command> [args...]\n"
+    }
+  ],
+  "files": {
+    "original-lock.sh": {
+      "size": 2289,
+      "sha256": "a5835dc31d57b7bcbc5c70862fabe140cc0fe14ec0469a908e6730569887b673"
+    },
+    "bash-env.sh": {
+      "size": 39,
+      "sha256": "b11cf0214f844e9f9d1a1183a82120dea61cc2263e501971a85b26449a38b387"
+    },
+    "holder-diagnostic-before-contender.txt": {
+      "size": 5,
+      "sha256": "5e06f30df9171323069c208546d137bc7aed6a7345d91cdf74e3cde5bfa249b6"
+    },
+    "released-diagnostic-before-reacquire.txt": {
+      "size": 5,
+      "sha256": "5e06f30df9171323069c208546d137bc7aed6a7345d91cdf74e3cde5bfa249b6"
+    },
+    "runtime/omarchy-update.lock": {
+      "size": 5,
+      "sha256": "ea18f3a00c163daca6a85fb9bd928d8e849f2523464da9728d7ddf29c071c10f"
+    }
+  }
+}

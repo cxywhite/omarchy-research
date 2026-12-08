@@ -1,0 +1,32 @@
+{
+  "command": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "--unit=omarchy-lab-r02-agent-cline",
+    "-p",
+    "CPUQuota=100%",
+    "-p",
+    "MemoryMax=1G",
+    "-p",
+    "TasksMax=256",
+    "/usr/bin/python3",
+    "-B",
+    "/var/tmp/omarchy-agent-supplement-20261202-02/cline-scope-entry.py",
+    "/var/tmp/omarchy-agent-supplement-20261202-02/packages/cline/bin/cline",
+    "--plan",
+    "--json",
+    "--timeout",
+    "25",
+    "--retries",
+    "1",
+    "--",
+    "Reply with the standard integration success marker. Do not call tools."
+  ],
+  "cwd": "/var/tmp/omarchy-agent-supplement-20261202-02/cases/managed-cline-existing-hub/work",
+  "exit_code": 0,
+  "stdout": "{\"ts\":\"2026-12-02T15:17:13.449Z\",\"type\":\"hook_event\",\"hookEventName\":\"agent_start\",\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"taskId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}\n{\"ts\":\"2026-12-02T15:17:13.458Z\",\"type\":\"agent_event\",\"event\":{\"type\":\"iteration_start\",\"iteration\":1,\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"conversationId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}}\n{\"ts\":\"2026-12-02T15:17:13.848Z\",\"type\":\"agent_event\",\"event\":{\"type\":\"content_start\",\"contentType\":\"text\",\"text\":\"OMARCHY_SUPPLEMENT_OK\",\"accumulated\":\"OMARCHY_SUPPLEMENT_OK\",\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"conversationId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}}\n{\"ts\":\"2026-12-02T15:17:13.859Z\",\"type\":\"agent_event\",\"event\":{\"type\":\"usage\",\"inputTokens\":10,\"outputTokens\":5,\"totalInputTokens\":10,\"totalOutputTokens\":5,\"totalCost\":0,\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"conversationId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}}\n{\"ts\":\"2026-12-02T15:17:13.866Z\",\"type\":\"agent_event\",\"event\":{\"type\":\"content_end\",\"contentType\":\"text\",\"text\":\"OMARCHY_SUPPLEMENT_OK\",\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"conversationId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}}\n{\"ts\":\"2026-12-02T15:17:13.874Z\",\"type\":\"agent_event\",\"event\":{\"type\":\"iteration_end\",\"iteration\":1,\"hadToolCalls\":false,\"toolCallCount\":0,\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"conversationId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}}\n{\"ts\":\"2026-12-02T15:17:13.932Z\",\"type\":\"hook_event\",\"hookEventName\":\"agent_end\",\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"taskId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}\n{\"ts\":\"2026-12-02T15:17:13.936Z\",\"type\":\"agent_event\",\"event\":{\"type\":\"done\",\"reason\":\"completed\",\"text\":\"OMARCHY_SUPPLEMENT_OK\",\"iterations\":1,\"usage\":{\"inputTokens\":10,\"outputTokens\":5,\"totalCost\":0},\"agentId\":\"agent_3fb10b9c-588a-4bdc-881a-bb30d0a3cbe9\",\"conversationId\":\"conv_1796224633323_oykb1k7\",\"parentAgentId\":null}}\n{\"ts\":\"2026-12-02T15:17:14.070Z\",\"type\":\"run_result\",\"finishReason\":\"completed\",\"iterations\":1,\"usage\":{\"inputTokens\":10,\"outputTokens\":5,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalCost\":0},\"aggregateUsage\":{\"inputTokens\":10,\"outputTokens\":5,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalCost\":0},\"durationMs\":588,\"text\":\"OMARCHY_SUPPLEMENT_OK\",\"model\":{\"id\":\"gpt-4o\",\"provider\":\"openai-compatible\",\"info\":{\"id\":\"gpt-4o\",\"name\":\"gpt-4o\",\"contextWindow\":128000,\"maxInputTokens\":128000,\"capabilities\":[\"streaming\",\"tools\",\"images\"]}}}\n",
+  "stderr": "Running as unit: omarchy-lab-r02-agent-cline.scope; invocation ID: 04aff2aba1a84cefb8890fbfd2e7baea\n",
+  "elapsed_seconds": 8.611,
+  "timed_out": false
+}

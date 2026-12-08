@@ -1,0 +1,87 @@
+{
+  "id": "MX02",
+  "mode": "defer-twice",
+  "pending_before": {
+    "args": [
+      "--pending"
+    ],
+    "exit_code": 0,
+    "stdout": "010-a.sh\n020-b.sh\n030-c.sh\n",
+    "stderr": "",
+    "state_exists": false,
+    "markers": [],
+    "trace": []
+  },
+  "rounds": [
+    {
+      "args": [],
+      "exit_code": 0,
+      "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\nupdate.migrationDeferred 020-b\n",
+      "stderr": "",
+      "state_exists": true,
+      "markers": [
+        "010-a.sh"
+      ],
+      "trace": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "args": [],
+      "exit_code": 0,
+      "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\nupdate.migrationDeferred 020-b\n",
+      "stderr": "",
+      "state_exists": true,
+      "markers": [
+        "010-a.sh"
+      ],
+      "trace": [
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "args": [],
+      "exit_code": 0,
+      "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+      "stderr": "",
+      "state_exists": true,
+      "markers": [
+        "010-a.sh",
+        "020-b.sh",
+        "030-c.sh"
+      ],
+      "trace": [
+        "A",
+        "B",
+        "B",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "pending_after": {
+    "args": [
+      "--pending"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "state_exists": true,
+    "markers": [
+      "010-a.sh",
+      "020-b.sh",
+      "030-c.sh"
+    ],
+    "trace": [
+      "A",
+      "B",
+      "B",
+      "B",
+      "C"
+    ]
+  },
+  "fd3": null
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+body { font-size: 16px; }
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+
+<title>linux-kernel - Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
+ reclaim</title>
+
+
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+
+<TABLE bgcolor="white" width="100%" border="0" cellspacing="0" cellpadding="0">
+<TR>
+<TD width="39%">
+<A HREF="https://lists.openwall.net">lists.openwall.net</A>
+<TD width="1%" rowspan="3">&nbsp;
+<TD width="60%" align="right" rowspan="3">
+<A HREF="/">lists</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/announce/">announce</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-users/">owl-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-dev/">owl-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-users/">john-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-dev/">john-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwdqc-users/">passwdqc-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/yescrypt/">yescrypt</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/popa3d-users/">popa3d-users</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/oss-security/">oss-security</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/kernel-hardening/">kernel-hardening</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/musl/">musl</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/sabotage/">sabotage</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/tlsify/">tlsify</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwords/">passwords</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/crypt-dev/">crypt-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/xvendor/">xvendor</A>&nbsp;
+/&nbsp;
+<A HREF="/bugtraq/">Bugtraq</A>&nbsp;
+<A HREF="/full-disclosure/">Full-Disclosure</A>&nbsp;
+<A HREF="/linux-kernel/">linux-kernel</A>&nbsp;
+linux-<A HREF="/netdev/">netdev</A>&nbsp;
+<A HREF="/linux-ext4/">linux-ext4</A>&nbsp;
+<a href="/linux-hardening/">linux-hardening</a>&nbsp;
+<a href="/linux-cve-announce/">linux-cve-announce</a>&nbsp;
+<a href="/phc-discussions/">PHC</a>&nbsp;
+<TR><TD>
+<DIV><FONT SIZE="-2"><I>Open Source and information security mailing list archives</I></FONT></DIV>
+<TR><TD>&nbsp;
+</TABLE>
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+
+<a href="https://hashsuite.openwall.net/tutorial">
+Hash Suite: Windows password security audit tool. GUI, reports in PDF.</a>
+
+
+</TABLE>
+</TABLE>
+
+
+<a href="246">[&lt;prev]</a> <a href="248">[next&gt;]</a> <a href="184">[&lt;thread-prev]</a> <a href="../../../2026/08/01/181">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="../README.md">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;amwL8o5BcWmaC5Xs&#64;gsse-cloud1.jf.intel.com&gt;
+Date: Thu, 30 Jul 2026 19:44:02 -0700
+From: Matthew Brost &lt;matthew.brost&#64;...el.com&gt;
+To: Neil Zhong &lt;neil.zhong&#64;...een.com&gt;
+CC: &lt;intel-xe&#64;...ts.freedesktop.org&gt;, &lt;thomas.hellstrom&#64;...ux.intel.com&gt;,
+	&lt;rodrigo.vivi&#64;...el.com&gt;, &lt;airlied&#64;...il.com&gt;, &lt;simona&#64;...ll.ch&gt;,
+	&lt;dri-devel&#64;...ts.freedesktop.org&gt;, &lt;linux-kernel&#64;...r.kernel.org&gt;
+Subject: Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
+ reclaim
+
+On Thu, Jul 30, 2026 at 06:36:46PM -0700, Matthew Brost wrote:
+&gt; On Tue, Jul 28, 2026 at 02:55:12PM +0800, Neil Zhong wrote:
+&gt; &gt; On x86, restoring a backed-up write-combined (WC) buffer object can be
+&gt; &gt; expensive. The restore path allocates WB pages and converts them with
+&gt; &gt; set_pages_array_wc(), which performs synchronous cache and TLB flushes.
+&gt; &gt; 
+&gt; &gt; Xe currently allows its shrinker to back up the pages of a WC BO while
+&gt; &gt; the BO still has GPUVA mappings created by VM_BIND. A later validation
+&gt; &gt; restores the pages while holding the BO's dma-resv. The cache-attribute
+&gt; &gt; conversion then serializes EXEC, VM_BIND and dma-buf users on that
+&gt; &gt; reservation object.
+&gt; &gt; 
+&gt; &gt; This was observed as intermittent HDR 4K60 playback stalls on two
+&gt; &gt; Panther Lake systems with 8 GiB of memory. In a pre-change reproducer,
+&gt; &gt; the maximum ioctl latencies were 549 ms for XE_EXEC, 291 ms for
+&gt; &gt; XE_VM_BIND and 343 ms for DMA-BUF IMPORT. ttm_tt_restore reached 80.6 ms.
+&gt; &gt; 
+&gt; &gt; Keep a non-purgeable WC BO resident while it has at least one GPUVA
+&gt; &gt; mapping. Purgeable BOs are still discarded, and after the last
+&gt; &gt; VM_UNBIND the BO becomes reclaimable again. Add an A/B module parameter
+&gt; &gt; which can restore the old behavior.
+&gt; &gt; 
+&gt; &gt; With the change, a 21-minute capture had no XE_EXEC, XE_VM_BIND or
+&gt; &gt; DMA-BUF ioctl over the 16.7 ms frame interval. Their respective maxima
+&gt; &gt; were 348 us, 136 us and 20 us. The ttm_tt_restore maximum was 8.33 ms,
+&gt; &gt; and the set_pages_array_wc call rate fell from 14.64/s to 0.179/s.
+&gt; &gt; 
+&gt; &gt; The change intentionally trades reclaimable memory for latency while a
+&gt; &gt; WC BO remains mapped. It does not take an additional BO reference or
+&gt; &gt; change teardown: VM destruction and process exit remove the GPUVA
+&gt; &gt; mappings and drop their existing references. During testing,
+&gt; &gt; MemAvailable remained near 3 GiB and the dma-buf working set released
+&gt; &gt; five 24 MiB surfaces while playback continued.
+&gt; &gt; 
+&gt; 
+&gt; I think integrating WC into the TTM priority scheme for LRU-based
+&gt; eviction is probably the right approach rather than blocking WC from
+&gt; shrinking. I have a series on the list that implements TTM priorities
+&gt; for Xe [1], but WC isn't currently taken into account. It probably
+&gt; should be, although I think we'd need more than four TTM priority levels
+&gt; to do it properly.
+&gt; 
+&gt; If I respin that series with some WC awareness, would you be willing to
+&gt; give it a try?
+&gt; 
+
+So I posted another rev priority changes to account WB vs WB/UC:
+
+[7] <a href="https://patchwork.freedesktop.org/series/170454/" rel="nofollow">https://patchwork.freedesktop.org/series/170454/</a>
+gitlab branch: <a href="https://gitlab.freedesktop.org/mbrost/xe-kernel-driver-svn-perf-6-15-2025/-/commits/priority_fixes.v4" rel="nofollow">https://gitlab.freedesktop.org/mbrost/xe-kernel-driver-svn-perf-6-15-2025/-/commits/priority_fixes.v4</a>
+
+But after reading this a bit more carefully, I suspect the real issue is
+that fragmentation is driving shrinker activity. Your changes more or
+less prevent Xe from shrinking its working set, since nearly every
+buffer is WC. In my opinion, that behavior is reasonable for
+fragmentation-driven reclaim, but it is much less appropriate in genuine
+low-memory situations.
+
+This is also a known issue for us. We most recently attempted to address
+it here [8], but the fix was blocked by the shrinker maintainer - the
+same has happened to other proposed solutions as well. We have several
+downstream customers carrying non-upstream fixes to work around this
+problem too...
+
+[8] <a href="https://patchwork.freedesktop.org/series/168651/" rel="nofollow">https://patchwork.freedesktop.org/series/168651/</a>
+
+I guess if it isn't too much trouble could you test:
+
+1. Priority changes [7]
+2. Avoid shrinking working sets on fragmentation [8]
+3. Both [7], [8]
+
+Matt
+
+&gt; Also btw, we are aware of bunch shrinker / memory pressure /
+&gt; fragmentation issues with Xe on iGPU devices and are actively working on
+&gt; this, here are a couple more examples of in flight work [2] [3], here
+&gt; some which have been merged [4] [5] [6].
+&gt; 
+&gt; Matt
+&gt; 
+&gt; [1] <a href="https://patchwork.freedesktop.org/series/170454/" rel="nofollow">https://patchwork.freedesktop.org/series/170454/</a>
+&gt; [2] <a href="https://patchwork.freedesktop.org/series/170216/" rel="nofollow">https://patchwork.freedesktop.org/series/170216/</a>
+&gt; [3] <a href="https://patchwork.freedesktop.org/series/168651/" rel="nofollow">https://patchwork.freedesktop.org/series/168651/</a>
+&gt; [4] <a href="https://patchwork.freedesktop.org/series/165878/" rel="nofollow">https://patchwork.freedesktop.org/series/165878/</a>
+&gt; [5] <a href="https://patchwork.freedesktop.org/series/168649/" rel="nofollow">https://patchwork.freedesktop.org/series/168649/</a>
+&gt; [6] <a href="https://patchwork.freedesktop.org/series/168466/" rel="nofollow">https://patchwork.freedesktop.org/series/168466/</a>
+&gt; 
+&gt; &gt; Signed-off-by: Neil Zhong &lt;neil.zhong&#64;...een.com&gt;
+&gt; &gt; ---
+&gt; &gt; Changes in v2:
+&gt; &gt; - Call ttm_bo_shrink_suitable() before the Xe-specific WC predicate, so
+&gt; &gt;   ttm_bo-&gt;ttm is known to be non-NULL before checking its cache mode.
+&gt; &gt; 
+&gt; &gt;  drivers/gpu/drm/xe/xe_defaults.h |  1 +
+&gt; &gt;  drivers/gpu/drm/xe/xe_module.c   |  6 ++++++
+&gt; &gt;  drivers/gpu/drm/xe/xe_module.h   |  2 +-
+&gt; &gt;  drivers/gpu/drm/xe/xe_shrinker.c | 28 ++++++++++++++++++++++++++++
+&gt; &gt;  4 files changed, 36 insertions(+), 1 deletion(-)
+&gt; &gt; 
+&gt; &gt; diff --git a/drivers/gpu/drm/xe/xe_defaults.h b/drivers/gpu/drm/xe/xe_defaults.h
+&gt; &gt; index c8ae1d5f..645e289f 100644
+&gt; &gt; --- a/drivers/gpu/drm/xe/xe_defaults.h
+&gt; &gt; +++ b/drivers/gpu/drm/xe/xe_defaults.h
+&gt; &gt; @@ -22,5 +22,6 @@
+&gt; &gt;  #define XE_DEFAULT_WEDGED_MODE			XE_WEDGED_MODE_UPON_CRITICAL_ERROR
+&gt; &gt;  #define XE_DEFAULT_WEDGED_MODE_STR		"upon-critical-error"
+&gt; &gt;  #define XE_DEFAULT_SVM_NOTIFIER_SIZE		512
+&gt; &gt; +#define XE_DEFAULT_ALLOW_BOUND_WC_SHRINK	false
+&gt; &gt;  
+&gt; &gt;  #endif
+&gt; &gt; diff --git a/drivers/gpu/drm/xe/xe_module.c b/drivers/gpu/drm/xe/xe_module.c
+&gt; &gt; index 848d6526..67bcaf54 100644
+&gt; &gt; --- a/drivers/gpu/drm/xe/xe_module.c
+&gt; &gt; +++ b/drivers/gpu/drm/xe/xe_module.c
+&gt; &gt; @@ -22,6 +22,7 @@
+&gt; &gt;  #include "xe_sched_job.h"
+&gt; &gt;  
+&gt; &gt;  struct xe_modparam xe_modparam = {
+&gt; &gt; +	.allow_bound_wc_shrink = XE_DEFAULT_ALLOW_BOUND_WC_SHRINK,
+&gt; &gt;  	.probe_display =	XE_DEFAULT_PROBE_DISPLAY,
+&gt; &gt;  	.guc_log_level =	XE_DEFAULT_GUC_LOG_LEVEL,
+&gt; &gt;  	.force_probe =		XE_DEFAULT_FORCE_PROBE,
+&gt; &gt; @@ -33,6 +34,11 @@ struct xe_modparam xe_modparam = {
+&gt; &gt;  	/* the rest are 0 by default */
+&gt; &gt;  };
+&gt; &gt;  
+&gt; &gt; +module_param_named(allow_bound_wc_shrink, xe_modparam.allow_bound_wc_shrink,
+&gt; &gt; +		   bool, 0600);
+&gt; &gt; +MODULE_PARM_DESC(allow_bound_wc_shrink,
+&gt; &gt; +		 "Permit reclaim of VM-bound write-combined BOs");
+&gt; &gt; +
+&gt; &gt;  module_param_named(svm_notifier_size, xe_modparam.svm_notifier_size, uint, 0600);
+&gt; &gt;  MODULE_PARM_DESC(svm_notifier_size, "Set the svm notifier size in MiB, must be power of 2 "
+&gt; &gt;  		 "[default=" __stringify(XE_DEFAULT_SVM_NOTIFIER_SIZE) "]");
+&gt; &gt; diff --git a/drivers/gpu/drm/xe/xe_module.h b/drivers/gpu/drm/xe/xe_module.h
+&gt; &gt; index a0eb7db0..bf2c49ce 100644
+&gt; &gt; --- a/drivers/gpu/drm/xe/xe_module.h
+&gt; &gt; +++ b/drivers/gpu/drm/xe/xe_module.h
+&gt; &gt; @@ -12,6 +12,7 @@ struct work_struct;
+&gt; &gt;  
+&gt; &gt;  /* Module modprobe variables */
+&gt; &gt;  struct xe_modparam {
+&gt; &gt; +	bool allow_bound_wc_shrink;
+&gt; &gt;  	bool probe_display;
+&gt; &gt;  	int force_vram_bar_size;
+&gt; &gt;  	int guc_log_level;
+&gt; &gt; @@ -32,4 +33,3 @@ bool xe_destroy_wq_queue(struct work_struct *work);
+&gt; &gt;  void xe_destroy_wq_flush(void);
+&gt; &gt;  
+&gt; &gt;  #endif
+&gt; &gt; -
+&gt; &gt; diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shrinker.c
+&gt; &gt; index 83374cd5..edbc22b2 100644
+&gt; &gt; --- a/drivers/gpu/drm/xe/xe_shrinker.c
+&gt; &gt; +++ b/drivers/gpu/drm/xe/xe_shrinker.c
+&gt; &gt; @@ -11,6 +11,7 @@
+&gt; &gt;  #include &lt;drm/ttm/ttm_tt.h&gt;
+&gt; &gt;  
+&gt; &gt;  #include "xe_bo.h"
+&gt; &gt; +#include "xe_module.h"
+&gt; &gt;  #include "xe_pm.h"
+&gt; &gt;  #include "xe_shrinker.h"
+&gt; &gt;  
+&gt; &gt; @@ -54,6 +55,30 @@ xe_shrinker_mod_pages(struct xe_shrinker *shrinker, long shrinkable, long purgea
+&gt; &gt;  	write_unlock(&amp;shrinker-&gt;lock);
+&gt; &gt;  }
+&gt; &gt;  
+&gt; &gt; +static bool xe_shrinker_skip_bound_wc(struct ttm_buffer_object *ttm_bo,
+&gt; &gt; +				      const struct xe_bo_shrink_flags flags)
+&gt; &gt; +{
+&gt; &gt; +	struct xe_bo *bo;
+&gt; &gt; +
+&gt; &gt; +	if (flags.purge || xe_modparam.allow_bound_wc_shrink ||
+&gt; &gt; +	    !xe_bo_is_xe_bo(ttm_bo))
+&gt; &gt; +		return false;
+&gt; &gt; +
+&gt; &gt; +	bo = ttm_to_xe_bo(ttm_bo);
+&gt; &gt; +
+&gt; &gt; +	/*
+&gt; &gt; +	 * Restoring a backed-up WC BO changes freshly allocated WB pages to WC.
+&gt; &gt; +	 * On x86 that runs CPA cache/TLB flushes synchronously while validation
+&gt; &gt; +	 * holds this BO's dma-resv. A VM-bound BO is also likely to be reused by
+&gt; &gt; +	 * a following EXEC, so reclaiming it can turn moderate memory pressure
+&gt; &gt; +	 * into a multi-client reservation-lock stall. Keep that working set
+&gt; &gt; +	 * resident; purgeable objects and objects after VM_UNBIND remain
+&gt; &gt; +	 * reclaimable.
+&gt; &gt; +	 */
+&gt; &gt; +	return ttm_bo-&gt;ttm-&gt;caching == ttm_write_combined &amp;&amp;
+&gt; &gt; +		xe_bo_is_vm_bound(bo);
+&gt; &gt; +}
+&gt; &gt; +
+&gt; &gt;  static s64 __xe_shrinker_walk(struct xe_device *xe,
+&gt; &gt;  			      struct ttm_operation_ctx *ctx,
+&gt; &gt;  			      const struct xe_bo_shrink_flags flags,
+&gt; &gt; @@ -78,6 +103,9 @@ static s64 __xe_shrinker_walk(struct xe_device *xe,
+&gt; &gt;  			if (!ttm_bo_shrink_suitable(ttm_bo, ctx))
+&gt; &gt;  				continue;
+&gt; &gt;  
+&gt; &gt; +			if (xe_shrinker_skip_bound_wc(ttm_bo, flags))
+&gt; &gt; +				continue;
+&gt; &gt; +
+&gt; &gt;  			lret = xe_bo_shrink(ctx, ttm_bo, flags, scanned);
+&gt; &gt;  			if (lret &lt; 0)
+&gt; &gt;  				return lret;
+&gt; &gt; -- 
+&gt; &gt; 2.50.1 (Apple Git-155)
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+
+
+
+
+</body>
+</html>

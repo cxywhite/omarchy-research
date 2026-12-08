@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-02",
+  "superseded_for_current_question": true,
+  "replacement": "Omarchy已支持与未支持Agent接入对比.md",
+  "correction": "The prior client-readiness and person-day estimates do not answer the supported-versus-unlisted Omarchy adaptation question.",
+  "scope": "Omarchy agent integration effort based on retained executed experiments",
+  "assumptions": {
+    "engineer": "one engineer familiar with Linux, Hyprland, model APIs, and CLI agents",
+    "excluded": [
+      "model procurement",
+      "account approval",
+      "new upstream model service development",
+      "formal security compliance review"
+    ],
+    "person_days_are_estimates": true
+  },
+  "agents": [
+    {
+      "agent": "dsh",
+      "level": "L3",
+      "verified": [
+        "web and relay services",
+        "headless model call",
+        "session memory and isolation",
+        "restricted workspace task",
+        "desktop state and notification",
+        "parallel sessions"
+      ],
+      "gaps": [
+        "web/headless credential source split",
+        "user systemd bus access from sandbox",
+        "strict structured-output contract"
+      ],
+      "basic_additional_person_days": [
+        1,
+        3
+      ],
+      "stable_additional_person_days": [
+        3,
+        6
+      ]
+    },
+    {
+      "agent": "opencode",
+      "level": "L2",
+      "verified": [
+        "real provider call",
+        "two restricted file tasks",
+        "bounded protocol recovery",
+        "official Omarchy launcher definition"
+      ],
+      "gaps": [
+        "production provider configuration",
+        "desktop result events",
+        "network destination policy",
+        "service health integration"
+      ],
+      "basic_additional_person_days": [
+        2,
+        4
+      ],
+      "stable_additional_person_days": [
+        5,
+        8
+      ]
+    },
+    {
+      "agent": "codex",
+      "level": "L1",
+      "verified": [
+        "real Responses API call",
+        "bounded protocol recovery",
+        "official Omarchy launcher definition"
+      ],
+      "gaps": [
+        "current launcher version query timeout",
+        "MCP file tool lifecycle not completed",
+        "approval and sandbox mapping",
+        "auxiliary network destination policy",
+        "desktop result events"
+      ],
+      "basic_additional_person_days": [
+        3,
+        5
+      ],
+      "stable_additional_person_days": [
+        8,
+        12
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "level": "L0-L1",
+      "verified": [
+        "portable client starts",
+        "synthetic Messages protocol and recovery",
+        "official Omarchy launcher definition"
+      ],
+      "gaps": [
+        "current real provider rejects Messages route with 403",
+        "file tools not tested",
+        "redirect policy forwarded synthetic x-api-key",
+        "permission and desktop integration"
+      ],
+      "basic_additional_person_days": [
+        5,
+        8
+      ],
+      "stable_additional_person_days": [
+        10,
+        15
+      ],
+      "blocked_until": "compatible Messages API or separate provider is available"
+    }
+  ]
+}

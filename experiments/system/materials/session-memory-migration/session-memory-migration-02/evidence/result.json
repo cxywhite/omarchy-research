@@ -1,0 +1,88 @@
+{
+  "experiment_id": "session-memory-migration-02",
+  "classification": "isolated original Omarchy migration with test-only path redirection and systemd command doubles",
+  "source": {
+    "migration_path": "research-basecamp-omarchy-20261130\\migrations\\1795790700.sh",
+    "migration_sha256": "72630bf880c5c253e8fd9dd46b2af738e71d0b7784fab88609ce539151109234",
+    "manager_path": "research-basecamp-omarchy-20261130\\bin\\omarchy-migrate",
+    "manager_sha256": "984d83a28bbddbdaec56b3fd4677fe228d3948a1e782bee86abdf9a8f82f1857",
+    "execution_migration_sha256": "c1c9d7fec0974ae586150d60da10351ce0c2cbe119c8e1a0e621c76176033678",
+    "execution_manager_sha256": "3dae259261ccbd1d213c79063f0599fefec85772473b0b12dc2de9914c857f9e",
+    "adaptation": "copy of original migration; absolute /etc/systemd/ paths redirected to isolated case tree; all systemctl/sudo/oomctl/id/notification calls are Bash test functions"
+  },
+  "checks": {
+    "dependency_missing_deferred_75_and_pending": true,
+    "package_files_created_from_source_snapshot": true,
+    "system_daemon_reload_called": true,
+    "oomd_restarted_when_effective_values_stale": true,
+    "user_daemon_reload_called_when_session_value_stale": true,
+    "effective_values_reported_by_test_manager": {
+      "system_units_memory_low_bytes": {
+        "user.slice": "805306368",
+        "user-1000.slice": "805306368",
+        "user@1000.service": "805306368"
+      },
+      "session_slice_memory_low_bytes": "805306368",
+      "oomd_values": [
+        "60.00%",
+        "10s"
+      ],
+      "package_dropins_have_768M": true
+    },
+    "completion_marker_created": true,
+    "second_invocation_skips_migration_without_system_calls": true
+  },
+  "runs": [
+    {
+      "label": "missing-dependencies",
+      "exit_code": 0,
+      "seconds": 0.35999999998603016,
+      "stdout": "\u001b[32m\nupdate.migration 1795790700\u001b[0m\nProtect desktop session file cache and tighten OOM pressure response\nupdate.migrationDeferred 1795790700\n",
+      "stderr": "Waiting for the omarchy-settings package that ships /d/VMs/Omarchy/deliverables/2026-12-08/report-closure-audit/system-experiments/session-memory-migration-02/evidence/case-01/etc/systemd/system/user.slice.d/10-omarchy-memory.conf\n",
+      "markers": [],
+      "boundary_calls": []
+    },
+    {
+      "label": "dependencies-installed",
+      "exit_code": 0,
+      "seconds": 2.280999999959022,
+      "stdout": "\u001b[32m\nupdate.migration 1795790700\u001b[0m\nProtect desktop session file cache and tighten OOM pressure response\n",
+      "stderr": "",
+      "markers": [
+        "1795790700.sh"
+      ],
+      "boundary_calls": [
+        "systemctl show -p MemoryLow --value user.slice",
+        "systemctl is-active --quiet systemd-oomd.service",
+        "systemctl daemon-reload",
+        "systemctl try-restart systemd-oomd.service",
+        "systemctl --user show-environment",
+        "systemctl --user show -p MemoryLow --value session.slice",
+        "systemctl --user daemon-reload",
+        "notification-dismiss Omarchy Migrations"
+      ]
+    },
+    {
+      "label": "already-complete",
+      "exit_code": 0,
+      "seconds": 0.2190000000409782,
+      "stdout": "",
+      "stderr": "",
+      "markers": [
+        "1795790700.sh"
+      ],
+      "boundary_calls": [
+        "systemctl show -p MemoryLow --value user.slice",
+        "systemctl is-active --quiet systemd-oomd.service",
+        "systemctl daemon-reload",
+        "systemctl try-restart systemd-oomd.service",
+        "systemctl --user show-environment",
+        "systemctl --user show -p MemoryLow --value session.slice",
+        "systemctl --user daemon-reload",
+        "notification-dismiss Omarchy Migrations",
+        "notification-dismiss Omarchy Migrations"
+      ]
+    }
+  ],
+  "systemd_interpretation": "Recorded effective values are produced by the isolated test manager shim from package files when reload/restart is invoked. No live systemd manager or host configuration was read or changed."
+}

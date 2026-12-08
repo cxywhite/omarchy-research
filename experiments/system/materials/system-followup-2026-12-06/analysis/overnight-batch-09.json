@@ -1,0 +1,246 @@
+{
+  "guest_sources": {
+    "overnight-batch09-preflight": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-batch09-preflight.json",
+      "sha256": "9ddb91add000c6325a207c71a258aa07971fb76be3c3b5e61eb31b4182c6e5ed"
+    },
+    "overnight-snapshot-access-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-snapshot-access-01.json",
+      "sha256": "80343e6941566bc3bc84e9843c8c86f22034f08285730b8155ea09526cb8c623"
+    },
+    "overnight-snapshot-access-export-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-snapshot-access-export-01.json",
+      "sha256": "33a3315f7af4bf6c5240ecae1bff3ee89169fb4eb2cf02499a8b9a86941feb49"
+    }
+  },
+  "source_sha256": "051ddc00b56054f6764695b47b0aea3869c62e97f9ace42c0817e4dfd9c58b63",
+  "cases": [
+    {
+      "id": "SA01",
+      "content": "TIMELINE_CREATE=\"no\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA01/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+      },
+      "readable_by_lab": false,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [
+        22,
+        23
+      ],
+      "expected": [
+        22,
+        23
+      ],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n22\n23\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA01/root.conf"
+        ],
+        [
+          "snapper",
+          "-c",
+          "root",
+          "--csvout",
+          "list",
+          "--columns",
+          "number,cleanup"
+        ]
+      ]
+    },
+    {
+      "id": "SA02",
+      "content": "TIMELINE_CREATE=\"yes\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA02/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "4bd3a03907d416871e6890e5b87ee193bfc59a1f5fd7ac29893760015475069c"
+      },
+      "readable_by_lab": false,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [],
+      "expected": [],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA02/root.conf"
+        ]
+      ]
+    },
+    {
+      "id": "SA03",
+      "content": "TIMELINE_CREATE=\"no\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA03/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+      },
+      "readable_by_lab": false,
+      "deny_read": true,
+      "exit_code": 0,
+      "selected": [],
+      "expected": [],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA03/root.conf"
+        ]
+      ]
+    },
+    {
+      "id": "SA04",
+      "content": "TIMELINE_CREATE=\"no\"\n",
+      "root_only": false,
+      "creation": null,
+      "readable_by_lab": true,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [
+        22,
+        23
+      ],
+      "expected": [
+        22,
+        23
+      ],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n22\n23\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "snapper",
+          "-c",
+          "root",
+          "--csvout",
+          "list",
+          "--columns",
+          "number,cleanup"
+        ]
+      ]
+    },
+    {
+      "id": "SA05",
+      "content": "TIMELINE_CREATE = \"no\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA05/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "29a3377934b05e5c941100e8f2665dad49a7bf10f559dc8250f2096c85ca0cae"
+      },
+      "readable_by_lab": false,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [],
+      "expected": [],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA05/root.conf"
+        ]
+      ]
+    }
+  ],
+  "exported_files": [
+    {
+      "path": "selection-prefix.sh",
+      "sha256": "e399a5845e7dd7a6248f9eaacef7f74c85fec15ee13926a9b54106ab43722bb8"
+    },
+    {
+      "path": "stubs/sudo",
+      "sha256": "736567cb0b95fae709ff461482c5a92368edb120b3ff18bed9deebc353b8b57e"
+    },
+    {
+      "path": "stubs/snapper",
+      "sha256": "b3f3e11c4bcc46d047cd965fcdfedd5b19f98efa0d94500100504d0445c3ba0e"
+    },
+    {
+      "path": "results.json",
+      "sha256": "05909cc4b1b92526a6651d04948fa85b4adeebf6fcaad74b151c65e4fadc854a"
+    },
+    {
+      "path": "SA01/root.conf",
+      "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+    },
+    {
+      "path": "SA01/result.json",
+      "sha256": "3b5226a22bb14f4db5c71e5f184489dfad1f9b4bae483693da8203c4d0ebd4e5"
+    },
+    {
+      "path": "SA01/sudo-log.jsonl",
+      "sha256": "543cb89f2f9f9ef9b9e0f5c4e52b49fff3a586ace5fcd9874a644f4dedb9d642"
+    },
+    {
+      "path": "SA02/root.conf",
+      "sha256": "4bd3a03907d416871e6890e5b87ee193bfc59a1f5fd7ac29893760015475069c"
+    },
+    {
+      "path": "SA02/result.json",
+      "sha256": "2923627b60a10d7b18578fc8ec2883557c42f46cff680d4ce8e316b704677e4c"
+    },
+    {
+      "path": "SA02/sudo-log.jsonl",
+      "sha256": "388f5cd9542841dddcfa6c68649d9613802453c96f7fcc2399fd68a6e5573e4f"
+    },
+    {
+      "path": "SA03/root.conf",
+      "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+    },
+    {
+      "path": "SA03/result.json",
+      "sha256": "10b7deb61264cdbc32271321b7e9b9ea1a3882b9f6d7dee3f982175863b08592"
+    },
+    {
+      "path": "SA03/sudo-log.jsonl",
+      "sha256": "7c4e13a2964dd8ec1dbbd8135da8cf22b2afae2357778e41a760d3c05c2cffca"
+    },
+    {
+      "path": "SA04/root.conf",
+      "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+    },
+    {
+      "path": "SA04/result.json",
+      "sha256": "eb7d7e04617800b83c854f58b40db925194c3cb5908967291e6ea1f7207c9ede"
+    },
+    {
+      "path": "SA04/sudo-log.jsonl",
+      "sha256": "bb64d007734d34f1974aea4034ab2e2a4efa26b5d65f2600ad2504c8e8145404"
+    },
+    {
+      "path": "SA05/root.conf",
+      "sha256": "29a3377934b05e5c941100e8f2665dad49a7bf10f559dc8250f2096c85ca0cae"
+    },
+    {
+      "path": "SA05/result.json",
+      "sha256": "3400d58b1f5334c45c8383b1f3b24db6ae8f0ae9f5e583898d8fe2915dbf8c47"
+    },
+    {
+      "path": "SA05/sudo-log.jsonl",
+      "sha256": "8b3bc5c585c04cfd7739328e3199dc624db458930f40ddc1fb1892031adfe5a4"
+    }
+  ]
+}

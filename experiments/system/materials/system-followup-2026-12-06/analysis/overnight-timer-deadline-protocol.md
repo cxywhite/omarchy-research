@@ -1,0 +1,7 @@
+# NT01 到期定时器只读采样
+
+已知三种等待API及1ns容差都不能解决延迟，客体配置HIGH_RES_TIMERS=y、HZ1000、SCHED_HRTICK=y，timer_list显示1ns分辨率。本批不修改计时设备，观察测试线程睡眠期间CPU2的活动hrtimer与到期时间。
+
+仅一个测试子进程固定CPU2，相对sleep50ms共20次，每次记录实际等待。CPU0控制器在约1.2秒内最多12次只读sudo cat /proc/timer_list，保存每次开始/完成时刻和CPU2相关原文；读取本身是额外诊断负载。完成后正常等待子进程退出，不写tracefs、不改中断或Windows。
+
+判断只基于原文：是否捕捉到hrtimer_wakeup，其到期时间相对timer_list内部now是否已过，以及设备事件字段。未捕捉到不能推断事件不存在；采样期间存在系统状态变化，不把单次快照当成最终组件归因。

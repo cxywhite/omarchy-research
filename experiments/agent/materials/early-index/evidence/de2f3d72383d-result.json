@@ -1,0 +1,41 @@
+{
+  "agent": "direct",
+  "model": "gpt-5.6-sol",
+  "client_rc": 0,
+  "answers": [
+    "{\"code\": \"def merge_intervals(intervals):\\n    ordered = sorted(intervals)\\n    merged = []\\n    for start, end in ordered:\\n        if len(merged) > 0 and start <= merged[-1][1]:\\n            merged[-1][1] = max(merged[-1][1], end)\\n        else:\\n            merged.append([start, end])\\n    return merged\"}"
+  ],
+  "elapsed_s": 4.016,
+  "requests": [
+    {
+      "kind": "model_request",
+      "number": 36,
+      "model": "gpt-5.6-sol",
+      "route": "/v1/responses",
+      "stream": false,
+      "request_bytes": 1124,
+      "tool_count": 0,
+      "reasoning": {
+        "effort": "low"
+      },
+      "status": 200,
+      "usage": {
+        "input_tokens": 248,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 0,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 96,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 344
+      },
+      "elapsed_s": 3.922
+    }
+  ]
+}

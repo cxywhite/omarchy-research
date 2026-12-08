@@ -1,0 +1,358 @@
+{
+  "guest_sources": {
+    "overnight-batch05-timer-config": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-batch05-timer-config.json",
+      "sha256": "2fddf49cd5781c99f70b42ace79a8828cd2f900ba09199b0a27eeba921245e2d"
+    },
+    "overnight-timer-deadline-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-timer-deadline-01.json",
+      "sha256": "8f84620b87f777664e778749dff1a4fff615bbb0cf1b2243676e79cb3937da7b"
+    }
+  },
+  "files": {
+    "evidence\\overnight-marker-handoff-02\\results.json": "472e87c9681611c1e17f9c23b720a433da0a7f014c46e3369105b94d520d9dc0",
+    "evidence\\overnight-hierarchy-weight-02\\results.json": "1909d630db1a0a435ff7e2751a91e5b76eae9da9fff782c952676e748b986992",
+    "scripts\\overnight-marker-handoff.py": "dbf99b7c80c6d34162dd2e182a2160411b1eba47582fbcc5eead40a6a38fa2c7",
+    "scripts\\overnight-hierarchy-weight.py": "ada768ea03dce3a2569432def5b83af73f0d81c09b216a654ca9d90995337d0c",
+    "scripts\\overnight-timer-deadline.py": "d82758a587cace00f41813798b2735fd30af25cf98e882b75d3c4da925613445"
+  },
+  "marker_cases": [
+    {
+      "id": "MH01",
+      "mode": "marker-fail-append",
+      "exits": [
+        73,
+        0
+      ],
+      "final_trace": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ],
+      "config_b": "B-config\nB-config\n",
+      "first_markers": [
+        "010-a.sh"
+      ],
+      "pending_after_first": [
+        "020-b.sh",
+        "030-c.sh"
+      ]
+    },
+    {
+      "id": "MH02",
+      "mode": "marker-fail-idempotent",
+      "exits": [
+        73,
+        0
+      ],
+      "final_trace": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ],
+      "config_b": "B-config\n",
+      "first_markers": [
+        "010-a.sh"
+      ],
+      "pending_after_first": [
+        "020-b.sh",
+        "030-c.sh"
+      ]
+    },
+    {
+      "id": "MH03",
+      "mode": "zero-without-config",
+      "exits": [
+        0,
+        0
+      ],
+      "final_trace": [
+        "A",
+        "B",
+        "C"
+      ],
+      "config_b": null,
+      "first_markers": [
+        "010-a.sh",
+        "020-b.sh",
+        "030-c.sh"
+      ],
+      "pending_after_first": []
+    },
+    {
+      "id": "MH04",
+      "mode": "empty-marker",
+      "exits": [
+        0,
+        0
+      ],
+      "final_trace": [
+        "A",
+        "C"
+      ],
+      "config_b": null,
+      "first_markers": [
+        "010-a.sh",
+        "020-b.sh",
+        "030-c.sh"
+      ],
+      "pending_after_first": []
+    },
+    {
+      "id": "MH05",
+      "mode": "marker-text",
+      "exits": [
+        0,
+        0
+      ],
+      "final_trace": [
+        "A",
+        "C"
+      ],
+      "config_b": null,
+      "first_markers": [
+        "010-a.sh",
+        "020-b.sh",
+        "030-c.sh"
+      ],
+      "pending_after_first": []
+    }
+  ],
+  "hierarchy_cases": [
+    {
+      "case": "no-current",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "not-enqueued",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "delayed",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "root-only",
+      "effective_weight": 1048576,
+      "expected": 1048576,
+      "queued": 2,
+      "vruntime": 900,
+      "vprot": 900
+    },
+    {
+      "case": "group-half",
+      "effective_weight": 262144,
+      "expected": 262144,
+      "queued": 2,
+      "vruntime": 600,
+      "vprot": 600
+    },
+    {
+      "case": "group-quarter",
+      "effective_weight": 131072,
+      "expected": 131072,
+      "queued": 2,
+      "vruntime": 200,
+      "vprot": 200
+    },
+    {
+      "case": "minimum-floor",
+      "effective_weight": 2,
+      "expected": 2,
+      "queued": 2,
+      "vruntime": 1000,
+      "vprot": 1000
+    },
+    {
+      "case": "weight-change-gate-0",
+      "has_parent": 0,
+      "shared_active_group": 0,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-1",
+      "has_parent": 1,
+      "shared_active_group": 0,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-2",
+      "has_parent": 0,
+      "shared_active_group": 1,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-3",
+      "has_parent": 1,
+      "shared_active_group": 1,
+      "different_current": 0,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-4",
+      "has_parent": 0,
+      "shared_active_group": 0,
+      "different_current": 1,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-5",
+      "has_parent": 1,
+      "shared_active_group": 0,
+      "different_current": 1,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-6",
+      "has_parent": 0,
+      "shared_active_group": 1,
+      "different_current": 1,
+      "reweight_current": 0
+    },
+    {
+      "case": "weight-change-gate-7",
+      "has_parent": 1,
+      "shared_active_group": 1,
+      "different_current": 1,
+      "reweight_current": 1
+    }
+  ],
+  "timer_samples": [
+    {
+      "index": 0,
+      "read_ms": 158.973612,
+      "wake_deadline_relative_ms": [
+        30.076144
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 1,
+      "read_ms": 59.098941,
+      "wake_deadline_relative_ms": [
+        46.386567
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 2,
+      "read_ms": 93.932636,
+      "wake_deadline_relative_ms": [
+        11.816102
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 3,
+      "read_ms": 147.270748,
+      "wake_deadline_relative_ms": [
+        38.615957
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 4,
+      "read_ms": 72.054712,
+      "wake_deadline_relative_ms": [
+        14.70687
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 5,
+      "read_ms": 220.408106,
+      "wake_deadline_relative_ms": [
+        4.854479
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 6,
+      "read_ms": 65.273867,
+      "wake_deadline_relative_ms": [
+        43.973472
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 7,
+      "read_ms": 76.995928,
+      "wake_deadline_relative_ms": [
+        32.371942
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 8,
+      "read_ms": 113.215844,
+      "wake_deadline_relative_ms": [
+        12.550698
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 9,
+      "read_ms": 69.826619,
+      "wake_deadline_relative_ms": [
+        40.007052
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 10,
+      "read_ms": 117.116929,
+      "wake_deadline_relative_ms": [
+        5.661403
+      ],
+      "hres_active": 1
+    },
+    {
+      "index": 11,
+      "read_ms": 92.243093,
+      "wake_deadline_relative_ms": [
+        39.768506
+      ],
+      "hres_active": 1
+    }
+  ],
+  "timer_wait_ms": [
+    51.2353,
+    106.989123,
+    51.150102,
+    56.210957,
+    51.823279,
+    64.505566,
+    50.461855,
+    55.834272,
+    62.779149,
+    205.633294,
+    55.725795,
+    51.113183,
+    54.630182,
+    98.194396,
+    50.42508,
+    79.450492,
+    64.072066,
+    52.844588,
+    50.255063,
+    50.420113
+  ],
+  "findings": "High resolution timers enabled and sampled at 1ns resolution; snapshots did not catch overdue test wake timers. Root cause remains unresolved. Marker injection fixed after verifying Bash PATH resolution."
+}

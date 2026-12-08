@@ -1,0 +1,17 @@
+{"test": "agno-slots", "input": {"limit": 1, "jobs": 5, "fail_one": false}, "actual": {"active": 0, "peak": 1, "finished": 5, "handled_errors": 0}, "passed": true}
+{"test": "agno-slots", "input": {"limit": 2, "jobs": 5, "fail_one": false}, "actual": {"active": 0, "peak": 2, "finished": 5, "handled_errors": 0}, "passed": true}
+{"test": "agno-slots", "input": {"limit": 0, "jobs": 5, "fail_one": false}, "actual": {"active": 0, "peak": 5, "finished": 5, "handled_errors": 0}, "passed": true}
+{"test": "agno-slots", "input": {"limit": 2, "jobs": 5, "fail_one": true}, "actual": {"active": 0, "peak": 2, "finished": 5, "handled_errors": 1}, "passed": true}
+{"test": "agno-two-event-loops", "input": {"limit_per_loop": 2, "loops": 2, "jobs_per_loop": 4}, "actual": {"active": 0, "peak": 4, "finished": 8}, "passed": true}
+{"test": "aios-rr-executor-duration", "input": {"time_slice_s": 0.025, "executor_wall_target_s": 0.12}, "actual": {"forwarded_time_limit": 0.025, "elapsed_s": 0.12005978400702588}, "passed": true}
+{"test": "aios-native-worker-threads", "actual": {"before": 1, "during": 3, "after": 1, "workers": 2, "unique_native_thread_ids": 2}, "passed": true}
+{"test": "omarchy-context-selection", "input": {"ram_gib": 32, "gpu_gib": 16}, "actual": 32768, "passed": true}
+{"test": "omarchy-context-selection", "input": {"ram_gib": 64, "gpu_gib": 16}, "actual": 65536, "passed": true}
+{"test": "omarchy-admission-boundary", "input": {"ram_gib": 32, "model_ram_gib": 24, "reserve_gib": 8}, "actual": true, "passed": true}
+{"test": "omarchy-admission-boundary", "input": {"ram_gib": 32, "model_ram_gib": 24.01, "reserve_gib": 8}, "actual": false, "passed": true}
+{"test": "omarchy-release-selection", "input": {"model_gib": [8, 12, 24], "gap_gib": 10}, "actual": ["medium"], "passed": true}
+{"test": "omarchy-release-selection", "input": {"model_gib": [8, 12, 24], "gap_gib": 26}, "actual": ["large", "medium"], "passed": true}
+{"test": "omarchy-release-selection", "input": {"model_gib": [8, 12, 24], "gap_gib": 50}, "actual": [], "passed": true}
+{"function_tests": 14, "all_passed": true}
+
+GUEST_JOB_COMPLETE

@@ -1,0 +1,197 @@
+{
+  "sources": {
+    "deliverables\\2026-12-04\\system-comparison\\sources\\derived-kernel\\kernel\\sched\\fair.c": "6b5487a280dfd46c7046ed436df74e499df32a2d99ecec5c9ddb27f8d2739f05",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\0151-sched-eevdf-fix-vprot-across-reweighting.patch": "d68aae6a7ae38e9d80e848e3adcae5207325a248ae9b41a7958a6afddf7cb2e4"
+  },
+  "adaptation": "Original arithmetic/state functions; fixed average virtual time and unclamped in-range lag; queue ops counted; patch 0151 reversed for before variant. Donor caller condition supplied.",
+  "exit_code": 0,
+  "stderr": "",
+  "cases": [
+    {
+      "case": "current-unprotected-down",
+      "version": "before-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 900,
+      "protected": 1,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-unprotected-down",
+      "version": "after-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 800,
+      "protected": 0,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-protected-down",
+      "version": "before-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 900,
+      "protected": 1,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-protected-down",
+      "version": "after-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 900,
+      "protected": 1,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-unprotected-up",
+      "version": "before-0151",
+      "weight": 2048,
+      "vruntime": 950,
+      "vprot": 900,
+      "protected": 0,
+      "deadline": 1050,
+      "vlag": 50,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-unprotected-up",
+      "version": "after-0151",
+      "weight": 2048,
+      "vruntime": 950,
+      "vprot": 950,
+      "protected": 0,
+      "deadline": 1050,
+      "vlag": 50,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-same-weight",
+      "version": "before-0151",
+      "weight": 1024,
+      "vruntime": 900,
+      "vprot": 900,
+      "protected": 0,
+      "deadline": 1100,
+      "vlag": 100,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-same-weight",
+      "version": "after-0151",
+      "weight": 1024,
+      "vruntime": 900,
+      "vprot": 900,
+      "protected": 0,
+      "deadline": 1100,
+      "vlag": 100,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "noncurrent-unprotected-down",
+      "version": "before-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 900,
+      "protected": 1,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 1,
+      "enqueues": 1
+    },
+    {
+      "case": "noncurrent-unprotected-down",
+      "version": "after-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 900,
+      "protected": 1,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 1,
+      "enqueues": 1
+    },
+    {
+      "case": "offqueue-down",
+      "version": "before-0151",
+      "weight": 512,
+      "vruntime": 900,
+      "vprot": 900,
+      "protected": 0,
+      "deadline": 1100,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "offqueue-down",
+      "version": "after-0151",
+      "weight": 512,
+      "vruntime": 900,
+      "vprot": 900,
+      "protected": 0,
+      "deadline": 1100,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-old-protection-expired",
+      "version": "before-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 850,
+      "protected": 1,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "current-old-protection-expired",
+      "version": "after-0151",
+      "weight": 512,
+      "vruntime": 800,
+      "vprot": 800,
+      "protected": 0,
+      "deadline": 1200,
+      "vlag": 200,
+      "dequeues": 0,
+      "enqueues": 0
+    },
+    {
+      "case": "donor-cancel-0",
+      "donor": 1,
+      "vprot": 900,
+      "protected": 0
+    },
+    {
+      "case": "donor-cancel-1",
+      "donor": 0,
+      "vprot": 1100,
+      "protected": 1
+    },
+    {
+      "case": "donor-cancel-2",
+      "donor": 1,
+      "vprot": 900,
+      "protected": 0
+    }
+  ]
+}

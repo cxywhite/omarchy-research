@@ -1,0 +1,178 @@
+{
+  "case": "login-resume-state-machine-closure-01",
+  "classification": "source-derived-append-only-state-machine-check",
+  "source": {
+    "path": "/workspace\\research-basecamp-omarchy-20261130\\bin\\omarchy-agent-resume",
+    "sha256": "7c0309b62a4f4aaee8fb61b6f0ad893700b8eb70a956713b23e47ea899a9885f"
+  },
+  "source_order": {
+    "arm_enable": 3148,
+    "arm_write_state": 3275,
+    "consume_read": 3405,
+    "consume_remove": 3425,
+    "run_consume": 8392,
+    "run_directory_check": 9124,
+    "run_launch": 9823
+  },
+  "cases": {
+    "service_enable_failure": {
+      "final_active": {
+        "id": "old",
+        "agent": "pi",
+        "session": "session-old"
+      },
+      "events": [
+        {
+          "event": "enable_unit",
+          "ok": false,
+          "proposed": {
+            "id": "new",
+            "agent": "pi",
+            "session": "session-new"
+          },
+          "previous": {
+            "id": "old",
+            "agent": "pi",
+            "session": "session-old"
+          }
+        },
+        {
+          "event": "keep_previous",
+          "active": {
+            "id": "old",
+            "agent": "pi",
+            "session": "session-old"
+          }
+        }
+      ]
+    },
+    "service_enable_success": {
+      "final_active": {
+        "id": "new",
+        "agent": "pi",
+        "session": "session-new"
+      },
+      "events": [
+        {
+          "event": "enable_unit",
+          "ok": true,
+          "proposed": {
+            "id": "new",
+            "agent": "pi",
+            "session": "session-new"
+          },
+          "previous": {
+            "id": "old",
+            "agent": "pi",
+            "session": "session-old"
+          }
+        },
+        {
+          "event": "publish_state",
+          "active": {
+            "id": "new",
+            "agent": "pi",
+            "session": "session-new"
+          }
+        }
+      ]
+    },
+    "missing_directory_after_consumption": {
+      "final_active": null,
+      "events": [
+        {
+          "event": "consume_under_lock",
+          "consumed": {
+            "id": "new",
+            "agent": "pi",
+            "session": "session-new"
+          },
+          "active_after": null
+        },
+        {
+          "event": "directory_check",
+          "exists": false,
+          "launcher_called": false
+        }
+      ]
+    },
+    "concurrent_set_after_consume": {
+      "final_active": {
+        "id": "concurrent",
+        "agent": "codex",
+        "session": "session-c"
+      },
+      "events": [
+        {
+          "event": "consume_under_lock",
+          "consumed": {
+            "id": "new",
+            "agent": "pi",
+            "session": "session-new"
+          },
+          "active_after": null
+        },
+        {
+          "event": "concurrent_set_after_lock",
+          "active": {
+            "id": "concurrent",
+            "agent": "codex",
+            "session": "session-c"
+          }
+        },
+        {
+          "event": "old_launch_finishes",
+          "consumed": {
+            "id": "new",
+            "agent": "pi",
+            "session": "session-new"
+          },
+          "active_after": {
+            "id": "concurrent",
+            "agent": "codex",
+            "session": "session-c"
+          }
+        }
+      ]
+    }
+  },
+  "example_reconstructed_args": [
+    "--agent",
+    "codex",
+    "--app-id=org.omarchy.agent",
+    "--session",
+    "session-42",
+    "--account-home=/isolated/codex",
+    "--prompt",
+    "continue canary"
+  ],
+  "existing_real_client_resume": {
+    "path": "/workspace\\deliverables\\2026-12-08\\agent-integration-closure\\results\\pi-session-resume-02.json",
+    "ok": true
+  },
+  "checks": {
+    "enable_happens_before_state_publish": true,
+    "consume_removes_before_directory_check": true,
+    "consume_happens_before_agent_launch": true,
+    "enable_failure_keeps_old_state": true,
+    "enable_success_publishes_new_state": true,
+    "missing_directory_occurs_after_consumption": true,
+    "concurrent_new_state_survives_old_launch": true,
+    "codex_argument_reconstruction_matches_source_fields": true,
+    "pi_native_resume_already_closed": true,
+    "no_rearm_after_launch_failure_branch": true
+  },
+  "all_checks_pass": true,
+  "finding": {
+    "protected_failure": "If enabling the user service fails, the previously armed state remains.",
+    "concurrency": "The old task is consumed under the lock; a new task armed after lock release remains active.",
+    "consumption_point": "The armed task is consumed before working-directory validation and before omarchy-agent starts.",
+    "report_implication": "Describe failure protection as service-enable and concurrent-set protection; do not claim launch failure preserves the pending task."
+  },
+  "safety": {
+    "original_script_executed": false,
+    "filesystem_delete_move_or_overwrite_used": false,
+    "model_is_append_only": true,
+    "reason": "The product script contains rm -f and mv -f, which are prohibited by the workspace safety rules."
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "guest_sources": {
+    "overnight-batch08-preflight": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-batch08-preflight.json",
+      "sha256": "9f19c6883063f1fbb5a47821366602cedbd8d4aeeaa34957eda57908753e1f2e"
+    },
+    "overnight-transaction-wrapper-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-transaction-wrapper-01.json",
+      "sha256": "218061059125d386719aa771552dafc91d9548ebebb6ce3c8cc26c532b935d7e"
+    },
+    "overnight-scope-placement-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-scope-placement-01.json",
+      "sha256": "d23866b8b182f96cf97c64c664136129526781816d6fb6ca656f89237c7cd41a"
+    }
+  },
+  "guard_source": {
+    "path": "evidence\\overnight-pacman-guard-01\\results.json",
+    "sha256": "35bafed5886934f262953aed6fdaa59e9feda384b8269cbc9405e01a20cd92a8"
+  },
+  "guard_cases": [
+    {
+      "id": "PG01",
+      "command": "pacman -Syu",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1
+    },
+    {
+      "id": "PG02",
+      "command": "pacman -S -y -u",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1
+    },
+    {
+      "id": "PG03",
+      "command": "pacman --sync --sysupgrade",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1
+    },
+    {
+      "id": "PG04",
+      "command": "pacman -Suu",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1
+    },
+    {
+      "id": "PG05",
+      "command": "pacman -S package",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "PG06",
+      "command": "pacman -Sy",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "PG07",
+      "command": "pacman -U package.pkg.tar.zst",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "PG08",
+      "command": "pacman -Qu",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "PG09",
+      "command": "pacman -Syu --downloadonly",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1
+    },
+    {
+      "id": "PG10",
+      "command": "pacman --sysupgrade",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "PG11",
+      "command": "pacman -Syu",
+      "internal": 1,
+      "override": 0,
+      "exit_code": 0
+    },
+    {
+      "id": "PG12",
+      "command": "pacman -Syu",
+      "internal": 0,
+      "override": 1,
+      "exit_code": 0
+    },
+    {
+      "id": "PG13",
+      "command": "pacman -Syu",
+      "internal": 2,
+      "override": 2,
+      "exit_code": 1
+    },
+    {
+      "id": "PG14",
+      "command": "pacman --sync -u --noconfirm",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1
+    }
+  ],
+  "wrapper_cases": [
+    {
+      "id": "PW01",
+      "input_args": [
+        "-Syu"
+      ],
+      "locale": null,
+      "exit_code": 0,
+      "actual_argv": [
+        "env",
+        "OMARCHY_UPDATE_PACMAN=1",
+        "systemd-run",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "pacman",
+        "-Syu"
+      ],
+      "expected_argv": [
+        "env",
+        "OMARCHY_UPDATE_PACMAN=1",
+        "systemd-run",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "pacman",
+        "-Syu"
+      ],
+      "stderr": ""
+    },
+    {
+      "id": "PW02",
+      "input_args": [
+        "-S",
+        "package with spaces",
+        "--needed"
+      ],
+      "locale": "C",
+      "exit_code": 0,
+      "actual_argv": [
+        "env",
+        "OMARCHY_UPDATE_PACMAN=1",
+        "LC_ALL=C",
+        "systemd-run",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "pacman",
+        "-S",
+        "package with spaces",
+        "--needed"
+      ],
+      "expected_argv": [
+        "env",
+        "OMARCHY_UPDATE_PACMAN=1",
+        "LC_ALL=C",
+        "systemd-run",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "pacman",
+        "-S",
+        "package with spaces",
+        "--needed"
+      ],
+      "stderr": ""
+    },
+    {
+      "id": "PW03",
+      "input_args": [
+        "--sync",
+        "--sysupgrade",
+        "--noconfirm"
+      ],
+      "locale": null,
+      "exit_code": 0,
+      "actual_argv": [
+        "env",
+        "OMARCHY_UPDATE_PACMAN=1",
+        "systemd-run",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "pacman",
+        "--sync",
+        "--sysupgrade",
+        "--noconfirm"
+      ],
+      "expected_argv": [
+        "env",
+        "OMARCHY_UPDATE_PACMAN=1",
+        "systemd-run",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "pacman",
+        "--sync",
+        "--sysupgrade",
+        "--noconfirm"
+      ],
+      "stderr": ""
+    }
+  ],
+  "scope_placements": [
+    {
+      "mode": "user",
+      "repeat": 1,
+      "exit_code": 0,
+      "process": {
+        "pid": 3318,
+        "uid": 1000,
+        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p3318-i21150.scope",
+        "memory_max": "67108864",
+        "pids_max": "16"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "system",
+      "repeat": 1,
+      "exit_code": 0,
+      "process": {
+        "pid": 3321,
+        "uid": 0,
+        "cgroup": "/system.slice/run-p3321-i16859.scope",
+        "memory_max": "67108864",
+        "pids_max": "16"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "system",
+      "repeat": 2,
+      "exit_code": 0,
+      "process": {
+        "pid": 3325,
+        "uid": 0,
+        "cgroup": "/system.slice/run-p3325-i16862.scope",
+        "memory_max": "67108864",
+        "pids_max": "16"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "user",
+      "repeat": 2,
+      "exit_code": 0,
+      "process": {
+        "pid": 3326,
+        "uid": 1000,
+        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p3326-i21153.scope",
+        "memory_max": "67108864",
+        "pids_max": "16"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "user",
+      "repeat": 3,
+      "exit_code": 0,
+      "process": {
+        "pid": 3327,
+        "uid": 1000,
+        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p3327-i21154.scope",
+        "memory_max": "67108864",
+        "pids_max": "16"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "system",
+      "repeat": 3,
+      "exit_code": 0,
+      "process": {
+        "pid": 3330,
+        "uid": 0,
+        "cgroup": "/system.slice/run-p3330-i12491.scope",
+        "memory_max": "67108864",
+        "pids_max": "16"
+      },
+      "stderr": ""
+    }
+  ],
+  "scope_test": "Benign Python probe only; no package transaction, user-manager reexec, reboot or persistence test."
+}

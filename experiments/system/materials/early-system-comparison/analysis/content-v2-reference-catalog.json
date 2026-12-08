@@ -1,0 +1,237 @@
+{
+  "arch": {
+    "description": "Arch 同版本内核打包配方与配置",
+    "urls": [
+      "https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/blob/20c6d386a067862dd293062ac4d7086fe2310969/PKGBUILD",
+      "https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/blob/20c6d386a067862dd293062ac4d7086fe2310969/config.x86_64"
+    ]
+  },
+  "kernel": {
+    "description": "Omarchy 内核打包配方与配置",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/PKGBUILD",
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/config.x86_64"
+    ]
+  },
+  "bore": {
+    "description": "包内 BORE 补丁与对应上游版本",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0110-bore-7.0.1.patch",
+      "https://github.com/firelzrd/bore-scheduler/blob/575c13bd2d8a0d96a2d445a87d5a71d20890b631/patches/testing/0001-linux7.3-rc2-bore-7.0.1.patch"
+    ]
+  },
+  "adios": {
+    "description": "包内 ADIOS 补丁与对应上游版本",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0150-adios-3.3.0r2.patch",
+      "https://github.com/firelzrd/adios/blob/8e7feddde8a3bc5206f6592eaa16908be59bed68/patches/stable/0001-linux7.3-rc1-ADIOS-3.3.0r3.patch"
+    ]
+  },
+  "cpu-weight": {
+    "description": "公平调度中当前任务的权重更新",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0152-sched-fair-reweight-current-task-only-for-a-common-cgroup.patch",
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0153-sched-fair-reweight-current-task-at-dequeue-and-weight-change.patch"
+    ]
+  },
+  "cpu-protect": {
+    "description": "重新赋权时的虚拟保护状态修正",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0151-sched-eevdf-fix-vprot-across-reweighting.patch"
+    ]
+  },
+  "cpu-wakeup": {
+    "description": "延迟唤醒任务的正向 lag 上限",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0154-sched-fair-limit-positive-lag-of-delayed-wakeup.patch"
+    ]
+  },
+  "xe-hint": {
+    "description": "Xe 识别可回退回收提示",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8209-xe-shrinker-use-opportunistic-hint.patch"
+    ]
+  },
+  "xe-active": {
+    "description": "Xe 活跃窗口、大小阈值与回收失败后的退路",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8211-xe-shrinker-skip-active-vm.patch",
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8225-xe-shrinker-active-vm-ram-divisor.patch",
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8218-xe-shrinker-protect-active-vms-until-kswapd-fails.patch"
+    ]
+  },
+  "xe-repeat": {
+    "description": "Xe 受保护对象的重复遍历处理",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8226-xe-shrinker-skip-repeat-walks-when-all-kept.patch"
+    ]
+  },
+  "mm-origin": {
+    "description": "回收提示基础补丁与原始投稿",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8204-mm-opportunistic-compaction.patch",
+      "https://lists.openwall.net/linux-kernel/2026/06/17/148"
+    ]
+  },
+  "mm-order": {
+    "description": "原始申请阶数、原子传递和大页分类",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8205-mm-hint-uses-allocation-order.patch",
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8206-mm-carry-order-and-hint-in-one-word.patch",
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8207-mm-classify-huge-page-allocations-as-failable.patch"
+    ]
+  },
+  "swap": {
+    "description": "同步交换写缺页中的 LRU 批处理",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/8230-mm-swap-in-lru-drain-for-synchronous-swap.patch"
+    ]
+  },
+  "zram": {
+    "description": "Omarchy 压缩交换设备运行配置",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/default/systemd/zram-generator.conf.d/90-omarchy.conf"
+    ]
+  },
+  "vm-policy": {
+    "description": "Omarchy 交换、回收水位和脏页参数",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/etc/sysctl.d/99-omarchy-sysctl.conf"
+    ]
+  },
+  "cgroup": {
+    "description": "Linux cgroup 控制器与 systemd 资源接口",
+    "urls": [
+      "https://github.com/gregkh/linux/blob/497791a0a96b866d90add64041c47acdff49cae6/Documentation/admin-guide/cgroup-v2.rst",
+      "https://github.com/systemd/systemd/blob/2a622db7ddbed091ee73ca9afd3eba598299ccb0/man/systemd.resource-control.xml"
+    ]
+  },
+  "btrfs": {
+    "description": "Btrfs 直接解压补丁、同版本基线与外部投稿",
+    "urls": [
+      "https://github.com/omacom/omarchy-pkgs/blob/339f9b9c91fe15fe0c257a47834ae6b4134cb564/pkgbuilds/linux-omarchy/0302-btrfs-zstd-decompress-direct-to-page.patch",
+      "https://github.com/gregkh/linux/blob/1a0388846138eda9f6eb4258ff227a223afc2f52/fs/btrfs/zstd.c",
+      "https://lists.openwall.net/linux-kernel/2026/09/04/2462"
+    ]
+  },
+  "reflink": {
+    "description": "Linux Btrfs 文件克隆实现",
+    "urls": [
+      "https://github.com/gregkh/linux/blob/497791a0a96b866d90add64041c47acdff49cae6/fs/btrfs/reflink.c"
+    ]
+  },
+  "io-rule": {
+    "description": "Omarchy 普通磁盘调度器选择规则",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/etc/udev/rules.d/60-omarchy-io-scheduler.rules"
+    ]
+  },
+  "recovery": {
+    "description": "快照与启动镜像绑定、快照临时写入层",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/bin/omarchy-boot-sync#L303-L345",
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/default/initcpio/hooks/omarchy-snapshot-overlay"
+    ]
+  },
+  "restore-scope": {
+    "description": "Omarchy 官方快照与恢复范围说明",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/manual/47-system-snapshots.md"
+    ]
+  },
+  "session": {
+    "description": "Omarchy 桌面会话资源保护",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/etc/systemd/user/session.slice.d/10-omarchy.conf"
+    ]
+  },
+  "model-policy": {
+    "description": "Omarchy 模型资源组与进程优先级",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/etc/systemd/user/app-models.slice",
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/etc/systemd/user/omarchy-agent-local-model-.service.d/10-omarchy.conf"
+    ]
+  },
+  "high-memory": {
+    "description": "高内存机器的图形应用硬上限",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/bin/omarchy-apply-high-memory#L1-L52"
+    ]
+  },
+  "oomd": {
+    "description": "Omarchy 应用组的 OOM 候选范围",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/default/systemd/user/app.slice.d/10-oomd.conf"
+    ]
+  },
+  "local-model": {
+    "description": "Omarchy 模型容量、配置选择与停止计划",
+    "urls": [
+      "https://github.com/omacom/omarchy-local-ai/blob/a2bdadce7a844bcb66618d3ad602aeb585fccbb9/agent_local.py#L1395-L1421",
+      "https://github.com/omacom/omarchy-local-ai/blob/a2bdadce7a844bcb66618d3ad602aeb585fccbb9/agent_local.py#L2877-L2891"
+    ]
+  },
+  "aios-rr": {
+    "description": "AIOS 请求时间片、调用链与合作式中断",
+    "urls": [
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/scheduler/rr_scheduler.py#L116-L163",
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/llm_core/adapter.py#L835-L855",
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/context/simple_context.py#L116-L148"
+    ]
+  },
+  "aios-thread": {
+    "description": "AIOS 请求线程与处理线程",
+    "urls": [
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/syscall/__init__.py#L1-L40",
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/scheduler/base.py#L109-L145"
+    ]
+  },
+  "aios-memory": {
+    "description": "AIOS 内容记忆的字段与请求处理",
+    "urls": [
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/memory/manager.py#L168-L223"
+    ]
+  },
+  "aios-storage": {
+    "description": "AIOS LSFS 文件版本与索引",
+    "urls": [
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/storage/filesystem/lsfs.py#L34-L138"
+    ]
+  },
+  "aios-gpu": {
+    "description": "AIOS 本地模型参数及服务端点分支",
+    "urls": [
+      "https://github.com/agiresearch/AIOS/blob/292d98f78c835499df18cdb6de6325bba1895862/aios/llm_core/adapter.py#L220-L253"
+    ]
+  },
+  "agno": {
+    "description": "Agno 后台并发限制与事件循环作用域",
+    "urls": [
+      "https://github.com/agno-agi/agno/blob/2a536810bb49ee76ec7484fa8acf28e68c07086a/libs/agno/agno/run/concurrency.py#L1-L141"
+    ]
+  },
+  "update-flow": {
+    "description": "Omarchy 更新主流程与错误分支",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/bin/omarchy-update"
+    ]
+  },
+  "boot-rewrite": {
+    "description": "Omarchy 快照根参数替换与拒绝条件",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/bin/omarchy-boot-sync#L169-L189"
+    ]
+  },
+  "migration": {
+    "description": "Omarchy 迁移状态标记、延期与错误处理",
+    "urls": [
+      "https://github.com/omacom/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/bin/omarchy-migrate"
+    ]
+  },
+  "gpu-capacity": {
+    "description": "Omarchy 不同 GPU 分支的容量上限计算",
+    "urls": [
+      "https://github.com/omacom/omarchy-local-ai/blob/a2bdadce7a844bcb66618d3ad602aeb585fccbb9/agent_local.py#L457-L467"
+    ]
+  }
+}

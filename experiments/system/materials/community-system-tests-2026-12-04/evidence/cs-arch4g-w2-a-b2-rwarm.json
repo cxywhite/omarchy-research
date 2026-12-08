@@ -1,0 +1,1791 @@
+{
+  "started_utc": "2026-12-04T09:09:09.260592+00:00",
+  "arguments": {
+    "action": "run",
+    "label": "cs-arch4g-w2-a-b2-rwarm",
+    "machine": "arch4g",
+    "mode": "cpu",
+    "seconds": 10,
+    "count": 2,
+    "burst": true,
+    "weight": 100,
+    "nice": 0,
+    "kind": "probe",
+    "result_label": null,
+    "gate_policy": "pressure-v2",
+    "preflight_seconds": 5
+  },
+  "host_initial": {
+    "monotonic": 251387.984,
+    "idle_ticks": 31694178593750,
+    "total_ticks": 39154767343750,
+    "available_bytes": 6536421376,
+    "total_bytes": 16905474048
+  },
+  "commands": [
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "list",
+        "runningvms"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "\"arch-pressure-4g-2026-12-04\" {2f575e1e-36db-b2c8-5692-3c952785cdae}\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "showvminfo",
+        "arch-pressure-4g-2026-12-04",
+        "--machinereadable"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "name=\"arch-pressure-4g-2026-12-04\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Logs\"\r\nhardwareuuid=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nmemory=4096\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T08:39:11.606000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\root.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"a00b3b4d-b1a3-f214-9d4f-dc70b8f2b7be\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\assets\\\\arch-nocloud-seed.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"742b516f-9fb4-1a95-fd72-e0102c713163\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\policy.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"79387140-0375-661d-7ff8-36ef67ca4c07\"\r\n\"SATA-hot-pluggable-2-0\"=\"off\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"080027E9F9B5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"0\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22418,,22\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"disabled\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=1\r\nGuestAdditionsVersion=\"6.0.0 r127566\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796367115921\r\nGuestAdditionsFacility_Seamless Mode=0,1796373546505\r\nGuestAdditionsFacility_Graphics Mode=50,1796373546505\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22408",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22418",
+        "lab@127.0.0.1",
+        "systemctl list-units 'crossbench-*' 'crossagent-*' 'cs-*' --type=service --state=running --no-legend --plain"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22408",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22418",
+        "lab@127.0.0.1",
+        "awk '/^MemAvailable:/{print $2}' /proc/meminfo"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "3312484\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "hardware": "name=\"arch-pressure-4g-2026-12-04\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Logs\"\r\nhardwareuuid=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nmemory=4096\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T08:39:11.606000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\root.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"a00b3b4d-b1a3-f214-9d4f-dc70b8f2b7be\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\assets\\\\arch-nocloud-seed.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"742b516f-9fb4-1a95-fd72-e0102c713163\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\policy.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"79387140-0375-661d-7ff8-36ef67ca4c07\"\r\n\"SATA-hot-pluggable-2-0\"=\"off\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"080027E9F9B5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"0\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22418,,22\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"disabled\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=1\r\nGuestAdditionsVersion=\"6.0.0 r127566\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796367115921\r\nGuestAdditionsFacility_Seamless Mode=0,1796373546505\r\nGuestAdditionsFacility_Graphics Mode=50,1796373546505\r\n",
+  "host_gate": {
+    "samples": [
+      {
+        "monotonic": 251389.203,
+        "idle_ticks": 31694333281250,
+        "total_ticks": 39154960156250,
+        "available_bytes": 6535467008,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23276294144.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0,
+          "disk_transfer_seconds": 0.0,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 251390.203,
+        "idle_ticks": 31694484687500,
+        "total_ticks": 39155119531250,
+        "available_bytes": 6528307200,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23274254336.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.021557499200636255,
+          "disk_transfer_seconds": 0.0010790700000000001,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 251391.203,
+        "idle_ticks": 31694633593750,
+        "total_ticks": 39155279531250,
+        "available_bytes": 6530510848,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 62.95798813451784,
+          "pages_output_s": 0.0,
+          "page_reads_s": 5.9959988699540805,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23279857664.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.014157866760153025,
+          "disk_transfer_seconds": 0.0010897692307692307,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 251392.203,
+        "idle_ticks": 31694784843750,
+        "total_ticks": 39155440156250,
+        "available_bytes": 6522118144,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 19.984809546263886,
+          "pages_output_s": 0.0,
+          "page_reads_s": 1.9984809546263886,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23282294784.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.05031367354029462,
+          "disk_transfer_seconds": 0.0029618117647058823,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 251393.203,
+        "idle_ticks": 31694935468750,
+        "total_ticks": 39155600937500,
+        "available_bytes": 6528028672,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23277137920.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.01830213760933143,
+          "disk_transfer_seconds": 0.00183155,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 251394.203,
+        "idle_ticks": 31695088437500,
+        "total_ticks": 39155763281250,
+        "available_bytes": 6529953792,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23277318144.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.034774739299642005,
+          "disk_transfer_seconds": 0.0034794699999999997,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      }
+    ],
+    "cpu_percent": 5.972762645914398,
+    "minimum_available_gib": 6.074195861816406
+  },
+  "remote_command": "sudo -n /opt/cross-system-native311/bin/python3.11 -B /var/lib/community-system-tests-2026-12-04/cs-fixture-4g-v2.py cpu --label cs-arch4g-w2-a-b2-rwarm --seconds 10 --count 2 --weight 100 --nice 0 --kind probe --burst",
+  "remote": {
+    "exit_code": 0,
+    "stdout_file": "cs-arch4g-w2-a-b2-rwarm-stdout.txt",
+    "stderr_file": "cs-arch4g-w2-a-b2-rwarm-stderr.txt"
+  },
+  "host_monitor": [
+    {
+      "monotonic": 251394.765,
+      "idle_ticks": 31695159687500,
+      "total_ticks": 39155850781250,
+      "available_bytes": 6529298432,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23278387200.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.07232267554287077,
+        "disk_transfer_seconds": 0.00020337661691542287,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251395.765,
+      "idle_ticks": 31695290468750,
+      "total_ticks": 39156010156250,
+      "available_bytes": 6533824512,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23276482560.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.08218139050776865,
+        "disk_transfer_seconds": 0.0003655911111111111,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251396.765,
+      "idle_ticks": 31695426250000,
+      "total_ticks": 39156171250000,
+      "available_bytes": 6537179136,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23277133824.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.07709443240501798,
+        "disk_transfer_seconds": 0.009648825,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251397.781,
+      "idle_ticks": 31695572343750,
+      "total_ticks": 39156331718750,
+      "available_bytes": 6528180224,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 151.8624429991314,
+        "pages_output_s": 0.0,
+        "page_reads_s": 11.989140236773531,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23285477376.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.009817805917560844,
+        "disk_transfer_seconds": 0.0008188416666666667,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251398.781,
+      "idle_ticks": 31695709687500,
+      "total_ticks": 39156491406250,
+      "available_bytes": 6520922112,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23285731328.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.028769415989067435,
+        "disk_transfer_seconds": 0.001371304761904762,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251399.781,
+      "idle_ticks": 31695852343750,
+      "total_ticks": 39156651406250,
+      "available_bytes": 6522163200,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23283257344.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.011589637761360712,
+        "disk_transfer_seconds": 0.0038657333333333333,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251400.781,
+      "idle_ticks": 31695997656250,
+      "total_ticks": 39156814062500,
+      "available_bytes": 6524149760,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23281700864.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.034398433356289136,
+        "disk_transfer_seconds": 0.0006620134615384616,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251401.781,
+      "idle_ticks": 31696137500000,
+      "total_ticks": 39156972343750,
+      "available_bytes": 6523871232,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23281291264.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.010651874710766788,
+        "disk_transfer_seconds": 0.002665425,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251402.781,
+      "idle_ticks": 31696279843750,
+      "total_ticks": 39157132031250,
+      "available_bytes": 6524796928,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23283441664.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.006417997405787986,
+        "disk_transfer_seconds": 0.0016061,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251403.781,
+      "idle_ticks": 31696418437500,
+      "total_ticks": 39157292031250,
+      "available_bytes": 6527430656,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23282479104.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.02588856457974482,
+        "disk_transfer_seconds": 0.002354890909090909,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251404.781,
+      "idle_ticks": 31696562187500,
+      "total_ticks": 39157453906250,
+      "available_bytes": 6530883584,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23284035584.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.03177798505318912,
+        "disk_transfer_seconds": 0.010601300000000001,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251405.781,
+      "idle_ticks": 31696702656250,
+      "total_ticks": 39157613281250,
+      "available_bytes": 6522011648,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23284146176.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.033812791576790936,
+        "disk_transfer_seconds": 0.004834614285714286,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251406.781,
+      "idle_ticks": 31696841875000,
+      "total_ticks": 39157773750000,
+      "available_bytes": 6524030976,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 1.998303041057534,
+        "pages_output_s": 0.0,
+        "page_reads_s": 1.998303041057534,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23293149184.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.028334523046551673,
+        "disk_transfer_seconds": 0.00354515,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 251407.781,
+      "idle_ticks": 31696964531250,
+      "total_ticks": 39157933437500,
+      "available_bytes": 6502576128,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23307264000.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.11711822247889178,
+        "disk_transfer_seconds": 0.004688732,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    }
+  ],
+  "stopped_by_host": false,
+  "guest_result": {
+    "label": "cs-arch4g-w2-a-b2-rwarm",
+    "parameters": {
+      "mode": "cpu",
+      "label": "cs-arch4g-w2-a-b2-rwarm",
+      "start": 0,
+      "seconds": 10.0,
+      "count": 2,
+      "burst": true,
+      "weight": 100,
+      "nice": 0,
+      "kind": "probe"
+    },
+    "started_monotonic": 7156.238362412,
+    "kernel": "7.2.11-arch1-1",
+    "worker_sha256": "bca907e055c956b10f6d6dae30edfcf637f8391e5475f3ca9457e9a658d3d5ea",
+    "memory_before": 3383246848,
+    "parent_before": {
+      "exit_code": 0,
+      "stdout": "CPUWeight=[not set]\nCPUQuotaPerSecUSec=infinity\nAllowedCPUs=\nMemoryMax=infinity\nManagedOOMMemoryPressure=auto\n",
+      "stderr": ""
+    },
+    "background": {
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "identity": {
+          "pid": 8182,
+          "ppid": 1,
+          "comm": "python3.11",
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-w2-a-b2-rwarm-bg.service",
+          "affinity": [
+            2,
+            3
+          ],
+          "nice": 0,
+          "controls": {
+            "cpu.weight": "100",
+            "cpu.max": "max 100000",
+            "memory.max": "268435456",
+            "memory.swap.max": "0",
+            "pids.max": "32",
+            "memory.current": "13856768",
+            "memory.peak": "13856768",
+            "memory.stat": "anon 13254656\nfile 0\nkernel 176128\nkernel_stack 0\npagetables 122880\nsec_pagetables 0\npercpu 128\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 13221888\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 16744\nslab_unreclaimable 24512\nslab 41256\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 4833\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+            "cpu.stat": "usage_usec 400110\nuser_usec 278301\nsystem_usec 121808\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cgroup.controllers": "cpu memory pids"
+          },
+          "stat": "8182 (python3.11) R 1 8182 8182 0 -1 4194560 4834 0 0 0 28 12 0 0 20 0 1 0 715431 38985728 6372 18446744073709551615 94024595025920 94024605850528 140736917444640 0 0 0 0 16781312 2 0 0 0 17 3 0 0 0 0 0 94024608387072 94024608487496 94024979992576 140736917445929 140736917446137 140736917446137 140736917446605 0\n"
+        },
+        "workers": [
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 53526,
+              "elapsed": 10.00323555,
+              "utime": 3.764426,
+              "stime": 0.374661,
+              "nvcsw": 11,
+              "nivcsw": 47
+            },
+            "stderr": ""
+          },
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 52225,
+              "elapsed": 10.004199506,
+              "utime": 3.814806,
+              "stime": 0.224488,
+              "nvcsw": 11,
+              "nivcsw": 26
+            },
+            "stderr": ""
+          }
+        ],
+        "blocks": 105751,
+        "correct": true
+      }
+    },
+    "foreground": {
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "identity": {
+          "pid": 8183,
+          "ppid": 1,
+          "comm": "python3.11",
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-w2-a-b2-rwarm-fg.service",
+          "affinity": [
+            2,
+            3
+          ],
+          "nice": 0,
+          "controls": {
+            "cpu.weight": "100",
+            "cpu.max": "max 100000",
+            "memory.max": "100663296",
+            "memory.swap.max": "0",
+            "pids.max": "32",
+            "memory.current": "13594624",
+            "memory.peak": "13594624",
+            "memory.stat": "anon 13254656\nfile 0\nkernel 176128\nkernel_stack 0\npagetables 122880\nsec_pagetables 0\npercpu 128\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 13164544\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 15896\nslab_unreclaimable 24512\nslab 40408\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 4831\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+            "cpu.stat": "usage_usec 392467\nuser_usec 296395\nsystem_usec 96072\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cgroup.controllers": "cpu memory pids"
+          },
+          "stat": "8183 (python3.11) R 1 8183 8183 0 -1 4194560 4832 0 0 0 31 10 0 0 20 0 1 0 715431 38985728 6378 18446744073709551615 94729600524288 94729611348896 140731861820896 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 94729613885440 94729613985864 94729808113664 140731861822771 140731861822969 140731861822969 140731861823437 0\n"
+        },
+        "events": [
+          {
+            "sequence": 0,
+            "planned": 7156.238362412,
+            "start": 7156.274481895,
+            "end": 7156.274795202,
+            "ok": true
+          },
+          {
+            "sequence": 1,
+            "planned": 7156.288362412,
+            "start": 7156.288747338,
+            "end": 7156.289396425,
+            "ok": true
+          },
+          {
+            "sequence": 2,
+            "planned": 7156.338362412001,
+            "start": 7156.338548069,
+            "end": 7156.338880352,
+            "ok": true
+          },
+          {
+            "sequence": 3,
+            "planned": 7156.388362412,
+            "start": 7156.391557804,
+            "end": 7156.391898081,
+            "ok": true
+          },
+          {
+            "sequence": 6,
+            "planned": 7156.538362412,
+            "start": 7156.55776828,
+            "end": 7156.558399263,
+            "ok": true
+          },
+          {
+            "sequence": 9,
+            "planned": 7156.688362412,
+            "start": 7156.733910529,
+            "end": 7156.734195232,
+            "ok": true
+          },
+          {
+            "sequence": 12,
+            "planned": 7156.838362412001,
+            "start": 7156.884381033,
+            "end": 7156.884719757,
+            "ok": true
+          },
+          {
+            "sequence": 13,
+            "planned": 7156.888362412,
+            "start": 7156.888561172,
+            "end": 7156.888819265,
+            "ok": true
+          },
+          {
+            "sequence": 14,
+            "planned": 7156.938362412,
+            "start": 7156.939390693,
+            "end": 7156.939696737,
+            "ok": true
+          },
+          {
+            "sequence": 15,
+            "planned": 7156.988362412,
+            "start": 7156.991232371,
+            "end": 7156.991522254,
+            "ok": true
+          },
+          {
+            "sequence": 16,
+            "planned": 7157.038362412,
+            "start": 7157.079087049,
+            "end": 7157.079415264,
+            "ok": true
+          },
+          {
+            "sequence": 17,
+            "planned": 7157.088362412001,
+            "start": 7157.119110141,
+            "end": 7157.11977728,
+            "ok": true
+          },
+          {
+            "sequence": 18,
+            "planned": 7157.138362412,
+            "start": 7157.141749944,
+            "end": 7157.142060316,
+            "ok": true
+          },
+          {
+            "sequence": 19,
+            "planned": 7157.188362412,
+            "start": 7157.189006448,
+            "end": 7157.189666164,
+            "ok": true
+          },
+          {
+            "sequence": 20,
+            "planned": 7157.238362412,
+            "start": 7157.240867107,
+            "end": 7157.241124409,
+            "ok": true
+          },
+          {
+            "sequence": 21,
+            "planned": 7157.288362412,
+            "start": 7157.334554365,
+            "end": 7157.334870456,
+            "ok": true
+          },
+          {
+            "sequence": 22,
+            "planned": 7157.338362412001,
+            "start": 7157.343671145,
+            "end": 7157.343911175,
+            "ok": true
+          },
+          {
+            "sequence": 23,
+            "planned": 7157.388362412,
+            "start": 7157.406369687,
+            "end": 7157.406871687,
+            "ok": true
+          },
+          {
+            "sequence": 24,
+            "planned": 7157.438362412,
+            "start": 7157.44773377,
+            "end": 7157.448047026,
+            "ok": true
+          },
+          {
+            "sequence": 25,
+            "planned": 7157.488362412,
+            "start": 7157.489093215,
+            "end": 7157.489395842,
+            "ok": true
+          },
+          {
+            "sequence": 26,
+            "planned": 7157.538362412,
+            "start": 7157.544627072,
+            "end": 7157.544895485,
+            "ok": true
+          },
+          {
+            "sequence": 27,
+            "planned": 7157.588362412001,
+            "start": 7157.635608952,
+            "end": 7157.643820363,
+            "ok": true
+          },
+          {
+            "sequence": 28,
+            "planned": 7157.638362412,
+            "start": 7157.657276626,
+            "end": 7157.657593319,
+            "ok": true
+          },
+          {
+            "sequence": 29,
+            "planned": 7157.688362412,
+            "start": 7157.688732496,
+            "end": 7157.689031847,
+            "ok": true
+          },
+          {
+            "sequence": 30,
+            "planned": 7157.738362412,
+            "start": 7157.773708047,
+            "end": 7157.774017577,
+            "ok": true
+          },
+          {
+            "sequence": 31,
+            "planned": 7157.788362412,
+            "start": 7157.789628184,
+            "end": 7157.789926865,
+            "ok": true
+          },
+          {
+            "sequence": 32,
+            "planned": 7157.838362412001,
+            "start": 7157.841106031,
+            "end": 7157.841416984,
+            "ok": true
+          },
+          {
+            "sequence": 33,
+            "planned": 7157.888362412,
+            "start": 7157.88882982,
+            "end": 7157.889152174,
+            "ok": true
+          },
+          {
+            "sequence": 34,
+            "planned": 7157.938362412,
+            "start": 7157.939376738,
+            "end": 7157.939637647,
+            "ok": true
+          },
+          {
+            "sequence": 35,
+            "planned": 7157.988362412,
+            "start": 7158.029837768,
+            "end": 7158.030164329,
+            "ok": true
+          },
+          {
+            "sequence": 36,
+            "planned": 7158.038362412,
+            "start": 7158.073413173,
+            "end": 7158.073658132,
+            "ok": true
+          },
+          {
+            "sequence": 37,
+            "planned": 7158.088362412001,
+            "start": 7158.095166501,
+            "end": 7158.095460421,
+            "ok": true
+          },
+          {
+            "sequence": 38,
+            "planned": 7158.138362412,
+            "start": 7158.142799456,
+            "end": 7158.14304736,
+            "ok": true
+          },
+          {
+            "sequence": 39,
+            "planned": 7158.188362412,
+            "start": 7158.190249963,
+            "end": 7158.19049881,
+            "ok": true
+          },
+          {
+            "sequence": 40,
+            "planned": 7158.238362412,
+            "start": 7158.249848599,
+            "end": 7158.250171905,
+            "ok": true
+          },
+          {
+            "sequence": 41,
+            "planned": 7158.288362412,
+            "start": 7158.310689041,
+            "end": 7158.312469446,
+            "ok": true
+          },
+          {
+            "sequence": 43,
+            "planned": 7158.388362412,
+            "start": 7158.389875615,
+            "end": 7158.390180736,
+            "ok": true
+          },
+          {
+            "sequence": 44,
+            "planned": 7158.438362412,
+            "start": 7158.44514906,
+            "end": 7158.445455634,
+            "ok": true
+          },
+          {
+            "sequence": 45,
+            "planned": 7158.488362412,
+            "start": 7158.492846756,
+            "end": 7158.493158349,
+            "ok": true
+          },
+          {
+            "sequence": 46,
+            "planned": 7158.538362412,
+            "start": 7158.544390169,
+            "end": 7158.544697925,
+            "ok": true
+          },
+          {
+            "sequence": 47,
+            "planned": 7158.588362412001,
+            "start": 7158.608496282,
+            "end": 7158.608801454,
+            "ok": true
+          },
+          {
+            "sequence": 48,
+            "planned": 7158.638362412,
+            "start": 7158.639142261,
+            "end": 7158.639442062,
+            "ok": true
+          },
+          {
+            "sequence": 49,
+            "planned": 7158.688362412,
+            "start": 7158.689526654,
+            "end": 7158.689774698,
+            "ok": true
+          },
+          {
+            "sequence": 50,
+            "planned": 7158.738362412,
+            "start": 7158.745672077,
+            "end": 7158.745994091,
+            "ok": true
+          },
+          {
+            "sequence": 51,
+            "planned": 7158.788362412,
+            "start": 7158.789680237,
+            "end": 7158.789977635,
+            "ok": true
+          },
+          {
+            "sequence": 53,
+            "planned": 7158.888362412,
+            "start": 7158.890213072,
+            "end": 7158.890582373,
+            "ok": true
+          },
+          {
+            "sequence": 54,
+            "planned": 7158.938362412,
+            "start": 7158.981997045,
+            "end": 7158.982306475,
+            "ok": true
+          },
+          {
+            "sequence": 55,
+            "planned": 7158.988362412,
+            "start": 7159.023623349,
+            "end": 7159.023925034,
+            "ok": true
+          },
+          {
+            "sequence": 56,
+            "planned": 7159.038362412,
+            "start": 7159.045132956,
+            "end": 7159.045393123,
+            "ok": true
+          },
+          {
+            "sequence": 57,
+            "planned": 7159.088362412001,
+            "start": 7159.090838159,
+            "end": 7159.091139263,
+            "ok": true
+          },
+          {
+            "sequence": 58,
+            "planned": 7159.138362412,
+            "start": 7159.144702229,
+            "end": 7159.144969891,
+            "ok": true
+          },
+          {
+            "sequence": 59,
+            "planned": 7159.188362412,
+            "start": 7159.190030243,
+            "end": 7159.190496526,
+            "ok": true
+          },
+          {
+            "sequence": 60,
+            "planned": 7159.238362412,
+            "start": 7159.242884901,
+            "end": 7159.243240959,
+            "ok": true
+          },
+          {
+            "sequence": 62,
+            "planned": 7159.338362412001,
+            "start": 7159.348956796,
+            "end": 7159.349447685,
+            "ok": true
+          },
+          {
+            "sequence": 63,
+            "planned": 7159.388362412,
+            "start": 7159.39221679,
+            "end": 7159.39252651,
+            "ok": true
+          },
+          {
+            "sequence": 65,
+            "planned": 7159.488362412,
+            "start": 7159.509150903,
+            "end": 7159.509503223,
+            "ok": true
+          },
+          {
+            "sequence": 67,
+            "planned": 7159.588362412001,
+            "start": 7159.592282144,
+            "end": 7159.592601403,
+            "ok": true
+          },
+          {
+            "sequence": 69,
+            "planned": 7159.688362412,
+            "start": 7159.699315714,
+            "end": 7159.699620575,
+            "ok": true
+          },
+          {
+            "sequence": 71,
+            "planned": 7159.788362412,
+            "start": 7159.806371715,
+            "end": 7159.806667779,
+            "ok": true
+          },
+          {
+            "sequence": 72,
+            "planned": 7159.838362412001,
+            "start": 7159.840416589,
+            "end": 7159.840662419,
+            "ok": true
+          },
+          {
+            "sequence": 73,
+            "planned": 7159.888362412,
+            "start": 7159.931622424,
+            "end": 7159.931996404,
+            "ok": true
+          },
+          {
+            "sequence": 74,
+            "planned": 7159.938362412,
+            "start": 7159.984407868,
+            "end": 7159.984736445,
+            "ok": true
+          },
+          {
+            "sequence": 75,
+            "planned": 7159.988362412,
+            "start": 7160.03497045,
+            "end": 7160.035284058,
+            "ok": true
+          },
+          {
+            "sequence": 76,
+            "planned": 7160.038362412,
+            "start": 7160.0805984,
+            "end": 7160.080921946,
+            "ok": true
+          },
+          {
+            "sequence": 77,
+            "planned": 7160.088362412001,
+            "start": 7160.123462432,
+            "end": 7160.123774407,
+            "ok": true
+          },
+          {
+            "sequence": 78,
+            "planned": 7160.138362412,
+            "start": 7160.14636048,
+            "end": 7160.146668277,
+            "ok": true
+          },
+          {
+            "sequence": 79,
+            "planned": 7160.188362412,
+            "start": 7160.189245092,
+            "end": 7160.189684364,
+            "ok": true
+          },
+          {
+            "sequence": 80,
+            "planned": 7160.238362412,
+            "start": 7160.249676928,
+            "end": 7160.249976679,
+            "ok": true
+          },
+          {
+            "sequence": 84,
+            "planned": 7160.438362412,
+            "start": 7160.448814314,
+            "end": 7160.44978949,
+            "ok": true
+          },
+          {
+            "sequence": 85,
+            "planned": 7160.488362412,
+            "start": 7160.490064814,
+            "end": 7160.490376748,
+            "ok": true
+          },
+          {
+            "sequence": 86,
+            "planned": 7160.538362412,
+            "start": 7160.543688655,
+            "end": 7160.544062545,
+            "ok": true
+          },
+          {
+            "sequence": 87,
+            "planned": 7160.588362412001,
+            "start": 7160.607371194,
+            "end": 7160.607647703,
+            "ok": true
+          },
+          {
+            "sequence": 88,
+            "planned": 7160.638362412,
+            "start": 7160.64533552,
+            "end": 7160.646310557,
+            "ok": true
+          },
+          {
+            "sequence": 89,
+            "planned": 7160.688362412,
+            "start": 7160.696709512,
+            "end": 7160.697265935,
+            "ok": true
+          },
+          {
+            "sequence": 90,
+            "planned": 7160.738362412,
+            "start": 7160.773379827,
+            "end": 7160.773692242,
+            "ok": true
+          },
+          {
+            "sequence": 91,
+            "planned": 7160.788362412,
+            "start": 7160.789113972,
+            "end": 7160.789357487,
+            "ok": true
+          },
+          {
+            "sequence": 92,
+            "planned": 7160.838362412001,
+            "start": 7160.841448622,
+            "end": 7160.841758242,
+            "ok": true
+          },
+          {
+            "sequence": 93,
+            "planned": 7160.888362412,
+            "start": 7160.888579557,
+            "end": 7160.888883476,
+            "ok": true
+          },
+          {
+            "sequence": 94,
+            "planned": 7160.938362412,
+            "start": 7160.940092378,
+            "end": 7160.941147835,
+            "ok": true
+          },
+          {
+            "sequence": 95,
+            "planned": 7160.988362412,
+            "start": 7160.989706283,
+            "end": 7160.989986919,
+            "ok": true
+          },
+          {
+            "sequence": 96,
+            "planned": 7161.038362412,
+            "start": 7161.073296614,
+            "end": 7161.073600544,
+            "ok": true
+          },
+          {
+            "sequence": 97,
+            "planned": 7161.088362412001,
+            "start": 7161.09599618,
+            "end": 7161.096649003,
+            "ok": true
+          },
+          {
+            "sequence": 98,
+            "planned": 7161.138362412,
+            "start": 7161.154354423,
+            "end": 7161.15465186,
+            "ok": true
+          },
+          {
+            "sequence": 99,
+            "planned": 7161.188362412,
+            "start": 7161.191717498,
+            "end": 7161.192134344,
+            "ok": true
+          },
+          {
+            "sequence": 100,
+            "planned": 7161.238362412,
+            "start": 7161.244731477,
+            "end": 7161.245072556,
+            "ok": true
+          },
+          {
+            "sequence": 101,
+            "planned": 7161.288362412,
+            "start": 7161.295286739,
+            "end": 7161.295544973,
+            "ok": true
+          },
+          {
+            "sequence": 102,
+            "planned": 7161.338362412001,
+            "start": 7161.354068471,
+            "end": 7161.355960615,
+            "ok": true
+          },
+          {
+            "sequence": 103,
+            "planned": 7161.388362412,
+            "start": 7161.389080127,
+            "end": 7161.389649534,
+            "ok": true
+          },
+          {
+            "sequence": 104,
+            "planned": 7161.438362412,
+            "start": 7161.438527591,
+            "end": 7161.438861155,
+            "ok": true
+          },
+          {
+            "sequence": 105,
+            "planned": 7161.488362412,
+            "start": 7161.490733701,
+            "end": 7161.491080501,
+            "ok": true
+          },
+          {
+            "sequence": 106,
+            "planned": 7161.538362412,
+            "start": 7161.543912102,
+            "end": 7161.544228835,
+            "ok": true
+          },
+          {
+            "sequence": 107,
+            "planned": 7161.588362412001,
+            "start": 7161.612763007,
+            "end": 7161.613078958,
+            "ok": true
+          },
+          {
+            "sequence": 108,
+            "planned": 7161.638362412,
+            "start": 7161.648133245,
+            "end": 7161.648474043,
+            "ok": true
+          },
+          {
+            "sequence": 109,
+            "planned": 7161.688362412,
+            "start": 7161.735455647,
+            "end": 7161.735773684,
+            "ok": true
+          },
+          {
+            "sequence": 110,
+            "planned": 7161.738362412,
+            "start": 7161.787751496,
+            "end": 7161.788065765,
+            "ok": true
+          },
+          {
+            "sequence": 111,
+            "planned": 7161.788362412,
+            "start": 7161.837483001,
+            "end": 7161.83775962,
+            "ok": true
+          },
+          {
+            "sequence": 112,
+            "planned": 7161.838362412001,
+            "start": 7161.838759742,
+            "end": 7161.838996034,
+            "ok": true
+          },
+          {
+            "sequence": 113,
+            "planned": 7161.888362412,
+            "start": 7161.897480063,
+            "end": 7161.897811143,
+            "ok": true
+          },
+          {
+            "sequence": 114,
+            "planned": 7161.938362412,
+            "start": 7161.938545902,
+            "end": 7161.938817661,
+            "ok": true
+          },
+          {
+            "sequence": 115,
+            "planned": 7161.988362412,
+            "start": 7161.990864553,
+            "end": 7161.991115122,
+            "ok": true
+          },
+          {
+            "sequence": 116,
+            "planned": 7162.038362412,
+            "start": 7162.045924428,
+            "end": 7162.046718465,
+            "ok": true
+          },
+          {
+            "sequence": 117,
+            "planned": 7162.088362412001,
+            "start": 7162.102979415,
+            "end": 7162.103533998,
+            "ok": true
+          },
+          {
+            "sequence": 118,
+            "planned": 7162.138362412,
+            "start": 7162.139516883,
+            "end": 7162.139812927,
+            "ok": true
+          },
+          {
+            "sequence": 119,
+            "planned": 7162.188362412,
+            "start": 7162.195601727,
+            "end": 7162.195903362,
+            "ok": true
+          },
+          {
+            "sequence": 120,
+            "planned": 7162.238362412,
+            "start": 7162.256503183,
+            "end": 7162.25683768,
+            "ok": true
+          },
+          {
+            "sequence": 123,
+            "planned": 7162.388362412,
+            "start": 7162.394648895,
+            "end": 7162.395487315,
+            "ok": true
+          },
+          {
+            "sequence": 125,
+            "planned": 7162.488362412,
+            "start": 7162.535786981,
+            "end": 7162.53614402,
+            "ok": true
+          },
+          {
+            "sequence": 126,
+            "planned": 7162.538362412,
+            "start": 7162.538581876,
+            "end": 7162.539057517,
+            "ok": true
+          },
+          {
+            "sequence": 128,
+            "planned": 7162.638362412,
+            "start": 7162.671509103,
+            "end": 7162.671804777,
+            "ok": true
+          },
+          {
+            "sequence": 131,
+            "planned": 7162.788362412,
+            "start": 7162.800252865,
+            "end": 7162.80092336,
+            "ok": true
+          },
+          {
+            "sequence": 132,
+            "planned": 7162.838362412001,
+            "start": 7162.851646439,
+            "end": 7162.851973581,
+            "ok": true
+          },
+          {
+            "sequence": 133,
+            "planned": 7162.888362412,
+            "start": 7162.920952085,
+            "end": 7162.92128574,
+            "ok": true
+          },
+          {
+            "sequence": 134,
+            "planned": 7162.938362412,
+            "start": 7162.943465522,
+            "end": 7162.943716341,
+            "ok": true
+          },
+          {
+            "sequence": 136,
+            "planned": 7163.038362412,
+            "start": 7163.044066064,
+            "end": 7163.044794176,
+            "ok": true
+          },
+          {
+            "sequence": 137,
+            "planned": 7163.088362412001,
+            "start": 7163.098456047,
+            "end": 7163.098824397,
+            "ok": true
+          },
+          {
+            "sequence": 138,
+            "planned": 7163.138362412,
+            "start": 7163.146375395,
+            "end": 7163.146716563,
+            "ok": true
+          },
+          {
+            "sequence": 139,
+            "planned": 7163.188362412,
+            "start": 7163.188673407,
+            "end": 7163.189012852,
+            "ok": true
+          },
+          {
+            "sequence": 140,
+            "planned": 7163.238362412,
+            "start": 7163.258891236,
+            "end": 7163.259445721,
+            "ok": true
+          },
+          {
+            "sequence": 144,
+            "planned": 7163.438362412,
+            "start": 7163.442873809,
+            "end": 7163.443246797,
+            "ok": true
+          },
+          {
+            "sequence": 145,
+            "planned": 7163.488362412,
+            "start": 7163.522068893,
+            "end": 7163.522722533,
+            "ok": true
+          },
+          {
+            "sequence": 146,
+            "planned": 7163.538362412,
+            "start": 7163.540091088,
+            "end": 7163.540407802,
+            "ok": true
+          },
+          {
+            "sequence": 147,
+            "planned": 7163.588362412001,
+            "start": 7163.631727429,
+            "end": 7163.631997435,
+            "ok": true
+          },
+          {
+            "sequence": 148,
+            "planned": 7163.638362412,
+            "start": 7163.643547066,
+            "end": 7163.643919485,
+            "ok": true
+          },
+          {
+            "sequence": 149,
+            "planned": 7163.688362412,
+            "start": 7163.712380439,
+            "end": 7163.71267468,
+            "ok": true
+          },
+          {
+            "sequence": 150,
+            "planned": 7163.738362412,
+            "start": 7163.746212776,
+            "end": 7163.746546231,
+            "ok": true
+          },
+          {
+            "sequence": 151,
+            "planned": 7163.788362412,
+            "start": 7163.792946601,
+            "end": 7163.793249148,
+            "ok": true
+          },
+          {
+            "sequence": 152,
+            "planned": 7163.838362412001,
+            "start": 7163.839358985,
+            "end": 7163.839730241,
+            "ok": true
+          },
+          {
+            "sequence": 153,
+            "planned": 7163.888362412,
+            "start": 7163.888911389,
+            "end": 7163.889209477,
+            "ok": true
+          },
+          {
+            "sequence": 154,
+            "planned": 7163.938362412,
+            "start": 7163.946424654,
+            "end": 7163.946696985,
+            "ok": true
+          },
+          {
+            "sequence": 155,
+            "planned": 7163.988362412,
+            "start": 7163.99178318,
+            "end": 7163.992033097,
+            "ok": true
+          },
+          {
+            "sequence": 156,
+            "planned": 7164.038362412,
+            "start": 7164.080800486,
+            "end": 7164.081115095,
+            "ok": true
+          },
+          {
+            "sequence": 157,
+            "planned": 7164.088362412001,
+            "start": 7164.124841477,
+            "end": 7164.125228552,
+            "ok": true
+          },
+          {
+            "sequence": 158,
+            "planned": 7164.138362412,
+            "start": 7164.166916848,
+            "end": 7164.167184128,
+            "ok": true
+          },
+          {
+            "sequence": 159,
+            "planned": 7164.188362412,
+            "start": 7164.204050523,
+            "end": 7164.204320108,
+            "ok": true
+          },
+          {
+            "sequence": 160,
+            "planned": 7164.238362412,
+            "start": 7164.239760972,
+            "end": 7164.240025738,
+            "ok": true
+          },
+          {
+            "sequence": 165,
+            "planned": 7164.488362412,
+            "start": 7164.493861603,
+            "end": 7164.494186902,
+            "ok": true
+          },
+          {
+            "sequence": 166,
+            "planned": 7164.538362412,
+            "start": 7164.57157651,
+            "end": 7164.571919392,
+            "ok": true
+          },
+          {
+            "sequence": 168,
+            "planned": 7164.638362412,
+            "start": 7164.647145288,
+            "end": 7164.647426083,
+            "ok": true
+          },
+          {
+            "sequence": 169,
+            "planned": 7164.688362412,
+            "start": 7164.688517185,
+            "end": 7164.688824772,
+            "ok": true
+          },
+          {
+            "sequence": 171,
+            "planned": 7164.788362412,
+            "start": 7164.792749367,
+            "end": 7164.793014093,
+            "ok": true
+          },
+          {
+            "sequence": 172,
+            "planned": 7164.838362412001,
+            "start": 7164.849501192,
+            "end": 7164.849925206,
+            "ok": true
+          },
+          {
+            "sequence": 173,
+            "planned": 7164.888362412,
+            "start": 7164.904060159,
+            "end": 7164.904867721,
+            "ok": true
+          },
+          {
+            "sequence": 174,
+            "planned": 7164.938362412,
+            "start": 7164.954807733,
+            "end": 7164.955159442,
+            "ok": true
+          },
+          {
+            "sequence": 175,
+            "planned": 7164.988362412,
+            "start": 7165.003561812,
+            "end": 7165.003898011,
+            "ok": true
+          },
+          {
+            "sequence": 176,
+            "planned": 7165.038362412,
+            "start": 7165.044746825,
+            "end": 7165.045016239,
+            "ok": true
+          },
+          {
+            "sequence": 177,
+            "planned": 7165.088362412001,
+            "start": 7165.11930565,
+            "end": 7165.119629728,
+            "ok": true
+          },
+          {
+            "sequence": 178,
+            "planned": 7165.138362412,
+            "start": 7165.148815315,
+            "end": 7165.149130196,
+            "ok": true
+          },
+          {
+            "sequence": 179,
+            "planned": 7165.188362412,
+            "start": 7165.201420769,
+            "end": 7165.201695343,
+            "ok": true
+          },
+          {
+            "sequence": 180,
+            "planned": 7165.238362412,
+            "start": 7165.249217611,
+            "end": 7165.249501894,
+            "ok": true
+          },
+          {
+            "sequence": 184,
+            "planned": 7165.438362412,
+            "start": 7165.463618024,
+            "end": 7165.46394657,
+            "ok": true
+          },
+          {
+            "sequence": 185,
+            "planned": 7165.488362412,
+            "start": 7165.493716342,
+            "end": 7165.494042352,
+            "ok": true
+          },
+          {
+            "sequence": 186,
+            "planned": 7165.538362412,
+            "start": 7165.538782204,
+            "end": 7165.539468358,
+            "ok": true
+          },
+          {
+            "sequence": 187,
+            "planned": 7165.588362412001,
+            "start": 7165.593588208,
+            "end": 7165.593910853,
+            "ok": true
+          },
+          {
+            "sequence": 188,
+            "planned": 7165.638362412,
+            "start": 7165.64647079,
+            "end": 7165.64675939,
+            "ok": true
+          },
+          {
+            "sequence": 189,
+            "planned": 7165.688362412,
+            "start": 7165.689651516,
+            "end": 7165.68996867,
+            "ok": true
+          },
+          {
+            "sequence": 191,
+            "planned": 7165.788362412,
+            "start": 7165.804997955,
+            "end": 7165.805361476,
+            "ok": true
+          },
+          {
+            "sequence": 192,
+            "planned": 7165.838362412001,
+            "start": 7165.866493867,
+            "end": 7165.86676245,
+            "ok": true
+          },
+          {
+            "sequence": 193,
+            "planned": 7165.888362412,
+            "start": 7165.89120783,
+            "end": 7165.891490209,
+            "ok": true
+          },
+          {
+            "sequence": 194,
+            "planned": 7165.938362412,
+            "start": 7165.939429018,
+            "end": 7165.939797738,
+            "ok": true
+          },
+          {
+            "sequence": 195,
+            "planned": 7165.988362412,
+            "start": 7165.997959192,
+            "end": 7165.998798814,
+            "ok": true
+          },
+          {
+            "sequence": 196,
+            "planned": 7166.038362412,
+            "start": 7166.044728218,
+            "end": 7166.044988055,
+            "ok": true
+          },
+          {
+            "sequence": 197,
+            "planned": 7166.088362412001,
+            "start": 7166.09539521,
+            "end": 7166.095707024,
+            "ok": true
+          },
+          {
+            "sequence": 198,
+            "planned": 7166.138362412,
+            "start": 7166.141813966,
+            "end": 7166.142570193,
+            "ok": true
+          },
+          {
+            "sequence": 199,
+            "planned": 7166.188362412,
+            "start": 7166.192501021,
+            "end": 7166.192806905,
+            "ok": true
+          }
+        ],
+        "missed": 36,
+        "planned_count": 200,
+        "completed": 164,
+        "p50_ms": 7.344611999542394,
+        "p95_ms": 46.357344999705674,
+        "p99_ms": 49.703353000040806,
+        "over_ms": {
+          "50": 1,
+          "100": 0,
+          "250": 0
+        },
+        "cpu_seconds": 0.11198899999999996,
+        "nvcsw": 164,
+        "nivcsw": 3,
+        "correct": true,
+        "stopped": false
+      }
+    },
+    "memory_after": 3387121664,
+    "passed": true
+  },
+  "status": "passed",
+  "host_final": {
+    "monotonic": 251408.796,
+    "idle_ticks": 31697093125000,
+    "total_ticks": 39158097031250,
+    "available_bytes": 6487445504,
+    "total_bytes": 16905474048
+  }
+}

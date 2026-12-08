@@ -1,0 +1,68 @@
+{
+  "scope": "Original crash and launch scripts with synthetic inputs and substituted terminal, clipboard, panel, notification, and coredump commands. No real client or system service was launched.",
+  "source_sha256": {
+    "omarchy-agent": "ce29ce6873df97c8277e31ffcdad96d8d4a79b56cf4bdc7adf25394f71e26faf",
+    "omarchy-agent-crash": "0138f0f42f8a705c60c8f3cb0054c216a5ad6d5196414241098e1da167cae8f8"
+  },
+  "source_unchanged": true,
+  "results": [
+    {
+      "id": "C001",
+      "name": "no-default-opens-panel-and-retains-prompt",
+      "default_agent": null,
+      "argv": [
+        "314159",
+        "fixture-app",
+        "/fixture/app",
+        "SIGSEGV"
+      ],
+      "exit_code": 0,
+      "stdout": "NOTICE\nPANEL:omarchy.agents open\n",
+      "stderr": "",
+      "clipboard": "A process crashed on this Omarchy machine and I want to know why.\n\nWhat systemd-coredump recorded:\n  process:  fixture-app\n  PID:      314159\n  binary:   /fixture/app\n  signal:   SIGSEGV\n  time:     unknown\n\nUse the omarchy-diagnose-crash skill: it covers how to investigate, what to report, and\nwhen a crash is worth reporting upstream to Omarchy. If your harness has no skill\nmechanism, read the skill files directly and follow them instead:\n\n  /d/VMs/Omarchy/research-basecamp-omarchy-20261130/default/agents/skills/omarchy-diagnose-crash/SKILL.md",
+      "passed": true
+    },
+    {
+      "id": "C002",
+      "name": "configured-default-receives-prompt-argument",
+      "default_agent": "opencode",
+      "argv": [
+        "314159",
+        "fixture-app",
+        "/fixture/app",
+        "SIGSEGV"
+      ],
+      "exit_code": 0,
+      "stdout": "TERMINAL\nARG:--app-id=org.omarchy.agent\nARG:opencode\nARG:--auto\nARG:--prompt\nARG:A process crashed on this Omarchy machine and I want to know why.\n\nWhat systemd-coredump recorded:\n  process:  fixture-app\n  PID:      314159\n  binary:   /fixture/app\n  signal:   SIGSEGV\n  time:     unknown\n\nUse the omarchy-diagnose-crash skill: it covers how to investigate, what to report, and\nwhen a crash is worth reporting upstream to Omarchy. If your harness has no skill\nmechanism, read the skill files directly and follow them instead:\n\n  /d/VMs/Omarchy/research-basecamp-omarchy-20261130/default/agents/skills/omarchy-diagnose-crash/SKILL.md\n",
+      "stderr": "",
+      "clipboard": null,
+      "passed": true
+    },
+    {
+      "id": "C003",
+      "name": "non-numeric-pid-rejected-before-handoff",
+      "default_agent": "opencode",
+      "argv": [
+        "not-a-pid"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Not a PID: not-a-pid\nUsage: omarchy agent crash <pid>   (see: coredumpctl list)\n",
+      "clipboard": null,
+      "passed": true
+    },
+    {
+      "id": "C004",
+      "name": "numeric-pid-with-missing-data-uses-unknown",
+      "default_agent": "opencode",
+      "argv": [
+        "999999"
+      ],
+      "exit_code": 0,
+      "stdout": "TERMINAL\nARG:--app-id=org.omarchy.agent\nARG:opencode\nARG:--auto\nARG:--prompt\nARG:A process crashed on this Omarchy machine and I want to know why.\n\nWhat systemd-coredump recorded:\n  process:  unknown\n  PID:      999999\n  binary:   unknown\n  signal:   unknown\n  time:     unknown\n\nUse the omarchy-diagnose-crash skill: it covers how to investigate, what to report, and\nwhen a crash is worth reporting upstream to Omarchy. If your harness has no skill\nmechanism, read the skill files directly and follow them instead:\n\n  /d/VMs/Omarchy/research-basecamp-omarchy-20261130/default/agents/skills/omarchy-diagnose-crash/SKILL.md\n",
+      "stderr": "",
+      "clipboard": null,
+      "passed": true
+    }
+  ]
+}

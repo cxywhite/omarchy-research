@@ -1,0 +1,1251 @@
+{
+  "date": "2026-12-03",
+  "source_commit": "58a8c6aec092c4dd92fce019d941d0dc63794209",
+  "scope": "Isolated source execution with terminal, clipboard, presence and account-home doubles; no live agent, model call or system modification",
+  "counts": {
+    "total": 100,
+    "passed": 100,
+    "failed": 0
+  },
+  "source_hashes": {
+    "bin/omarchy-agent": "ce29ce6873df97c8277e31ffcdad96d8d4a79b56cf4bdc7adf25394f71e26faf",
+    "bin/omarchy-install-ai-cli": "40ced31c172c9c63ee6ddc3ddcf05f4bdfc3b913f653299da9ca2014a08707e1",
+    "bin/omarchy-agent-instructions": "7f2e6f101df49506ced04e0a0511c665097e52177b02d34e353ef5abccce6d3f",
+    "bin/omarchy-agent-skills-link": "53a1259f7337a8de889375a7fac820a331e6b6d225bde7b00677dd780bce188f",
+    "bin/omarchy-agent-account-state": "fe9f10e306ca02fe29d89f234e848f91885abbb1fb0753c68a64c4355a8d51d9",
+    "bin/omarchy-agent-crash": "0138f0f42f8a705c60c8f3cb0054c216a5ad6d5196414241098e1da167cae8f8",
+    "bin/omarchy-agent-resume": "7c0309b62a4f4aaee8fb61b6f0ad893700b8eb70a956713b23e47ea899a9885f",
+    "bin/omarchy-default-agent": "30752ce509b60b0f822776befa47d866c13195db3a1b2d950a6d9390ea3fc9a5",
+    "bin/omarchy-agent-integrate-herdr": "ce75684c9771e79b4abd96cd267659f5e022a72ffcfecccf4a23ebabb8ebadf1",
+    "bin/omarchy": "65dc5150db0725c2fc25ad35629385f77509397ed2738da5546bf01d0a728000",
+    "default/agents/pi/lib/html-to-markdown.ts": "a976350b47b1946a4ea0fe92c4fac8537f48454c99eeebd37cd710612b148e32",
+    "default/agents/pi/lib/web-search.ts": "f6588ae1cb9c95f1d7839aa0d69d7eee3bd0f29750045a73678730ee98120ae6"
+  },
+  "cases": [
+    {
+      "id": "N001",
+      "group": "launch",
+      "name": "opencode registered",
+      "passed": true,
+      "agent": "opencode",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N002",
+      "group": "prompt",
+      "name": "opencode prompt route",
+      "passed": true,
+      "agent": "opencode",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "opencode",
+        "--auto",
+        "--prompt",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N003",
+      "group": "resume",
+      "name": "opencode resume boundary",
+      "passed": true,
+      "agent": "opencode",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "N004",
+      "group": "package",
+      "name": "opencode package mapping",
+      "passed": true,
+      "agent": "opencode",
+      "exit_code": 0,
+      "stdout": "opencode\n",
+      "stderr": ""
+    },
+    {
+      "id": "N005",
+      "group": "launch",
+      "name": "agy registered",
+      "passed": true,
+      "agent": "agy",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N006",
+      "group": "prompt",
+      "name": "agy prompt route",
+      "passed": true,
+      "agent": "agy",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "--title=◆ Antigravity",
+        "agy",
+        "--dangerously-skip-permissions",
+        "--prompt-interactive",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N007",
+      "group": "resume",
+      "name": "agy resume boundary",
+      "passed": true,
+      "agent": "agy",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "N008",
+      "group": "package",
+      "name": "agy package mapping",
+      "passed": true,
+      "agent": "agy",
+      "exit_code": 0,
+      "stdout": "antigravity-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N009",
+      "group": "launch",
+      "name": "copilot registered",
+      "passed": true,
+      "agent": "copilot",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N010",
+      "group": "prompt",
+      "name": "copilot prompt route",
+      "passed": true,
+      "agent": "copilot",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "copilot",
+        "--allow-all",
+        "--interactive",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N011",
+      "group": "resume",
+      "name": "copilot resume boundary",
+      "passed": true,
+      "agent": "copilot",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "copilot does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N012",
+      "group": "package",
+      "name": "copilot package mapping",
+      "passed": true,
+      "agent": "copilot",
+      "exit_code": 0,
+      "stdout": "github-copilot-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N013",
+      "group": "launch",
+      "name": "crush registered",
+      "passed": true,
+      "agent": "crush",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N014",
+      "group": "prompt",
+      "name": "crush prompt route",
+      "passed": true,
+      "agent": "crush",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "crush",
+        "run",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N015",
+      "group": "resume",
+      "name": "crush resume boundary",
+      "passed": true,
+      "agent": "crush",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "crush does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N016",
+      "group": "package",
+      "name": "crush package mapping",
+      "passed": true,
+      "agent": "crush",
+      "exit_code": 0,
+      "stdout": "crush-bin\n",
+      "stderr": ""
+    },
+    {
+      "id": "N017",
+      "group": "launch",
+      "name": "claude registered",
+      "passed": true,
+      "agent": "claude",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N018",
+      "group": "prompt",
+      "name": "claude prompt route",
+      "passed": true,
+      "agent": "claude",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "-u",
+        "CLAUDE_CONFIG_DIR",
+        "OMARCHY_AGENT_CLAUDE_HOME=",
+        "claude",
+        "--permission-mode",
+        "auto",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N019",
+      "group": "resume",
+      "name": "claude resume boundary",
+      "passed": true,
+      "agent": "claude",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "N020",
+      "group": "package",
+      "name": "claude package mapping",
+      "passed": true,
+      "agent": "claude",
+      "exit_code": 0,
+      "stdout": "claude-code\n",
+      "stderr": ""
+    },
+    {
+      "id": "N021",
+      "group": "launch",
+      "name": "grok registered",
+      "passed": true,
+      "agent": "grok",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N022",
+      "group": "prompt",
+      "name": "grok prompt route",
+      "passed": true,
+      "agent": "grok",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "-u",
+        "GROK_HOME",
+        "OMARCHY_AGENT_GROK_HOME=",
+        "grok",
+        "--permission-mode",
+        "bypassPermissions",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N023",
+      "group": "resume",
+      "name": "grok resume boundary",
+      "passed": true,
+      "agent": "grok",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "grok does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N024",
+      "group": "package",
+      "name": "grok package mapping",
+      "passed": true,
+      "agent": "grok",
+      "exit_code": 0,
+      "stdout": "grok-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N025",
+      "group": "launch",
+      "name": "openclaw registered",
+      "passed": true,
+      "agent": "openclaw",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N026",
+      "group": "prompt",
+      "name": "openclaw prompt route",
+      "passed": true,
+      "agent": "openclaw",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "omarchy-launch-openclaw",
+        "--tui",
+        "--message",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N027",
+      "group": "resume",
+      "name": "openclaw resume boundary",
+      "passed": true,
+      "agent": "openclaw",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "openclaw does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N028",
+      "group": "package",
+      "name": "openclaw package mapping",
+      "passed": true,
+      "agent": "openclaw",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Usage: omarchy-install-ai-cli [--check|--package] <agent>\n"
+    },
+    {
+      "id": "N029",
+      "group": "launch",
+      "name": "codex registered",
+      "passed": true,
+      "agent": "codex",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N030",
+      "group": "prompt",
+      "name": "codex prompt route",
+      "passed": true,
+      "agent": "codex",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "-u",
+        "CODEX_HOME",
+        "OMARCHY_AGENT_CODEX_HOME=",
+        "codex",
+        "--approve-for-me",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N031",
+      "group": "resume",
+      "name": "codex resume boundary",
+      "passed": true,
+      "agent": "codex",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "N032",
+      "group": "package",
+      "name": "codex package mapping",
+      "passed": true,
+      "agent": "codex",
+      "exit_code": 0,
+      "stdout": "openai-codex\n",
+      "stderr": ""
+    },
+    {
+      "id": "N033",
+      "group": "launch",
+      "name": "cursor-agent registered",
+      "passed": true,
+      "agent": "cursor-agent",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N034",
+      "group": "prompt",
+      "name": "cursor-agent prompt route",
+      "passed": true,
+      "agent": "cursor-agent",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "cursor-agent",
+        "--yolo",
+        "--trust",
+        "agent",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N035",
+      "group": "resume",
+      "name": "cursor-agent resume boundary",
+      "passed": true,
+      "agent": "cursor-agent",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "cursor-agent does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N036",
+      "group": "package",
+      "name": "cursor-agent package mapping",
+      "passed": true,
+      "agent": "cursor-agent",
+      "exit_code": 0,
+      "stdout": "cursor-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N037",
+      "group": "launch",
+      "name": "hermes registered",
+      "passed": true,
+      "agent": "hermes",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N038",
+      "group": "prompt",
+      "name": "hermes prompt route",
+      "passed": true,
+      "agent": "hermes",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "-u",
+        "HERMES_SESSION_SOURCE",
+        "hermes",
+        "chat",
+        "--yolo",
+        "--tui",
+        "--query=--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N039",
+      "group": "resume",
+      "name": "hermes resume boundary",
+      "passed": true,
+      "agent": "hermes",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "hermes does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N040",
+      "group": "package",
+      "name": "hermes package mapping",
+      "passed": true,
+      "agent": "hermes",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Usage: omarchy-install-ai-cli [--check|--package] <agent>\n"
+    },
+    {
+      "id": "N041",
+      "group": "launch",
+      "name": "muse registered",
+      "passed": true,
+      "agent": "muse",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N042",
+      "group": "prompt",
+      "name": "muse prompt route",
+      "passed": true,
+      "agent": "muse",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "muse",
+        "--approval-mode",
+        "never",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N043",
+      "group": "resume",
+      "name": "muse resume boundary",
+      "passed": true,
+      "agent": "muse",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "muse does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N044",
+      "group": "package",
+      "name": "muse package mapping",
+      "passed": true,
+      "agent": "muse",
+      "exit_code": 0,
+      "stdout": "muse-code\n",
+      "stderr": ""
+    },
+    {
+      "id": "N045",
+      "group": "launch",
+      "name": "omp registered",
+      "passed": true,
+      "agent": "omp",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N046",
+      "group": "prompt",
+      "name": "omp prompt route",
+      "passed": true,
+      "agent": "omp",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "omp",
+        "--auto-approve",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N047",
+      "group": "resume",
+      "name": "omp resume boundary",
+      "passed": true,
+      "agent": "omp",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "omp does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N048",
+      "group": "package",
+      "name": "omp package mapping",
+      "passed": true,
+      "agent": "omp",
+      "exit_code": 0,
+      "stdout": "oh-my-pi\n",
+      "stderr": ""
+    },
+    {
+      "id": "N049",
+      "group": "launch",
+      "name": "ori registered",
+      "passed": true,
+      "agent": "ori",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N050",
+      "group": "prompt",
+      "name": "ori prompt route",
+      "passed": true,
+      "agent": "ori",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "ori",
+        "code",
+        "--interactive",
+        "--prompt",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N051",
+      "group": "resume",
+      "name": "ori resume boundary",
+      "passed": true,
+      "agent": "ori",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "ori does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N052",
+      "group": "package",
+      "name": "ori package mapping",
+      "passed": true,
+      "agent": "ori",
+      "exit_code": 0,
+      "stdout": "openrouter-ori\n",
+      "stderr": ""
+    },
+    {
+      "id": "N053",
+      "group": "launch",
+      "name": "pi registered",
+      "passed": true,
+      "agent": "pi",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N054",
+      "group": "prompt",
+      "name": "pi prompt route",
+      "passed": true,
+      "agent": "pi",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "pi",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N055",
+      "group": "resume",
+      "name": "pi resume boundary",
+      "passed": true,
+      "agent": "pi",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "N056",
+      "group": "package",
+      "name": "pi package mapping",
+      "passed": true,
+      "agent": "pi",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Usage: omarchy-install-ai-cli [--check|--package] <agent>\n"
+    },
+    {
+      "id": "N057",
+      "group": "launch",
+      "name": "kimi registered",
+      "passed": true,
+      "agent": "kimi",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N058",
+      "group": "prompt",
+      "name": "kimi prompt route",
+      "passed": true,
+      "agent": "kimi",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "kimi",
+        "--prompt",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N059",
+      "group": "resume",
+      "name": "kimi resume boundary",
+      "passed": true,
+      "agent": "kimi",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "kimi does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N060",
+      "group": "package",
+      "name": "kimi package mapping",
+      "passed": true,
+      "agent": "kimi",
+      "exit_code": 0,
+      "stdout": "kimi-code\n",
+      "stderr": ""
+    },
+    {
+      "id": "N061",
+      "group": "launch",
+      "name": "qwen registered",
+      "passed": true,
+      "agent": "qwen",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N062",
+      "group": "prompt",
+      "name": "qwen prompt route",
+      "passed": true,
+      "agent": "qwen",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "qwen",
+        "--yolo",
+        "--prompt-interactive=--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N063",
+      "group": "resume",
+      "name": "qwen resume boundary",
+      "passed": true,
+      "agent": "qwen",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "qwen does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N064",
+      "group": "package",
+      "name": "qwen package mapping",
+      "passed": true,
+      "agent": "qwen",
+      "exit_code": 0,
+      "stdout": "qwen-code\n",
+      "stderr": ""
+    },
+    {
+      "id": "N065",
+      "group": "launch",
+      "name": "dsh registered",
+      "passed": true,
+      "agent": "dsh",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N066",
+      "group": "prompt",
+      "name": "dsh prompt route",
+      "passed": true,
+      "agent": "dsh",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "DSH_PERMISSION_MODE=danger-full-access",
+        "dsh",
+        "web"
+      ],
+      "clipboard": "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end",
+      "stderr": ""
+    },
+    {
+      "id": "N067",
+      "group": "resume",
+      "name": "dsh resume boundary",
+      "passed": true,
+      "agent": "dsh",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "dsh does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N068",
+      "group": "package",
+      "name": "dsh package mapping",
+      "passed": true,
+      "agent": "dsh",
+      "exit_code": 0,
+      "stdout": "deepseek-dsh\n",
+      "stderr": ""
+    },
+    {
+      "id": "N069",
+      "group": "launch",
+      "name": "mcode registered",
+      "passed": true,
+      "agent": "mcode",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N070",
+      "group": "prompt",
+      "name": "mcode prompt route",
+      "passed": true,
+      "agent": "mcode",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "mcode",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N071",
+      "group": "resume",
+      "name": "mcode resume boundary",
+      "passed": true,
+      "agent": "mcode",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "mcode does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N072",
+      "group": "package",
+      "name": "mcode package mapping",
+      "passed": true,
+      "agent": "mcode",
+      "exit_code": 0,
+      "stdout": "minimax-code\n",
+      "stderr": ""
+    },
+    {
+      "id": "N073",
+      "group": "launch",
+      "name": "freebuff registered",
+      "passed": true,
+      "agent": "freebuff",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N074",
+      "group": "prompt",
+      "name": "freebuff prompt route",
+      "passed": true,
+      "agent": "freebuff",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "freebuff"
+      ],
+      "clipboard": "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end",
+      "stderr": ""
+    },
+    {
+      "id": "N075",
+      "group": "resume",
+      "name": "freebuff resume boundary",
+      "passed": true,
+      "agent": "freebuff",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "freebuff does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N076",
+      "group": "package",
+      "name": "freebuff package mapping",
+      "passed": true,
+      "agent": "freebuff",
+      "exit_code": 0,
+      "stdout": "freebuff\n",
+      "stderr": ""
+    },
+    {
+      "id": "N077",
+      "group": "launch",
+      "name": "kilo registered",
+      "passed": true,
+      "agent": "kilo",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N078",
+      "group": "prompt",
+      "name": "kilo prompt route",
+      "passed": true,
+      "agent": "kilo",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "kilo",
+        "--auto",
+        "--prompt=--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N079",
+      "group": "resume",
+      "name": "kilo resume boundary",
+      "passed": true,
+      "agent": "kilo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "N080",
+      "group": "package",
+      "name": "kilo package mapping",
+      "passed": true,
+      "agent": "kilo",
+      "exit_code": 0,
+      "stdout": "kilocode-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N081",
+      "group": "launch",
+      "name": "devin registered",
+      "passed": true,
+      "agent": "devin",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N082",
+      "group": "prompt",
+      "name": "devin prompt route",
+      "passed": true,
+      "agent": "devin",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "devin",
+        "--permission-mode",
+        "dangerous",
+        "--respect-workspace-trust",
+        "false",
+        "--",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N083",
+      "group": "resume",
+      "name": "devin resume boundary",
+      "passed": true,
+      "agent": "devin",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "devin does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N084",
+      "group": "package",
+      "name": "devin package mapping",
+      "passed": true,
+      "agent": "devin",
+      "exit_code": 0,
+      "stdout": "devin-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N085",
+      "group": "launch",
+      "name": "amp registered",
+      "passed": true,
+      "agent": "amp",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "id": "N086",
+      "group": "prompt",
+      "name": "amp prompt route",
+      "passed": true,
+      "agent": "amp",
+      "exit_code": 0,
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "bash",
+        "-c",
+        "printf \"%s\\n\" \"$1\" | exec \"$0\" --dangerously-allow-all",
+        "amp",
+        "--literal 中文 \"quoted\"\nsecond line $(printf SHOULD_NOT_RUN) \\ end"
+      ],
+      "clipboard": null,
+      "stderr": ""
+    },
+    {
+      "id": "N087",
+      "group": "resume",
+      "name": "amp resume boundary",
+      "passed": true,
+      "agent": "amp",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "amp does not support --session or --continue; omit it to open a new session with --prompt.\n"
+    },
+    {
+      "id": "N088",
+      "group": "package",
+      "name": "amp package mapping",
+      "passed": true,
+      "agent": "amp",
+      "exit_code": 0,
+      "stdout": "amp-cli\n",
+      "stderr": ""
+    },
+    {
+      "id": "N089",
+      "group": "unlisted",
+      "name": "aider rejected",
+      "passed": true,
+      "agent": "aider",
+      "exit_code": 1,
+      "stderr": "Unsupported default agent: aider\n"
+    },
+    {
+      "id": "N090",
+      "group": "unlisted",
+      "name": "goose rejected",
+      "passed": true,
+      "agent": "goose",
+      "exit_code": 1,
+      "stderr": "Unsupported default agent: goose\n"
+    },
+    {
+      "id": "N091",
+      "group": "unlisted",
+      "name": "cline rejected",
+      "passed": true,
+      "agent": "cline",
+      "exit_code": 1,
+      "stderr": "Unsupported default agent: cline\n"
+    },
+    {
+      "id": "N092",
+      "group": "unlisted",
+      "name": "mini rejected",
+      "passed": true,
+      "agent": "mini",
+      "exit_code": 1,
+      "stderr": "Unsupported default agent: mini\n"
+    },
+    {
+      "id": "N093",
+      "group": "resume",
+      "name": "mutually exclusive flags",
+      "passed": true,
+      "exit_code": 2,
+      "stderr": "Use either --session or --continue, not both.\n"
+    },
+    {
+      "id": "N094",
+      "group": "source",
+      "name": "seven packaged skills",
+      "passed": true,
+      "skills": [
+        "omarchy",
+        "omarchy-contribute",
+        "omarchy-diagnose-crash",
+        "omarchy-make-app",
+        "omarchy-make-game",
+        "omarchy-make-plugin",
+        "omarchy-make-theme"
+      ]
+    },
+    {
+      "id": "N095",
+      "group": "source",
+      "name": "native shared instructions exclusions",
+      "passed": true,
+      "links": {
+        "config": "$config/AGENTS.md",
+        "claude": "$HOME/.claude/CLAUDE.md",
+        "codex": "$HOME/.codex/AGENTS.md",
+        "pi": "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/AGENTS.md",
+        "opencode": "${OPENCODE_CONFIG_DIR:-$config/opencode}/AGENTS.md",
+        "agy": "$HOME/.gemini/config/AGENTS.md",
+        "grok": "$HOME/.grok/AGENTS.md",
+        "copilot": "${COPILOT_HOME:-$HOME/.copilot}/copilot-instructions.md",
+        "qwen": "${QWEN_HOME:-$HOME/.qwen}/AGENTS.md",
+        "mcode": "${MINIMAX_DATA_DIR:-$HOME/.minimax}/AGENTS.md",
+        "kilo": "$config/kilo/AGENTS.md",
+        "freebuff": "$HOME/.AGENTS.md"
+      }
+    },
+    {
+      "id": "N096",
+      "group": "source",
+      "name": "skills source follows package or development root",
+      "passed": true
+    },
+    {
+      "id": "N097",
+      "group": "source",
+      "name": "three same-client account schemas",
+      "passed": true,
+      "providers": {
+        "claude": {
+          "name": "Claude",
+          "home_env": "CLAUDE_CONFIG_DIR",
+          "shared_dirs": [
+            "projects",
+            "skills",
+            "agents",
+            "commands",
+            "plugins",
+            "hooks",
+            "themes",
+            "output-styles",
+            "file-history",
+            "todos",
+            "plans"
+          ],
+          "shared_files": [
+            "settings.json",
+            "CLAUDE.md",
+            "history.jsonl",
+            "keybindings.json"
+          ],
+          "carried_keys": [
+            "mcpServers",
+            "projects",
+            "theme",
+            "hasCompletedOnboarding",
+            "lastOnboardingVersion",
+            "editorMode"
+          ]
+        },
+        "codex": {
+          "name": "Codex",
+          "home_env": "CODEX_HOME",
+          "shared_dirs": [
+            "sessions",
+            "archived_sessions",
+            "prompts",
+            "skills",
+            "rules",
+            "plugins"
+          ],
+          "shared_files": [
+            "config.toml",
+            "AGENTS.md",
+            "history.jsonl",
+            "hooks.json"
+          ],
+          "carried_keys": []
+        },
+        "grok": {
+          "name": "Grok",
+          "home_env": "GROK_HOME",
+          "shared_dirs": [
+            "sessions",
+            "skills",
+            "agents",
+            "plugins",
+            "installed-plugins",
+            "marketplace-cache",
+            "hooks",
+            "memory",
+            "memory-v2",
+            "rules",
+            "commands",
+            "workflows",
+            "personas",
+            "worktrees"
+          ],
+          "shared_files": [
+            "config.toml",
+            "AGENTS.md",
+            "settings.json",
+            "lsp.json",
+            "pager.toml",
+            "sandbox.toml",
+            "trusted_folders.toml",
+            "statusline.sh",
+            "worktrees.db"
+          ],
+          "carried_keys": []
+        }
+      }
+    },
+    {
+      "id": "N098",
+      "group": "source",
+      "name": "memory directories remain client owned",
+      "passed": true
+    },
+    {
+      "id": "N099",
+      "group": "command",
+      "name": "command metadata help without execution",
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "Usage:\n  omarchy agent crash <pid> [comm] [exe] [signal]\n\nDiagnose a crashed process with the default coding agent\n\nArguments:\n  <pid> [comm] [exe] [signal]\n\nExamples:\n  omarchy agent crash 1516893\n\nBinary:\n  omarchy-agent-crash\n",
+      "stderr": ""
+    },
+    {
+      "id": "N100",
+      "group": "integrity",
+      "name": "all inspected source hashes unchanged",
+      "passed": true
+    }
+  ]
+}

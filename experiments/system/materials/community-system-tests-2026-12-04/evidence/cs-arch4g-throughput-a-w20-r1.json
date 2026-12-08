@@ -1,0 +1,762 @@
+{
+  "started_utc": "2026-12-04T08:53:14.740230+00:00",
+  "arguments": {
+    "action": "run",
+    "label": "cs-arch4g-throughput-a-w20-r1",
+    "machine": "arch4g",
+    "mode": "throughput",
+    "seconds": 15,
+    "count": 4,
+    "burst": false,
+    "weight": 20,
+    "nice": 0,
+    "kind": "probe",
+    "result_label": null,
+    "gate_policy": "pressure-v2",
+    "preflight_seconds": 5
+  },
+  "host_initial": {
+    "monotonic": 250433.468,
+    "idle_ticks": 31561702968750,
+    "total_ticks": 39002044218750,
+    "available_bytes": 6729527296,
+    "total_bytes": 16905474048
+  },
+  "commands": [
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "list",
+        "runningvms"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "\"arch-pressure-4g-2026-12-04\" {2f575e1e-36db-b2c8-5692-3c952785cdae}\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "showvminfo",
+        "arch-pressure-4g-2026-12-04",
+        "--machinereadable"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "name=\"arch-pressure-4g-2026-12-04\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Logs\"\r\nhardwareuuid=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nmemory=4096\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T08:39:11.606000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\root.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"a00b3b4d-b1a3-f214-9d4f-dc70b8f2b7be\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\assets\\\\arch-nocloud-seed.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"742b516f-9fb4-1a95-fd72-e0102c713163\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\policy.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"79387140-0375-661d-7ff8-36ef67ca4c07\"\r\n\"SATA-hot-pluggable-2-0\"=\"off\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"080027E9F9B5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"0\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22418,,22\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"disabled\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=1\r\nGuestAdditionsVersion=\"6.0.0 r127566\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796367115921\r\nGuestAdditionsFacility_Seamless Mode=0,1796373546505\r\nGuestAdditionsFacility_Graphics Mode=50,1796373546505\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22408",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22418",
+        "lab@127.0.0.1",
+        "systemctl list-units 'crossbench-*' 'crossagent-*' 'cs-*' --type=service --state=running --no-legend --plain"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22408",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22418",
+        "lab@127.0.0.1",
+        "awk '/^MemAvailable:/{print $2}' /proc/meminfo"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "3327724\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "hardware": "name=\"arch-pressure-4g-2026-12-04\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\Logs\"\r\nhardwareuuid=\"2f575e1e-36db-b2c8-5692-3c952785cdae\"\r\nmemory=4096\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T08:39:11.606000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\root.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"a00b3b4d-b1a3-f214-9d4f-dc70b8f2b7be\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\assets\\\\arch-nocloud-seed.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"742b516f-9fb4-1a95-fd72-e0102c713163\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\policy.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"79387140-0375-661d-7ff8-36ef67ca4c07\"\r\n\"SATA-hot-pluggable-2-0\"=\"off\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"080027E9F9B5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"0\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22418,,22\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"disabled\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\community-system-tests-2026-12-04\\\\machines\\\\arch-pressure-4g-2026-12-04\\\\arch-pressure-4g-2026-12-04-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=1\r\nGuestAdditionsVersion=\"6.0.0 r127566\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796367115921\r\nGuestAdditionsFacility_Seamless Mode=0,1796373546505\r\nGuestAdditionsFacility_Graphics Mode=50,1796373546505\r\n",
+  "host_gate": {
+    "samples": [
+      {
+        "monotonic": 250434.687,
+        "idle_ticks": 31561851562500,
+        "total_ticks": 39002239531250,
+        "available_bytes": 6696501248,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 23123402752.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0,
+          "disk_transfer_seconds": 0.0,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 250435.703,
+        "idle_ticks": 31561990156250,
+        "total_ticks": 39002400781250,
+        "available_bytes": 6803738624,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 14.985299421267738,
+          "pages_output_s": 0.0,
+          "page_reads_s": 2.9970598842535474,
+          "page_writes_s": 0.0,
+          "committed_bytes": 22991294464.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.25969037932069156,
+          "disk_transfer_seconds": 0.01130384347826087,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 250436.703,
+        "idle_ticks": 31562135937500,
+        "total_ticks": 39002559218750,
+        "available_bytes": 6796005376,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 22995464192.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0470704998260253,
+          "disk_transfer_seconds": 0.005233822222222222,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 250437.703,
+        "idle_ticks": 31562287500000,
+        "total_ticks": 39002718906250,
+        "available_bytes": 6802849792,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 22989516800.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.009805168649959966,
+          "disk_transfer_seconds": 0.00196254,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 250438.703,
+        "idle_ticks": 31562437656250,
+        "total_ticks": 39002878906250,
+        "available_bytes": 6808879104,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 15.992713719629338,
+          "pages_output_s": 0.0,
+          "page_reads_s": 2.9986338224305005,
+          "page_writes_s": 0.0,
+          "committed_bytes": 22990544896.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.15526729257214608,
+          "disk_transfer_seconds": 0.005177956666666666,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      },
+      {
+        "monotonic": 250439.703,
+        "idle_ticks": 31562586718750,
+        "total_ticks": 39003039218750,
+        "available_bytes": 6822420480,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 22976413696.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0,
+          "disk_transfer_seconds": 0.0,
+          "page_size": 4096,
+          "windows_low_memory": false
+        }
+      }
+    ],
+    "cpu_percent": 8.069558421258305,
+    "minimum_available_gib": 6.236602783203125
+  },
+  "remote_command": "sudo -n /opt/cross-system-native311/bin/python3.11 -B /var/lib/community-system-tests-2026-12-04/cs-throughput.py throughput --label cs-arch4g-throughput-a-w20-r1 --seconds 15 --count 4 --weight 20 --nice 0 --kind probe",
+  "remote": {
+    "exit_code": 0,
+    "stdout_file": "cs-arch4g-throughput-a-w20-r1-stdout.txt",
+    "stderr_file": "cs-arch4g-throughput-a-w20-r1-stderr.txt"
+  },
+  "host_monitor": [
+    {
+      "monotonic": 250440.25,
+      "idle_ticks": 31562660312500,
+      "total_ticks": 39003127343750,
+      "available_bytes": 6822281216,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 31.12826217321047,
+        "pages_output_s": 0.0,
+        "page_reads_s": 3.6621484909659374,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22974414848.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 16.981229730691975,
+        "disk_transfer_seconds": 0.0463842375,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250441.25,
+      "idle_ticks": 31562793750000,
+      "total_ticks": 39003287031250,
+      "available_bytes": 6827921408,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 7.991425999045624,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.998928249880703,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22972739584.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 5.783475648794798,
+        "disk_transfer_seconds": 0.02952436581632653,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250442.25,
+      "idle_ticks": 31562930000000,
+      "total_ticks": 39003449218750,
+      "available_bytes": 6820507648,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 15.9821064336369,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.9988816521023063,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22973075456.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.02728537279324024,
+        "disk_transfer_seconds": 0.002276875,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250443.25,
+      "idle_ticks": 31563078437500,
+      "total_ticks": 39003609218750,
+      "available_bytes": 6825844736,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22973591552.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.0093185282255385,
+        "disk_transfer_seconds": 0.0002168674418604651,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250444.25,
+      "idle_ticks": 31563199062500,
+      "total_ticks": 39003768906250,
+      "available_bytes": 6814691328,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 175.81472644127618,
+        "pages_output_s": 0.0,
+        "page_reads_s": 26.97157735178669,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22997544960.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.021550855046117957,
+        "disk_transfer_seconds": 0.0006343852941176471,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250445.25,
+      "idle_ticks": 31563322656250,
+      "total_ticks": 39003928593750,
+      "available_bytes": 6810337280,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 16.9891099805025,
+        "pages_output_s": 0.0,
+        "page_reads_s": 1.9987188212355882,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22996156416.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.0677045080046486,
+        "disk_transfer_seconds": 0.002053151515151515,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250446.25,
+      "idle_ticks": 31563449843750,
+      "total_ticks": 39004087656250,
+      "available_bytes": 6810169344,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 15.985092302918298,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.9990682689323936,
+        "page_writes_s": 0.0,
+        "committed_bytes": 22994173952.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.010991739062632212,
+        "disk_transfer_seconds": 0.0009168833333333333,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250447.25,
+      "idle_ticks": 31563574687500,
+      "total_ticks": 39004248906250,
+      "available_bytes": 6791110656,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 277.72682789208534,
+        "pages_output_s": 0.0,
+        "page_reads_s": 57.943007258060966,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23022424064.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.032405163867317045,
+        "disk_transfer_seconds": 0.0003907421686746988,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250448.25,
+      "idle_ticks": 31563677031250,
+      "total_ticks": 39004407812500,
+      "available_bytes": 6724014080,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 791.2043648906659,
+        "pages_output_s": 0.0,
+        "page_reads_s": 121.87744004628945,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23075299328.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.3302496111843071,
+        "disk_transfer_seconds": 0.0017219713541666666,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250449.25,
+      "idle_ticks": 31563788593750,
+      "total_ticks": 39004568437500,
+      "available_bytes": 6711336960,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 589.5305568176061,
+        "pages_output_s": 0.0,
+        "page_reads_s": 90.92759435661384,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23078785024.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.1944003470192844,
+        "disk_transfer_seconds": 0.0013604643356643358,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250450.25,
+      "idle_ticks": 31563918750000,
+      "total_ticks": 39004728906250,
+      "available_bytes": 6708146176,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 354.59763806009323,
+        "pages_output_s": 0.0,
+        "page_reads_s": 52.939929062492794,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23074504704.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.015946815780752435,
+        "disk_transfer_seconds": 0.0002956611111111111,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250451.25,
+      "idle_ticks": 31564035156250,
+      "total_ticks": 39004889843750,
+      "available_bytes": 6646321152,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 489.51396158753977,
+        "pages_output_s": 0.0,
+        "page_reads_s": 77.92263062005735,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23248097280.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.04109543744221441,
+        "disk_transfer_seconds": 0.0003808962962962963,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250452.25,
+      "idle_ticks": 31564147500000,
+      "total_ticks": 39005049531250,
+      "available_bytes": 6626709504,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 481.4739896662896,
+        "pages_output_s": 0.0,
+        "page_reads_s": 56.937795458461636,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23284637696.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.023482810116637286,
+        "disk_transfer_seconds": 0.00027982261904761904,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250453.25,
+      "idle_ticks": 31564269218750,
+      "total_ticks": 39005210781250,
+      "available_bytes": 6631849984,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 82.90780651915071,
+        "pages_output_s": 0.0,
+        "page_reads_s": 9.988892351704903,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23267237888.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.02143754001488661,
+        "disk_transfer_seconds": 0.0004379530612244898,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250454.265,
+      "idle_ticks": 31564390000000,
+      "total_ticks": 39005369531250,
+      "available_bytes": 6632574976,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 37.94341498523252,
+        "pages_output_s": 0.0,
+        "page_reads_s": 8.986598285976124,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23227588608.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.014800499248710184,
+        "disk_transfer_seconds": 0.000926275,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250455.265,
+      "idle_ticks": 31564503125000,
+      "total_ticks": 39005529843750,
+      "available_bytes": 6635294720,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 15.980787896790478,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.9987992435494049,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23216283648.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.0648370613211499,
+        "disk_transfer_seconds": 0.00030627783018867923,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250456.265,
+      "idle_ticks": 31564616250000,
+      "total_ticks": 39005690625000,
+      "available_bytes": 6642204672,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23211737088.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.03682519160809769,
+        "disk_transfer_seconds": 0.0021687529411764704,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250457.265,
+      "idle_ticks": 31564725000000,
+      "total_ticks": 39005850781250,
+      "available_bytes": 6647816192,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 0.0,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.0,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23182196736.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.02608814144782357,
+        "disk_transfer_seconds": 0.000816053125,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    },
+    {
+      "monotonic": 250458.265,
+      "idle_ticks": 31564837656250,
+      "total_ticks": 39006012656250,
+      "available_bytes": 6642954240,
+      "total_bytes": 16905474048,
+      "pressure": {
+        "pages_input_s": 3.9949599585163353,
+        "pages_output_s": 0.0,
+        "page_reads_s": 0.9987399896290838,
+        "page_writes_s": 0.0,
+        "committed_bytes": 23194095616.0,
+        "commit_limit": 40527794176.0,
+        "disk_queue": 0.15944541108804197,
+        "disk_transfer_seconds": 0.0066502083333333335,
+        "page_size": 4096,
+        "windows_low_memory": false
+      }
+    }
+  ],
+  "stopped_by_host": false,
+  "guest_result": {
+    "parameters": {
+      "mode": "throughput",
+      "label": "cs-arch4g-throughput-a-w20-r1",
+      "seconds": 15,
+      "count": 4,
+      "weight": 20,
+      "nice": 0,
+      "kind": "probe",
+      "start": 0
+    },
+    "start": 6201.768562811,
+    "kernel": "7.2.11-arch1-1",
+    "background": {
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "identity": {
+          "pid": 7280,
+          "ppid": 1,
+          "comm": "python3.11",
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-throughput-a-w20-r1-background.service",
+          "affinity": [
+            2,
+            3
+          ],
+          "nice": 0,
+          "controls": {
+            "cpu.weight": "20",
+            "cpu.max": "max 100000",
+            "memory.max": "134217728",
+            "memory.swap.max": "0",
+            "pids.max": "32",
+            "memory.current": "12644352",
+            "memory.peak": "12890112",
+            "memory.stat": "anon 12046336\nfile 0\nkernel 167936\nkernel_stack 0\npagetables 114688\nsec_pagetables 0\npercpu 128\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 11939840\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 15896\nslab_unreclaimable 24136\nslab 40032\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 4650\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+            "cpu.stat": "usage_usec 426369\nuser_usec 267870\nsystem_usec 158498\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cgroup.controllers": "cpu memory pids"
+          },
+          "stat": "7280 (python3.11) R 1 7280 7280 0 -1 4194560 4651 0 0 0 27 16 0 0 20 0 1 0 619983 37777408 6110 18446744073709551615 93938630750208 93938641574816 140728414846384 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 93938644111360 93938644211784 93939160752128 140728414850328 140728414850525 140728414850525 140728414851021 0\n"
+        },
+        "workers": [
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 15623,
+              "elapsed": 15.001827102,
+              "utime": 1.073858,
+              "stime": 0.125274,
+              "nvcsw": 1,
+              "nivcsw": 75
+            },
+            "stderr": ""
+          },
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 19863,
+              "elapsed": 15.000850304,
+              "utime": 1.396513,
+              "stime": 0.129098,
+              "nvcsw": 1,
+              "nivcsw": 72
+            },
+            "stderr": ""
+          },
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 15012,
+              "elapsed": 15.001154354,
+              "utime": 1.066697,
+              "stime": 0.068254,
+              "nvcsw": 1,
+              "nivcsw": 82
+            },
+            "stderr": ""
+          },
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 14668,
+              "elapsed": 15.001994787,
+              "utime": 1.075969,
+              "stime": 0.052862,
+              "nvcsw": 1,
+              "nivcsw": 68
+            },
+            "stderr": ""
+          }
+        ],
+        "blocks": 65166,
+        "correct": true
+      }
+    },
+    "foreground": {
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "identity": {
+          "pid": 7279,
+          "ppid": 1,
+          "comm": "python3.11",
+          "cgroup": "/cscommunity20261204.slice/cs-cs-arch4g-throughput-a-w20-r1-foreground.service",
+          "affinity": [
+            2,
+            3
+          ],
+          "nice": 0,
+          "controls": {
+            "cpu.weight": "100",
+            "cpu.max": "max 100000",
+            "memory.max": "134217728",
+            "memory.swap.max": "0",
+            "pids.max": "32",
+            "memory.current": "12374016",
+            "memory.peak": "12623872",
+            "memory.stat": "anon 12050432\nfile 0\nkernel 172032\nkernel_stack 0\npagetables 118784\nsec_pagetables 0\npercpu 128\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nzswap_incomp 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 11964416\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 16744\nslab_unreclaimable 24512\nslab 41256\nhugetlb 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgrefill 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgfault 4649\npgmajfault 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+            "cpu.stat": "usage_usec 427011\nuser_usec 313127\nsystem_usec 113884\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cgroup.controllers": "cpu memory pids"
+          },
+          "stat": "7279 (python3.11) R 1 7279 7279 0 -1 4194560 4650 0 0 0 31 11 0 0 20 0 1 0 619982 37777408 6129 18446744073709551615 93985562284032 93985573108640 140721248924816 0 0 0 0 16781312 2 0 0 0 17 3 0 0 0 0 0 93985575645184 93985575745608 93985678696448 140721248927000 140721248927197 140721248927197 140721248927693 0\n"
+        },
+        "workers": [
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 137071,
+              "elapsed": 15.000033745,
+              "utime": 9.29892,
+              "stime": 0.975553,
+              "nvcsw": 1,
+              "nivcsw": 207
+            },
+            "stderr": ""
+          },
+          {
+            "exit_code": 0,
+            "result": {
+              "blocks": 189266,
+              "elapsed": 15.000015742,
+              "utime": 13.368996,
+              "stime": 0.829839,
+              "nvcsw": 1,
+              "nivcsw": 31
+            },
+            "stderr": ""
+          }
+        ],
+        "blocks": 326337,
+        "correct": true
+      }
+    },
+    "correct": true
+  },
+  "status": "passed",
+  "host_final": {
+    "monotonic": 250459.281,
+    "idle_ticks": 31564952031250,
+    "total_ticks": 39006173750000,
+    "available_bytes": 6654750720,
+    "total_bytes": 16905474048
+  }
+}

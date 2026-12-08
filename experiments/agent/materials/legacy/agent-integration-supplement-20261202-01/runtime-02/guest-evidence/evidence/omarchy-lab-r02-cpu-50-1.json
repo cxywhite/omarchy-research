@@ -1,0 +1,23 @@
+{
+  "command": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "--unit=omarchy-lab-r02-cpu-50-1",
+    "-p",
+    "CPUQuota=50%",
+    "-p",
+    "MemoryMax=128M",
+    "-p",
+    "TasksMax=16",
+    "/usr/bin/python3",
+    "-B",
+    "/var/tmp/omarchy-agent-supplement-20261202-02/cpu-probe.py"
+  ],
+  "cwd": "/var/tmp/omarchy-agent-supplement-20261202-02/cases/os-resource-cow/work",
+  "exit_code": 0,
+  "stdout": "{\"pid\": 69196, \"cgroup\": \"/user.slice/user-1000.slice/user@1000.service/app.slice/omarchy-lab-r02-cpu-50-1.scope\", \"before\": {\"cpu.max\": \"50000 100000\", \"cpu.stat\": \"usage_usec 128374\\nuser_usec 64369\\nsystem_usec 64005\\nnice_usec 0\\ncore_sched.force_idle_usec 0\\nnr_periods 3\\nnr_throttled 2\\nthrottled_usec 68637\\nnr_bursts 0\\nburst_usec 0\", \"memory.max\": \"134217728\", \"memory.current\": \"23285760\", \"pids.max\": \"16\", \"pids.current\": \"1\"}, \"after\": {\"cpu.max\": \"50000 100000\", \"cpu.stat\": \"usage_usec 3696350\\nuser_usec 3571456\\nsystem_usec 124893\\nnice_usec 0\\ncore_sched.force_idle_usec 0\\nnr_periods 84\\nnr_throttled 83\\nthrottled_usec 4304317\\nnr_bursts 0\\nburst_usec 0\", \"memory.max\": \"134217728\", \"memory.current\": \"23236608\", \"pids.max\": \"16\", \"pids.current\": \"1\"}, \"wall_seconds\": 6.000006680995284, \"cpu_seconds\": 3.5657798510000003, \"cpu_ratio\": 0.5942959800852267, \"iterations\": 42382, \"memory_allocation_bytes\": 16777216}",
+  "stderr": "Running as unit: omarchy-lab-r02-cpu-50-1.scope; invocation ID: 0c3a066941c6465bb222c543b38a618c\n",
+  "elapsed_seconds": 8.461,
+  "timed_out": false
+}

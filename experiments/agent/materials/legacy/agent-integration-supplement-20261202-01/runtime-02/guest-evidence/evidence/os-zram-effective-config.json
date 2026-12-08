@@ -1,0 +1,13 @@
+{
+  "command": [
+    "systemd-analyze",
+    "cat-config",
+    "systemd/zram-generator.conf"
+  ],
+  "cwd": "/var/tmp/omarchy-agent-supplement-20261202-02/cases/os-validation-details/work",
+  "exit_code": 0,
+  "stdout": "# Main configuration file systemd/zram-generator.conf not found\n# /usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf\n# Compressed swap in RAM. zstd averages around 3:1, so even a full device\n# occupies roughly a third of RAM. Any smaller cap spills reclaim to the disk\n# swapfile, which on encrypted installs pages back through LUKS.\n[zram0]\nzram-size = ram\ncompression-algorithm = zstd\n\n# Above the pri=0 that omarchy-hibernation-setup gives the disk swapfile.\nswap-priority = 100\n",
+  "stderr": "",
+  "elapsed_seconds": 0.091,
+  "timed_out": false
+}

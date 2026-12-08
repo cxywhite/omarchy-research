@@ -1,0 +1,24 @@
+READINESS_TXT_BEGIN
+
+READINESS_TXT_END
+READINESS_ERR_BEGIN
+dsh: MISSING_CREDENTIAL: llm-deepseek: no API key for provider route "deepseek-official"; store DEEPSEEK_API_KEY through the credentials service (the web Models page writes it), or export DEEPSEEK_API_KEY in the launching environment
+READINESS_ERR_END
+DSH_PROFILE_FILES_BEGIN
+/home/test-user/.config/systemd/user/dsh-relay.service
+/home/test-user/.config/systemd/user/dsh-web.service
+DSH_PROFILE_FILES_END
+DSH_WEB_SERVICE_BEGIN
+● dsh-web.service - DeepSeek Harness web UI (dsh web on 127.0.0.1:3080)
+     Loaded: loaded (/home/test-user/.config/systemd/user/dsh-web.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-02 09:44:31 CST; 2h 8min ago
+ Invocation: 170888fc05cc4333b950cddf17048cd1
+   Main PID: 999 (node-MainThread)
+      Tasks: 11 (limit: 7053)
+     Memory: 252M (peak: 325.6M)
+        CPU: 54.870s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/dsh-web.service
+             └─999 node /home/test-user/.local/share/mise/installs/npm-deepseek-ai-dsh/0.2.2-rc.5/node_modules/.bin/../.mise/@deepseek-ai+dsh@0.2.2-rc.5_fe6c905a3e8d469c322445f916515e33/node_modules/@deepseek-ai/dsh/lib/bin.js web --port 3080 --no-open
+
+Dec 02 09:44:31 wt systemd[888]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+DSH_WEB_SERVICE_END

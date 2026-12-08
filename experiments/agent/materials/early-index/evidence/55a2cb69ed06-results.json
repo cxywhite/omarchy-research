@@ -1,0 +1,651 @@
+{
+  "source_commit": "58a8c6aec092c4dd92fce019d941d0dc63794209",
+  "source_sha256": {
+    "omarchy-agent": "ce29ce6873df97c8277e31ffcdad96d8d4a79b56cf4bdc7adf25394f71e26faf",
+    "omarchy-default-agent": "30752ce509b60b0f822776befa47d866c13195db3a1b2d950a6d9390ea3fc9a5",
+    "omarchy-install-ai-cli": "40ced31c172c9c63ee6ddc3ddcf05f4bdfc3b913f653299da9ca2014a08707e1",
+    "omarchy-agent-crash": "0138f0f42f8a705c60c8f3cb0054c216a5ad6d5196414241098e1da167cae8f8",
+    "omarchy-crash-watch": "c73ba484683e521cde326658f4635ec7e5355ecabd8f3c6fc48caa7b735f272a",
+    "omarchy-agent-resume": "7c0309b62a4f4aaee8fb61b6f0ad893700b8eb70a956713b23e47ea899a9885f"
+  },
+  "scope": "Original launcher and watcher scripts; JSON/log/terminal/clipboard/notification boundaries replaced. Resume tests use only the original cmd_run routing function with fixture state consumption. No real agent, model, credentials, system service, core dump or actual crash was used.",
+  "adapter_diff": [
+    {
+      "file": "omarchy-agent",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "file": "omarchy-default-agent",
+      "added": 2,
+      "removed": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "ON001",
+      "label": "codex check",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "codex",
+        "--check"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON002",
+      "label": "codex prompt",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "codex",
+        "--prompt",
+        "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON003",
+      "label": "codex resume",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "codex",
+        "--session",
+        "fixture-session"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON004",
+      "label": "codex package",
+      "script": "stock/omarchy-install-ai-cli",
+      "input": [
+        "--package",
+        "codex"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "stdout": "openai-codex\n",
+      "stderr": "",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON005",
+      "label": "dsh check",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "dsh",
+        "--check"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON006",
+      "label": "dsh prompt",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "dsh",
+        "--prompt",
+        "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON007",
+      "label": "dsh resume",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "dsh",
+        "--session",
+        "fixture-session"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\ndsh does not support --session or --continue; omit it to open a new session with --prompt.\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON008",
+      "label": "dsh package",
+      "script": "stock/omarchy-install-ai-cli",
+      "input": [
+        "--package",
+        "dsh"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "stdout": "deepseek-dsh\n",
+      "stderr": "",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON009",
+      "label": "cline check",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "cline",
+        "--check"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported default agent: cline\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON010",
+      "label": "cline prompt",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "cline",
+        "--prompt",
+        "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nUnsupported default agent: cline\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON011",
+      "label": "cline resume",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "cline",
+        "--session",
+        "fixture-session"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nUnsupported default agent: cline\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON012",
+      "label": "cline package",
+      "script": "stock/omarchy-install-ai-cli",
+      "input": [
+        "--package",
+        "cline"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Usage: omarchy-install-ai-cli [--check|--package] <agent>\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON013",
+      "label": "aider check",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--check"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unsupported default agent: aider\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON014",
+      "label": "aider prompt",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--prompt",
+        "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nUnsupported default agent: aider\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON015",
+      "label": "aider resume",
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--session",
+        "fixture-session"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nUnsupported default agent: aider\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON016",
+      "label": "aider package",
+      "script": "stock/omarchy-install-ai-cli",
+      "input": [
+        "--package",
+        "aider"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Usage: omarchy-install-ai-cli [--check|--package] <agent>\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON017",
+      "label": "adapted cline prompt",
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "cline",
+        "--prompt",
+        "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON018",
+      "label": "adapted cline resume",
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "cline",
+        "--continue"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\ncline does not support --session or --continue; omit it to open a new session with --prompt.\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON019",
+      "label": "adapted cline name",
+      "script": "adapted/omarchy-default-agent",
+      "input": [
+        "--installed",
+        "cline"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON020",
+      "label": "adapted aider prompt",
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--prompt",
+        "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON021",
+      "label": "adapted aider resume",
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--continue"
+      ],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\naider does not support --session or --continue; omit it to open a new session with --prompt.\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON022",
+      "label": "adapted aider name",
+      "script": "adapted/omarchy-default-agent",
+      "input": [
+        "--installed",
+        "aider"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "ON023",
+      "label": "crash task to codex",
+      "script": "stock/omarchy-agent-crash",
+      "input": [
+        "4242",
+        "demo-app",
+        "/usr/bin/demo-app",
+        "SIGSEGV"
+      ],
+      "environment_overrides": {
+        "FIXTURE_AGENT": "codex",
+        "FIXTURE_LAUNCHER": "/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/stock/omarchy-agent"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON024",
+      "label": "crash task to dsh",
+      "script": "stock/omarchy-agent-crash",
+      "input": [
+        "4242",
+        "demo-app",
+        "/usr/bin/demo-app",
+        "SIGSEGV"
+      ],
+      "environment_overrides": {
+        "FIXTURE_AGENT": "dsh",
+        "FIXTURE_LAUNCHER": "/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/stock/omarchy-agent"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON025",
+      "label": "crash task to cline",
+      "script": "stock/omarchy-agent-crash",
+      "input": [
+        "4242",
+        "demo-app",
+        "/usr/bin/demo-app",
+        "SIGSEGV"
+      ],
+      "environment_overrides": {
+        "FIXTURE_AGENT": "cline",
+        "FIXTURE_LAUNCHER": "/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/adapted/omarchy-agent"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON026",
+      "label": "crash task to aider",
+      "script": "stock/omarchy-agent-crash",
+      "input": [
+        "4242",
+        "demo-app",
+        "/usr/bin/demo-app",
+        "SIGSEGV"
+      ],
+      "environment_overrides": {
+        "FIXTURE_AGENT": "aider",
+        "FIXTURE_LAUNCHER": "/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/adapted/omarchy-agent"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON027",
+      "label": "no default agent keeps task on clipboard",
+      "script": "stock/omarchy-agent-crash",
+      "input": [
+        "4242"
+      ],
+      "environment_overrides": {
+        "FIXTURE_AGENT": ""
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\nC:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "ON028",
+      "label": "non-numeric PID is rejected",
+      "script": "stock/omarchy-agent-crash",
+      "input": [
+        "invalid"
+      ],
+      "environment_overrides": {},
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Not a PID: invalid\nUsage: omarchy agent crash <pid>   (see: coredumpctl list)\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "CW001",
+      "label": "same program within default dedupe window",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW002",
+      "label": "different program names notify independently",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW003",
+      "label": "failed notification does not start dedupe window",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {
+        "FIXTURE_FAIL_FIRST_SEND": "1"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW004",
+      "label": "OOM plus crash at ten seconds and after sixteen seconds",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW005",
+      "label": "OOM window also suppresses unrelated program by time",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW006",
+      "label": "OOM whole-second tolerance and earlier event",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW007",
+      "label": "without a default only OOM is announced",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {
+        "FIXTURE_AGENT": ""
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "CW008",
+      "label": "other user and malformed PID are filtered",
+      "script": "stock/omarchy-crash-watch",
+      "input": [],
+      "environment_overrides": {},
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "LR001",
+      "label": "saved Codex routing restores directory session and account pin",
+      "script": "stock/resume-route-only.sh",
+      "input": [],
+      "environment_overrides": {
+        "FIXTURE_STATE": "{\"agent\": \"codex\", \"session\": \"fixture-session\", \"continue_last\": false, \"dir\": \"/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/work\", \"prompt\": \"登录后读取合成日志\", \"app_id\": \"org.omarchy.agent\", \"account_env_name\": \"CODEX_HOME\", \"account_env_value\": \"/fixture/account-a\"}"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "LR002",
+      "label": "missing saved directory reports error before launch",
+      "script": "stock/resume-route-only.sh",
+      "input": [],
+      "environment_overrides": {
+        "FIXTURE_STATE": "{\"agent\": \"codex\", \"session\": \"fixture-session\", \"continue_last\": false, \"dir\": \"/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/absent-work\", \"prompt\": \"登录后读取合成日志\", \"app_id\": \"org.omarchy.agent\", \"account_env_name\": \"CODEX_HOME\", \"account_env_value\": \"/fixture/account-a\"}"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    },
+    {
+      "id": "LR003",
+      "label": "DSH session request remains rejected by common launcher",
+      "script": "stock/resume-route-only.sh",
+      "input": [],
+      "environment_overrides": {
+        "FIXTURE_STATE": "{\"agent\": \"dsh\", \"session\": \"fixture-session\", \"continue_last\": false, \"dir\": \"/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/work\", \"prompt\": \"登录后读取合成日志\", \"app_id\": \"org.omarchy.agent\", \"account_env_name\": \"\", \"account_env_value\": \"\"}"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": true
+    },
+    {
+      "id": "LR004",
+      "label": "DSH new task can reopen and keeps prompt on clipboard",
+      "script": "stock/resume-route-only.sh",
+      "input": [],
+      "environment_overrides": {
+        "FIXTURE_STATE": "{\"agent\": \"dsh\", \"session\": \"\", \"continue_last\": false, \"dir\": \"/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-01/work\", \"prompt\": \"登录后读取合成日志\", \"app_id\": \"org.omarchy.agent\", \"account_env_name\": \"\", \"account_env_value\": \"\"}"
+      },
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe: can't open file 'D:\\\\d\\\\VMs\\\\Omarchy\\\\deliverables\\\\2026-12-03\\\\tmp\\\\system-agent-workflows\\\\tests\\\\run-01\\\\boundary.py': [Errno 2] No such file or directory\r\n",
+      "events": [],
+      "passed": false
+    }
+  ],
+  "passed": 19,
+  "total": 40,
+  "source_unchanged": true
+}

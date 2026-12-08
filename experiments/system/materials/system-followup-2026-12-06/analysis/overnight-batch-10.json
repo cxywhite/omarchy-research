@@ -1,0 +1,36 @@
+{
+  "sources": {
+    "overnight-clock-interface-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-clock-interface-01.json",
+      "sha256": "70ebd7d287a4e4577bd31c70e1fd8a06721f2fcf059d6d8ae94365f75771932c"
+    },
+    "overnight-clock-consistency-01": {
+      "path": "experiments\\cross-system-lab-2026-12-04\\evidence\\overnight-clock-consistency-01.json",
+      "sha256": "c4a3af7026e16c9abe72769f092434219a5a2a7531f69f990794cb96351e97f8"
+    }
+  },
+  "clock_samples": 1200,
+  "samples_outside": 0,
+  "wait_summary": [
+    {
+      "target_origin": "fast",
+      "n": 10,
+      "min_lateness_ms": 1.092469,
+      "max_lateness_ms": 97.632531,
+      "median_lateness_ms": 10.499065
+    },
+    {
+      "target_origin": "kernel",
+      "n": 10,
+      "min_lateness_ms": 0.454523,
+      "max_lateness_ms": 79.086302,
+      "median_lateness_ms": 3.9404255
+    }
+  ],
+  "max_read_bracket_us": 581.174,
+  "audit": {
+    "path": "validation\\overnight-cross-audit-02.json",
+    "sha256": "639a2de0d2c79588c74c734b142bb35310293476b3ae81960941c3ca98bf3d48"
+  },
+  "finding": "Kernel readings lie within fast before/after bounds for all sampled CPUs/clocks. Building absolute deadlines from kernel readings still leaves late wakeups; no clock source changed."
+}

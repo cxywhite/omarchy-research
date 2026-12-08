@@ -1,0 +1,134 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "OpenInference Authors <oss@arize.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15"
+    ],
+    "description": "# OpenInference Agno Instrumentation\n\n[![pypi](https://badge.fury.io/py/openinference-instrumentation-agno.svg)](https://pypi.org/project/openinference-instrumentation-agno/)\n\nPython auto-instrumentation library for Agno Agents\n\nThe following instrumentation is fully OpenTelemetry-compatible and can be sent to an OpenTelemetry collector for monitoring, such as [Arize Phoenix](https://github.com/Arize-ai/phoenix), [Arize AX](https://arize.com/products/ax?utm_source=docs&utm_medium=web&utm_content=openinference), or [Langfuse](https://langfuse.com).\n\n## Installation\n\n```shell\npip install openinference-instrumentation-agno\n```\n\n## Quickstart\n\nThis quickstart shows you how to instrument your Agno Agent application.\n\nYou've already installed openinference-instrumentation-agno. Next is to install packages for agno,\nPhoenix and `opentelemetry-instrument`, which exports traces to it.\n\n```shell\npip install agno arize-phoenix opentelemetry-sdk opentelemetry-exporter-otlp-proto-grpc opentelemetry-distro\n```\n\nStart the Phoenix app in the background as a collector:\n\n```shell\nphoenix serve\n```\n\nBy default, it listens on `http://localhost:6006`. You can visit the app via a browser at the same address.\n\nThe Phoenix app does not send data over the internet. It only operates locally on your machine.\n\nCreate a simple Agno agent:\n\n```python example.py\nfrom agno.agent import Agent\nfrom agno.models.openai import OpenAIChat\nfrom agno.tools.duckduckgo import DuckDuckGoTools\n\nfrom openinference.instrumentation.agno import AgnoInstrumentor\nfrom opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\nfrom opentelemetry.sdk import trace as trace_sdk\nfrom opentelemetry import trace as trace_api\nfrom opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor\n\nendpoint = \"http://127.0.0.1:6006/v1/traces\"\ntracer_provider = trace_sdk.TracerProvider()\ntracer_provider.add_span_processor(SimpleSpanProcessor(OTLPSpanExporter(endpoint)))\n# Optionally, you can also print the spans to the console.\ntracer_provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))\n\ntrace_api.set_tracer_provider(tracer_provider=tracer_provider)\n\n# Start instrumenting agno\nAgnoInstrumentor().instrument()\n\n\nagent = Agent(\n    model=OpenAIChat(id=\"gpt-4o-mini\"), \n    tools=[DuckDuckGoTools()],\n    markdown=True, \n    debug_mode=True,\n)\n\nagent.print_response(\"What is currently trending on Twitter?\")\n```\n\nFinally, run the example:\n\n```shell\npython example.py\n```\n\nFinally, browse for your trace in Phoenix at `http://localhost:6006`!\n\n## Isolating agno spans from the host context\n\nBy default, agno spans become the current span in OpenTelemetry's global context, so they nest under whatever span the host application has active. Pass `runtime_context` to keep them in a separate context instead:\n\n```python\nfrom opentelemetry.context.contextvars_context import ContextVarsRuntimeContext\n\nAgnoInstrumentor().instrument(\n    tracer_provider=tracer_provider,\n    runtime_context=ContextVarsRuntimeContext(),\n)\n```\n\nAny object with `attach`, `get_current` and `detach`, such as an OpenTelemetry `_RuntimeContext`, works. Agno spans then form their own trace and never replace the host's current span. Code that agno calls, such as a tool, still sees the host's span as current.\n\nOnly agno's own spans use the injected context. Spans from other instrumentors that run inside agno, such as `OpenAIInstrumentor`, still read the global context, so they parent to the host span rather than to the agno span that made the call.\n\n## More Info\n\n* [More info on OpenInference and Phoenix](https://docs.arize.com/phoenix)\n* [More info on OpenInference and Arize AX](https://arize.com/products/ax?utm_source=docs&utm_medium=web&utm_content=openinference)\n* [How to customize spans to track sessions, metadata, etc.](https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation#customizing-spans)\n* [How to account for private information and span payload customization](https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation#tracing-configuration)",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "Apache-2.0",
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "openinference-instrumentation-agno",
+    "package_url": "https://pypi.org/project/openinference-instrumentation-agno/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/openinference-instrumentation-agno/",
+    "project_urls": {
+      "Homepage": "https://github.com/Arize-ai/openinference/tree/main/python/instrumentation/openinference-instrumentation-agno"
+    },
+    "provides_extra": [
+      "instruments",
+      "test"
+    ],
+    "release_url": "https://pypi.org/project/openinference-instrumentation-agno/1.2.6/",
+    "requires_dist": [
+      "openinference-instrumentation>=0.1.83",
+      "openinference-semantic-conventions>=0.1.46",
+      "opentelemetry-api",
+      "opentelemetry-instrumentation",
+      "opentelemetry-semantic-conventions",
+      "typing-extensions",
+      "wrapt",
+      "agno>=2.7.2; extra == \"instruments\"",
+      "agno>=2.7.2; extra == \"test\"",
+      "brotli; extra == \"test\"",
+      "ddgs; extra == \"test\"",
+      "fastapi; extra == \"test\"",
+      "openai; extra == \"test\"",
+      "opentelemetry-sdk; extra == \"test\"",
+      "pytest-asyncio; extra == \"test\"",
+      "pytest-recording; extra == \"test\"",
+      "yfinance; extra == \"test\""
+    ],
+    "requires_python": "<3.16,>=3.10",
+    "summary": "OpenInference Agno Instrumentation",
+    "version": "1.2.6",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 44512573,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "arizeai"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "b786f43fc2a59fc988c52c9b6b464b855a9d9e5547632f7b1d980f02ea2b0b21"
+      },
+      "digests": {
+        "blake2b_256": "00ec8810efbb0e61b8860d3e83d29f55bf74d19ccf6666fb53a9e7083148f9bb",
+        "md5": "4265b139da44a4ae24286b778bf1a1ca",
+        "sha256": "b1fd02fc91fe65bd62d8e149d69fc8ff1a5a6e5121697d726a0a7e45fa678022"
+      },
+      "downloads": -1,
+      "filename": "openinference_instrumentation_agno-1.2.6-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "4265b139da44a4ae24286b778bf1a1ca",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": "<3.16,>=3.10",
+      "size": 34139,
+      "upload_time": "2026-12-03T04:51:49",
+      "upload_time_iso_8601": "2026-12-03T04:51:49.549446Z",
+      "url": "https://files.pythonhosted.org/packages/00/ec/8810efbb0e61b8860d3e83d29f55bf74d19ccf6666fb53a9e7083148f9bb/openinference_instrumentation_agno-1.2.6-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "1718698a4ac5e9cf62e8843b7e18572c2dd8a8e9a345a755762f9f80262213f9",
+        "md5": "3d72851ca07c48bffaeda7f188f626af",
+        "sha256": "3280775f130790e469807a771438232f0ad5912f83fc2735993eb50c979c1293"
+      },
+      "downloads": -1,
+      "filename": "openinference_instrumentation_agno-1.2.6.tar.gz",
+      "has_sig": false,
+      "md5_digest": "3d72851ca07c48bffaeda7f188f626af",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": "<3.16,>=3.10",
+      "size": 28515,
+      "upload_time": "2026-12-03T04:51:50",
+      "upload_time_iso_8601": "2026-12-03T04:51:50.586111Z",
+      "url": "https://files.pythonhosted.org/packages/17/18/698a4ac5e9cf62e8843b7e18572c2dd8a8e9a345a755762f9f80262213f9/openinference_instrumentation_agno-1.2.6.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

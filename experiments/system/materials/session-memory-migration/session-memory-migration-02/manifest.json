@@ -1,0 +1,47 @@
+{
+  "experiment_id": "session-memory-migration-02",
+  "question": "Does the Omarchy session memory migration defer when required package drop-ins are absent, then dispatch reload/restart calls and create a completion marker after isolated package files become available?",
+  "classification": "isolated integration test of source copies of Omarchy migration and migration manager, with /etc/systemd path redirection and Bash test doubles",
+  "source_snapshot": {
+    "migration": "research-basecamp-omarchy-20261130/migrations/1795790700.sh",
+    "migration_manager": "research-basecamp-omarchy-20261130/bin/omarchy-migrate",
+    "user_slice_dropin": "research-basecamp-omarchy-20261130/etc/systemd/system/user.slice.d/10-omarchy-memory.conf",
+    "user_instance_slice_dropin": "research-basecamp-omarchy-20261130/etc/systemd/system/user-.slice.d/10-omarchy-memory.conf",
+    "user_manager_dropin": "research-basecamp-omarchy-20261130/etc/systemd/system/user@.service.d/20-omarchy-memory.conf",
+    "session_slice_dropin": "research-basecamp-omarchy-20261130/etc/systemd/user/session.slice.d/10-omarchy.conf",
+    "oomd_dropin": "research-basecamp-omarchy-20261130/etc/systemd/oomd.conf.d/10-omarchy.conf"
+  },
+  "source_sha256": {
+    "migration": "72630bf880c5c253e8fd9dd46b2af738e71d0b7784fab88609ce539151109234",
+    "migration_manager": "984d83a28bbddbdaec56b3fd4677fe228d3948a1e782bee86abdf9a8f82f1857",
+    "user_slice_dropin": "19356c6d8d5c511383059165ece3e0b0177acf33060860368871afb11ae598d9",
+    "user_instance_slice_dropin": "005502a199f7df3c240581fe13688c67ba425680d4a3a0b90b940cd08a588e58",
+    "user_manager_dropin": "3be3d9caaedcd3d4c1d4fd7bdde14db31f94d2ba12e3cd929f5d7ec1de91913c",
+    "session_slice_dropin": "3f0d769c6ab183dc49d25e5aa51838b4baf0d73eb6006a794478f49c52926c4e",
+    "oomd_dropin": "77bcda7811633bb2bb2eb6ac218af647406e6c1d86657b0c89b6e239cfa6789a"
+  },
+  "command": [
+    "python",
+    "<workspace>\\deliverables\\2026-12-08\\report-closure-audit\\system-experiments\\session-memory-migration-02\\scripts\\run-experiment.py"
+  ],
+  "runtime": {
+    "host_os": "Windows host; Git Bash subprocess",
+    "bash_path": "D:\\App\\Git\\bin\\bash.exe",
+    "real_systemd_used": false,
+    "real_etc_read_or_written": false,
+    "vm_or_kernel_changed": false
+  },
+  "test_cases": [
+    "required system drop-ins absent: manager leaves migration pending and makes no service-manager calls",
+    "package drop-ins copied from source snapshot: migration dispatches daemon reload, oomd try-restart and user daemon reload as needed",
+    "second manager invocation: completion marker skips migration and no systemctl call is added"
+  ],
+  "artifacts": {
+    "result": "evidence/result.json",
+    "boundary_log": "evidence/case-01/evidence/boundary-calls.log",
+    "run_records": "evidence/runs/",
+    "source_copies": "evidence/source/",
+    "test_boundary": "evidence/test-boundary.bash"
+  },
+  "result": "passed; effective values are represented by isolated test doubles, not live systemd readback"
+}

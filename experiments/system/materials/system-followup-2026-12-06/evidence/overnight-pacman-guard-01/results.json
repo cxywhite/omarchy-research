@@ -1,0 +1,149 @@
+{
+  "sources": {
+    "research-basecamp-omarchy-20261130\\bin\\omarchy-update-pacman-guard": "5277118e5fa2941562a5fcd312544234ca382cf9bd25ea5b0e36d3c258117e0a",
+    "research-basecamp-omarchy-20261130\\default\\libalpm\\hooks\\00-omarchy-update-guard.hook": "fdac9b5e9523296ce4afe6b5d179a3a862717eec94c45fce803269b0da1774d9"
+  },
+  "adaptation": "Original guard with supported synthetic OMARCHY_PACMAN_CMDLINE; no pacman invoked, no real transaction hook execution.",
+  "cases": [
+    {
+      "id": "PG01",
+      "command": "pacman -Syu",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    },
+    {
+      "id": "PG02",
+      "command": "pacman -S -y -u",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    },
+    {
+      "id": "PG03",
+      "command": "pacman --sync --sysupgrade",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    },
+    {
+      "id": "PG04",
+      "command": "pacman -Suu",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    },
+    {
+      "id": "PG05",
+      "command": "pacman -S package",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG06",
+      "command": "pacman -Sy",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG07",
+      "command": "pacman -U package.pkg.tar.zst",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG08",
+      "command": "pacman -Qu",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG09",
+      "command": "pacman -Syu --downloadonly",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    },
+    {
+      "id": "PG10",
+      "command": "pacman --sysupgrade",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG11",
+      "command": "pacman -Syu",
+      "internal": 1,
+      "override": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG12",
+      "command": "pacman -Syu",
+      "internal": 0,
+      "override": 1,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "PG13",
+      "command": "pacman -Syu",
+      "internal": 2,
+      "override": 2,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    },
+    {
+      "id": "PG14",
+      "command": "pacman --sync -u --noconfirm",
+      "internal": 0,
+      "override": 0,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "\nWoah partner...\n\nThis looks like a direct pacman system upgrade. Omarchy updates should normally\nrun through:\n\n  omarchy update\n\nThat path handles the update transcript, snapshot, keyrings, package upgrade,\nmigrations, post-update hooks, shell update state, and restart checks together.\n\nIf you really meant to bypass Omarchy for this transaction, rerun pacman with:\n\n  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu\n\n",
+      "expected_exit": 1
+    }
+  ]
+}

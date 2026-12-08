@@ -1,0 +1,48 @@
+{
+  "original_assertion": "watcher_click_args_correct",
+  "original_result": false,
+  "reason": "The original assertion expected raw COREDUMP_COMM for the second event. The installed script intentionally uses the executable basename when available. This was an expectation error in the test, not an observed product defect.",
+  "observed": [
+    [
+      "omarchy-agent-crash",
+      "812340",
+      "fixture-viewer",
+      "/test-fixtures/fixture-viewer",
+      "SIGSEGV"
+    ],
+    [
+      "omarchy-agent-crash",
+      "812345",
+      "fixture-second",
+      "/test-fixtures/fixture-second",
+      "SIGABRT"
+    ]
+  ],
+  "expected_from_installed_source": [
+    [
+      "omarchy-agent-crash",
+      "812340",
+      "fixture-viewer",
+      "/test-fixtures/fixture-viewer",
+      "SIGSEGV"
+    ],
+    [
+      "omarchy-agent-crash",
+      "812345",
+      "fixture-second",
+      "/test-fixtures/fixture-second",
+      "SIGABRT"
+    ]
+  ],
+  "reviewed_match": true,
+  "source_excerpt": [
+    "    name=$comm",
+    "    [[ $exe == /* ]] && name=${exe##*/}",
+    "    announce \"$name\" \"$pid\" \"$exe\" \"$signal\" && last_notified[$name]=$now"
+  ],
+  "original_evidence_preserved": true,
+  "ui_incident": {
+    "description": "The initial VirtualBox framebuffer screenshot was stale and showed a lock screen although the desktop was already unlocked. One input reached an existing terminal and ended with command-not-found. No retry or interruption was sent to that terminal; a new terminal was opened and verified for subsequent work.",
+    "scope_limit": "No full-system or shell-history integrity claim is made. Existing screenshots are retained; credentials are not repeated in this report."
+  }
+}

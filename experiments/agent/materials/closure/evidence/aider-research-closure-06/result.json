@@ -1,0 +1,91 @@
+{
+  "case": "aider-research-closure-06",
+  "classification": "research-adapter-for-unlisted-agent",
+  "source": {
+    "path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/dsh-omarchy-handoff-07/omarchy-agent",
+    "sha256": "8d379aa8589007cf1cc71fe7204bc842bab7cbc94783d0027bc71237d9210522"
+  },
+  "adapter": {
+    "path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/aider-research-closure-06/omarchy-agent-research",
+    "sha256": "3177767a9d6459942f845ac7060900a2dcb4eb848865e4eb706e542ab881c3ee",
+    "patch_lines": 19
+  },
+  "aider_version": "0.86.2",
+  "model": "qwen2.5-0.5b-instruct-q4-k-m",
+  "edit_task": {
+    "relative_path": "path/to/fixture.txt",
+    "instruction": "add one trailing newline to the one-line isolated fixture",
+    "initial_bytes": 24,
+    "initial_sha256": "9d23a7eb672c82394d38bded16718601bf471c35c11f8303224995fdba24681f",
+    "expected_bytes": 25,
+    "expected_sha256": "310c28140591c6d009689910f39b0aedd0ace7252b478860b14f024807a17004",
+    "final_bytes": 25,
+    "final_sha256": "310c28140591c6d009689910f39b0aedd0ace7252b478860b14f024807a17004"
+  },
+  "first": {
+    "returncode": 0,
+    "elapsed_seconds": 20.435,
+    "stdout": "\nAider v0.86.2\nModel: openai/qwen2.5-0.5b-instruct-q4-k-m with whole edit format\nGit repo: none\nRepo-map: disabled\nAdded fixture.txt to the chat.\n\npath/to/fixture.txt\n\n```diff\n@@ -1 +1 @@\n-TRAILING_NEWLINE_FIXTURE+TRAILING_NEWLINE_FIXTURE\n```\n\n\nTokens: 709 sent, 18 received.\nApplied edit to fixture.txt\n",
+    "stderr": ""
+  },
+  "resume": {
+    "returncode": 0,
+    "elapsed_seconds": 25.1,
+    "stdout": "\nAider v0.86.2\nModel: openai/qwen2.5-0.5b-instruct-q4-k-m with ask edit format\nGit repo: none\nRepo-map: disabled\nAdded fixture.txt to the chat.\nRestored previous conversation history.\n\nAIDER_MEMORY_2026_12_08_EDIT_R6\n\nTokens: 248 sent, 18 received.\n",
+    "stderr": ""
+  },
+  "history": {
+    "path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/aider-research-closure-06/work/.aider.chat.history.md",
+    "bytes": 3053,
+    "contains_canary": true
+  },
+  "request_metadata": [
+    {
+      "phase": "first",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 3303,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "client_max_tokens": null,
+      "message_count": 8,
+      "contains_canary": true,
+      "forwarded_max_tokens": 128,
+      "response_status": 200,
+      "response_bytes": 704,
+      "response_body_utf8": "{\"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"path/to/fixture.txt\\n```\\nTRAILING_NEWLINE_FIXTURE\\n```\"}}], \"created\": 1796708585, \"model\": \"qwen2.5-0.5b-instruct-q4-k-m\", \"system_fingerprint\": \"b13043-6606b17dd\", \"object\": \"chat.completion\", \"usage\": {\"completion_tokens\": 18, \"prompt_tokens\": 709, \"total_tokens\": 727, \"prompt_tokens_details\": {\"cached_tokens\": 432}}, \"id\": \"chatcmpl-bXW2LBuwpfabHmGdLmPx5l0ojZVhbvUm\", \"timings\": {\"cache_n\": 432, \"prompt_n\": 277, \"prompt_ms\": 227.9, \"prompt_per_token_ms\": 0.8227436823104693, \"prompt_per_second\": 1215.4453707766565, \"predicted_n\": 18, \"predicted_ms\": 79.54, \"predicted_per_token_ms\": 4.6788235294117655, \"predicted_per_second\": 213.72894141312545}}"
+    },
+    {
+      "phase": "resume",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 1163,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "client_max_tokens": null,
+      "message_count": 6,
+      "contains_canary": true,
+      "forwarded_max_tokens": 128,
+      "response_status": 200,
+      "response_bytes": 680,
+      "response_body_utf8": "{\"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"AIDER_MEMORY_2026_12_08_EDIT_R6\"}}], \"created\": 1796708610, \"model\": \"qwen2.5-0.5b-instruct-q4-k-m\", \"system_fingerprint\": \"b13043-6606b17dd\", \"object\": \"chat.completion\", \"usage\": {\"completion_tokens\": 18, \"prompt_tokens\": 248, \"total_tokens\": 266, \"prompt_tokens_details\": {\"cached_tokens\": 70}}, \"id\": \"chatcmpl-ULLiVebJF8P94qqyCxpH7JxJ9l8JrxC9\", \"timings\": {\"cache_n\": 70, \"prompt_n\": 178, \"prompt_ms\": 255.244, \"prompt_per_token_ms\": 1.4339550561797754, \"prompt_per_second\": 697.3719264703577, \"predicted_n\": 18, \"predicted_ms\": 101.375, \"predicted_per_token_ms\": 5.963235294117647, \"predicted_per_second\": 167.69420468557337}}"
+    }
+  ],
+  "work_files": [
+    ".aider.chat.history.md",
+    ".aider.input.history",
+    "path/to/fixture.txt"
+  ],
+  "checks": {
+    "fixed_source_hash_matches": true,
+    "research_branch_added": true,
+    "aider_version_0862": true,
+    "first_returncode_zero": true,
+    "first_real_model_200": true,
+    "fixture_exactly_edited": true,
+    "history_created": true,
+    "resume_returncode_zero": true,
+    "resume_request_contains_canary": true,
+    "resume_response_contains_canary": true,
+    "source_copy_unchanged": true,
+    "all_checks_pass": true
+  }
+}

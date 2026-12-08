@@ -1,0 +1,105 @@
+[
+  {
+    "agent": "codex",
+    "scenario": "disconnect",
+    "client_rc": 0,
+    "marker_observed": true,
+    "expected_outcome": true,
+    "elapsed_s": 1.062,
+    "requests": [
+      {
+        "action": "external_connect_denied",
+        "host": "api.github.com"
+      },
+      {
+        "action": "external_connect_denied",
+        "host": "chatgpt.com"
+      },
+      {
+        "request": 1,
+        "path": "/v1/responses",
+        "synthetic_auth": true,
+        "stream": true,
+        "model": "gpt-5.6-sol",
+        "tool_count": 0,
+        "status": "connection_closed"
+      },
+      {
+        "request": 2,
+        "path": "/v1/responses",
+        "synthetic_auth": true,
+        "stream": true,
+        "model": "gpt-5.6-sol",
+        "tool_count": 0,
+        "status": 200
+      },
+      {
+        "action": "external_connect_denied",
+        "host": "ab.chatgpt.com"
+      }
+    ],
+    "error": null
+  },
+  {
+    "agent": "opencode",
+    "scenario": "disconnect",
+    "client_rc": 0,
+    "marker_observed": true,
+    "expected_outcome": true,
+    "elapsed_s": 7.766,
+    "requests": [
+      {
+        "action": "external_connect_denied",
+        "host": "registry.npmjs.org"
+      },
+      {
+        "request": 1,
+        "path": "/v1/chat/completions",
+        "synthetic_auth": true,
+        "stream": true,
+        "model": "fixture-model",
+        "tool_count": 0,
+        "status": "connection_closed"
+      },
+      {
+        "request": 2,
+        "path": "/v1/chat/completions",
+        "synthetic_auth": true,
+        "stream": true,
+        "model": "fixture-model",
+        "tool_count": 0,
+        "status": 200
+      }
+    ],
+    "error": null
+  },
+  {
+    "agent": "claude",
+    "scenario": "disconnect",
+    "client_rc": 0,
+    "marker_observed": true,
+    "expected_outcome": true,
+    "elapsed_s": 2.078,
+    "requests": [
+      {
+        "request": 1,
+        "path": "/v1/messages?beta=true",
+        "synthetic_auth": true,
+        "stream": true,
+        "model": "claude-sonnet-4-5",
+        "tool_count": 0,
+        "status": "connection_closed"
+      },
+      {
+        "request": 2,
+        "path": "/v1/messages?beta=true",
+        "synthetic_auth": true,
+        "stream": true,
+        "model": "claude-sonnet-4-5",
+        "tool_count": 0,
+        "status": 200
+      }
+    ],
+    "error": null
+  }
+]

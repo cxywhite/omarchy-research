@@ -1,0 +1,17 @@
+--- stock/omarchy-agent
++++ adapted/omarchy-agent
+@@ -160,6 +160,14 @@
+ # with its own spelling of "don't stop to ask". Pi and Ori have none to skip.
+ resume_supported=false
+ case "$agent" in
++cline)
++  command=(cline --plan)
++  if [[ -n ${prompt:-} ]]; then command+=(-- "$prompt"); else command+=(--tui); fi
++  ;;
++aider)
++  command=(aider)
++  [[ -n ${prompt:-} ]] && command+=("--message=$prompt")
++  ;;
+ opencode)
+   resume_supported=true
+   command=(opencode --auto)

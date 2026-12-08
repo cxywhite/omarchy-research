@@ -1,0 +1,32 @@
+{
+  "id": "ON025",
+  "label": "crash task to cline",
+  "script": "stock/omarchy-agent-crash",
+  "input": [
+    "4242",
+    "demo-app",
+    "/usr/bin/demo-app",
+    "SIGSEGV"
+  ],
+  "environment_overrides": {
+    "FIXTURE_AGENT": "cline",
+    "FIXTURE_LAUNCHER": "/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-02/adapted/omarchy-agent"
+  },
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "events": [
+    {
+      "kind": "launch",
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "cline",
+        "--plan",
+        "--",
+        "A process crashed on this Omarchy machine and I want to know why.\n\nWhat systemd-coredump recorded:\n  process:  demo-app\n  PID:      4242\n  binary:   /usr/bin/demo-app\n  signal:   SIGSEGV\n  time:     Thu 2026-12-03 14:00:00 CST\n\nUse the omarchy-diagnose-crash skill: it covers how to investigate, what to report, and\nwhen a crash is worth reporting upstream to Omarchy. If your harness has no skill\nmechanism, read the skill files directly and follow them instead:\n\n  /d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-02/stock/default/agents/skills/omarchy-diagnose-crash/SKILL.md"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work"
+    }
+  ],
+  "passed": true
+}

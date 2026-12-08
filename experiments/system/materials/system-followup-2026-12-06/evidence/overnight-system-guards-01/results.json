@@ -1,0 +1,171 @@
+{
+  "sources": {
+    "research-basecamp-omarchy-20261130\\bin\\omarchy-update-requires-free-space": "a1ad970535a3430bb7c9ed8e0713396a46bad94af14d67f75f16d009733d259d",
+    "research-basecamp-omarchy-20261130\\bin\\omarchy-apply-high-memory": "77b5ef00cc0533d99b0aee4d9f1a2cef3e061132d2b73cfe9e92a93196fda7ae"
+  },
+  "adaptation": "Free-space original sourced with verified df recording stub; high-memory prefix stops before mkdir and emits arithmetic only.",
+  "space_cases": [
+    {
+      "id": "DS01-below",
+      "available_field": "10737418239",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 1,
+      "stdout": "update.needsFreeSpace 10\n",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 1
+    },
+    {
+      "id": "DS02-equal",
+      "available_field": "10737418240",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS03-above",
+      "available_field": "10737418241",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS04-empty",
+      "available_field": "",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS05-malformed",
+      "available_field": "unknown",
+      "df_exit": 0,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS06-df-failed",
+      "available_field": "",
+      "df_exit": 1,
+      "force": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS07-force-low",
+      "available_field": "1",
+      "df_exit": 0,
+      "force": 1,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "df_called": false,
+      "expected_exit": 0
+    },
+    {
+      "id": "DS08-df-failed-numeric",
+      "available_field": "1",
+      "df_exit": 1,
+      "force": 0,
+      "exit_code": 1,
+      "stdout": "update.needsFreeSpace 10\n",
+      "stderr": "",
+      "df_called": true,
+      "expected_exit": 1
+    }
+  ],
+  "memory_cases": [
+    {
+      "id": "HM01-below",
+      "total_kib": 58720255,
+      "expected_max_mib": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM02-at",
+      "total_kib": 58720256,
+      "expected_max_mib": 46080,
+      "stdout": "MemoryMax=46080M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM03-submib",
+      "total_kib": 58721279,
+      "expected_max_mib": 46080,
+      "stdout": "MemoryMax=46080M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM04-nextmib",
+      "total_kib": 58721280,
+      "expected_max_mib": 46081,
+      "stdout": "MemoryMax=46081M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM05-64g",
+      "total_kib": 67108864,
+      "expected_max_mib": 54272,
+      "stdout": "MemoryMax=54272M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM06-128g",
+      "total_kib": 134217728,
+      "expected_max_mib": 119808,
+      "stdout": "MemoryMax=119808M\n",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM07-invalid",
+      "total_kib": "unknown",
+      "expected_max_mib": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    },
+    {
+      "id": "HM08-missing",
+      "total_kib": null,
+      "expected_max_mib": null,
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "runtime_directory_created": false
+    }
+  ]
+}

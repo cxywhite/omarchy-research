@@ -1,0 +1,10 @@
+{"test": "migration-before-recovery", "actual": {"rc": 0, "stdout": "\u001b[32m\nupdate.migration\u001b[0m", "stderr": ""}, "setting_present": true, "marker_present": true, "passed": true}
+{"test": "migration-after-real-snapshot-copy", "case": "retained-personal-state", "pending": {"rc": 1, "stdout": "", "stderr": ""}, "actual": {"rc": 0, "stdout": "", "stderr": ""}, "setting_present": false, "marker_present": true, "passed": true}
+{"test": "migration-after-real-snapshot-copy", "case": "independent-fresh-state", "pending": {"rc": 0, "stdout": "01-setting.sh", "stderr": ""}, "actual": {"rc": 0, "stdout": "\u001b[32m\nupdate.migration\u001b[0m", "stderr": ""}, "setting_present": true, "marker_present": true, "passed": true}
+{"test": "migration-failure-queue", "migration_rc": 75, "actual": {"rc": 0, "stdout": "\u001b[32m\nupdate.migration\u001b[0m\nupdate.migrationDeferred", "stderr": ""}, "pending_after": {"rc": 0, "stdout": "01-dependent.sh\n02-following.sh", "stderr": ""}, "completed_markers": 0, "later_migration_ran": false, "passed": true}
+{"test": "migration-failure-queue", "migration_rc": 42, "actual": {"rc": 42, "stdout": "\u001b[32m\nupdate.migration\u001b[0m", "stderr": ""}, "pending_after": {"rc": 0, "stdout": "01-dependent.sh\n02-following.sh", "stderr": ""}, "completed_markers": 0, "later_migration_ran": false, "passed": true}
+{"test": "original-fixtures-preserved", "live_setting_present": true, "saved_setting_absent": true, "shared_marker_present": true, "original_script_sha256": "3dae259261ccbd1d213c79063f0599fefec85772473b0b12dc2de9914c857f9e"}
+{"migration_tests": 5, "passed": 5, "all_passed": true}
+MIGRATION_SUITE_COMPLETE
+
+GUEST_JOB_COMPLETE

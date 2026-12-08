@@ -1,0 +1,58 @@
+LOG_FILE_BEGIN
+exists=yes size=2722 modified=2026-12-02 09:45:18.107008519 +0800
+first_line_is_url=no length=81
+LOG_FILE_END
+UNIT_BEGIN
+# /home/test-user/.config/systemd/user/dsh-web.service
+[Unit]
+Description=DeepSeek Harness web UI (dsh web on 127.0.0.1:3080)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=PATH=%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/share/mise/shims/dsh web --port 3080 --no-open
+Restart=always
+RestartSec=5
+StandardOutput=file:%h/dsh-web.log
+StandardError=file:%h/dsh-web.log
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target
+UNIT_END
+BROWSER_TOOLS_BEGIN
+xdg-open=/usr/bin/xdg-open
+uwsm-app=/usr/bin/uwsm-app
+chromium=/usr/bin/chromium
+google-chrome-stable=missing
+firefox=missing
+omarchy-launch-browser=/usr/share/omarchy/bin/omarchy-launch-browser
+BROWSER_TOOLS_END
+JOURNAL_BEGIN
+Nov 29 13:54:12 wt systemd[933]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+Nov 29 14:00:50 wt systemd[933]: Stopping DeepSeek Harness web UI (dsh web on 127.0.0.1:3080)...
+Nov 29 14:00:52 wt systemd[933]: Stopped DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+Nov 29 14:00:52 wt systemd[933]: dsh-web.service: Consumed 19.457s CPU time over 6min 40.055s wall clock time, 220.6M memory peak.
+-- Boot 977a0b475c8f47dea4aafbbb4607299f --
+Nov 29 14:04:43 wt systemd[893]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+Nov 29 14:10:17 wt systemd[893]: Stopping DeepSeek Harness web UI (dsh web on 127.0.0.1:3080)...
+Nov 29 14:10:18 wt systemd[893]: Stopped DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+Nov 29 14:10:18 wt systemd[893]: dsh-web.service: Consumed 31.355s CPU time over 5min 35.019s wall clock time, 281M memory peak.
+-- Boot d2ff15557bb54262b5884560becf2e83 --
+Nov 29 14:14:12 wt systemd[872]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+Nov 29 18:09:23 wt systemd[872]: Stopping DeepSeek Harness web UI (dsh web on 127.0.0.1:3080)...
+Nov 29 18:09:24 wt systemd[872]: Stopped DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+Nov 29 18:09:24 wt systemd[872]: dsh-web.service: Consumed 5min 15.016s CPU time over 3h 55min 11.571s wall clock time, 234.7M memory peak.
+-- Boot de70863a06054e14b29b17e0c83be69d --
+Nov 30 09:43:37 wt systemd[1579]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+-- Boot 081b145bbd2641adad9134d394b9ac06 --
+Nov 30 11:20:06 wt systemd[895]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+-- Boot 62fa1667dc74419e9563b06059b35dfb --
+Dec 02 09:44:31 wt systemd[888]: Started DeepSeek Harness web UI (dsh web on 127.0.0.1:3080).
+JOURNAL_END
+DISPLAY_BEGIN
+DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000
+DISPLAY_END

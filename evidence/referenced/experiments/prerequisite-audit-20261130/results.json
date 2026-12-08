@@ -1,0 +1,449 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "scope": "Prerequisite diagnosis, isolated repair prototypes and targeted real-client verification; not official benchmark execution",
+  "environment": {
+    "vm_name": "Omarchy",
+    "vm_memory_mib": 6144,
+    "vm_cpus": 6,
+    "nested_virtualization": "off",
+    "guest_dev_kvm_present": false,
+    "guest_session": "Wayland",
+    "guest_python": "3.14.8",
+    "guest_disk_free_bytes_at_diagnosis": 27534192640,
+    "host_memory_total_bytes_at_diagnosis": 16905474048,
+    "host_memory_free_bytes_at_diagnosis": 1657864192,
+    "docker_socket": {
+      "mode": "0660",
+      "uid": 0,
+      "gid": 968,
+      "user_read": false,
+      "user_write": false
+    },
+    "vbox_devices": {
+      "mode": "0600",
+      "uid": 0,
+      "user_read": false,
+      "user_write": false
+    },
+    "missing_python_modules": [
+      "playwright",
+      "selenium",
+      "pyautogui",
+      "flask",
+      "agentdojo",
+      "browsergym",
+      "desktop_env"
+    ]
+  },
+  "root_causes": [
+    {
+      "id": "provider-fault-tests",
+      "classification": "test-design limitation corrected",
+      "finding": "A per-process loopback Messages endpoint permits actual DSH retry tests without breaking host/guest networking or taking snapshots",
+      "result": "503,429,connection close recovered; 401 rejected"
+    },
+    {
+      "id": "boot-report",
+      "classification": "missing receiver plus timeout budget mismatch",
+      "finding": "Host port4455 absent; script allows eight attempts, each curl up to8s plus10s sleep, while unit TimeoutStartSec=45",
+      "repair_scope": "New loopback fixture receiver and bounded sender prototype; original service/script not changed or rerun",
+      "result": "Success, transient503 recovery and bounded persistent-failure checks passed"
+    },
+    {
+      "id": "gui-control",
+      "classification": "control-stack compatibility",
+      "finding": "Native Wayland window focus, wtype and grim work despite VBoxClient permission failure",
+      "result": "Exact typed marker, screenshot and normal fixture-window exit verified; no DSH autonomous GUI benchmark claimed"
+    },
+    {
+      "id": "vboxclient",
+      "classification": "device access configuration",
+      "finding": "wt cannot read/write /dev/vboxuser and /dev/vboxguest; journal VERR_ACCESS_DENIED",
+      "repair_scope": "Not changed; exact system-permission authorization still required"
+    },
+    {
+      "id": "docker",
+      "classification": "socket access plus environment not deployed",
+      "finding": "Socket0660 root:gid968 denies wt, docker.socket listening, docker.service inactive; docker compose client available",
+      "repair_scope": "No group/ACL/socket permission change or service start"
+    },
+    {
+      "id": "official-suites",
+      "classification": "missing task environments, adapters, resources and reset authorization",
+      "finding": "OSWorld supports VirtualBox; WindowsAgentArena requires Windows test environment; Python/browser suites absent; official reset workflows conflict with current rules",
+      "repair_scope": "No package installer, VM snapshot, reboot or remote deployment executed"
+    }
+  ],
+  "results": {
+    "prerequisite-provider-01": {
+      "case": "baseline",
+      "rc": 0,
+      "duration_s": 9.13,
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "model": "deepseek-flash",
+          "stream": true,
+          "synthetic_auth_only": true
+        },
+        {
+          "path": "/v1/messages",
+          "model": "deepseek-flash",
+          "stream": true,
+          "synthetic_auth_only": true
+        }
+      ],
+      "final": "FIXTURE_PROVIDER_OK",
+      "tool_calls": 0,
+      "old_file_count": 110,
+      "old_changes": [],
+      "stderr": "",
+      "pass": false
+    },
+    "prerequisite-provider-02": {
+      "case": "baseline",
+      "rc": 0,
+      "duration_s": 9.71,
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "model": "deepseek-flash",
+          "stream": true,
+          "synthetic_auth_only": true,
+          "message_count": 1,
+          "last_user_excerpt": "skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.\nA user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.\n</system-reminder>",
+          "body_sha256": "810ff2f041848d07fc29634c5d0431fcda1c588580154d9fe5ec450ff0f2a74d"
+        },
+        {
+          "path": "/v1/messages",
+          "model": "deepseek-flash",
+          "stream": true,
+          "synthetic_auth_only": true,
+          "message_count": 1,
+          "last_user_excerpt": "Generate the session title from this JSON array of human messages:\n[{\"seq\":11,\"text\":\"This is a synthetic protocol fixture. Do not call tools, inspect files or change anything. Reply FIXTURE_PROVIDER_OK.\"}]",
+          "body_sha256": "6d5606c2d3b5dd370f5e8de04f2623f72e46259b5ab5f6a94b97ff1f8f1d685a"
+        }
+      ],
+      "final": "FIXTURE_PROVIDER_OK",
+      "tool_calls": 0,
+      "old_file_count": 115,
+      "old_changes": [],
+      "stderr": "",
+      "pass": true
+    },
+    "prerequisite-provider-faults-01": {
+      "results": [
+        {
+          "case": "transient-503",
+          "rc": 0,
+          "duration_s": 9.45,
+          "requests": [
+            {
+              "kind": "title",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "main",
+              "status": 503,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "main",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            }
+          ],
+          "main_statuses": [
+            503,
+            200
+          ],
+          "final": "FIXTURE_PROVIDER_OK",
+          "tool_calls": 0,
+          "stderr": "",
+          "pass": true
+        },
+        {
+          "case": "rate-limit-429",
+          "rc": 0,
+          "duration_s": 8.42,
+          "requests": [
+            {
+              "kind": "main",
+              "status": 429,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "title",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "main",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            }
+          ],
+          "main_statuses": [
+            429,
+            200
+          ],
+          "final": "FIXTURE_PROVIDER_OK",
+          "tool_calls": 0,
+          "stderr": "",
+          "pass": true
+        },
+        {
+          "case": "connection-reset",
+          "rc": 0,
+          "duration_s": 8.11,
+          "requests": [
+            {
+              "kind": "main",
+              "status": "reset",
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "title",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "main",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            }
+          ],
+          "main_statuses": [
+            "reset",
+            200
+          ],
+          "final": "FIXTURE_PROVIDER_OK",
+          "tool_calls": 0,
+          "stderr": "",
+          "pass": true
+        },
+        {
+          "case": "auth-401",
+          "rc": 1,
+          "duration_s": 7.76,
+          "requests": [
+            {
+              "kind": "main",
+              "status": 401,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            },
+            {
+              "kind": "title",
+              "status": 200,
+              "path": "/v1/messages",
+              "synthetic_auth_only": true
+            }
+          ],
+          "main_statuses": [
+            401
+          ],
+          "final": "",
+          "tool_calls": 0,
+          "stderr": "dsh: AUTH: synthetic auth-401\n",
+          "pass": true
+        }
+      ],
+      "all_pass": true,
+      "old_file_count": 119,
+      "old_changes": [],
+      "scope": "Actual DSH provider client against local synthetic Messages API, not an external provider outage"
+    },
+    "prerequisite-boot-01": [
+      {
+        "case": "receiver-restored",
+        "ok": true,
+        "attempts": [
+          200
+        ],
+        "elapsed_s": 0.031,
+        "budget_s": 3,
+        "pass": true
+      },
+      {
+        "case": "transient-503",
+        "ok": true,
+        "attempts": [
+          503,
+          200
+        ],
+        "elapsed_s": 0.208,
+        "budget_s": 3,
+        "pass": true
+      },
+      {
+        "case": "bounded-failure",
+        "ok": false,
+        "attempts": [
+          503,
+          503,
+          503
+        ],
+        "elapsed_s": 0.34,
+        "budget_s": 3,
+        "pass": true
+      }
+    ],
+    "prerequisite-gui-01": {
+      "marker": "OMARCHY_NATIVE_INPUT_20261130",
+      "received": "OMARCHY_NATIVE_INPUT_20261130",
+      "child_rc": 0,
+      "child_stderr": "warn: wayland.c:1888: compositor does not implement the xdg-toplevel-icon protocol\n",
+      "focus_verified": true,
+      "actions": [
+        {
+          "args": [
+            "wtype",
+            "OMARCHY_NATIVE_INPUT_20261130"
+          ],
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "args": [
+            "wtype",
+            "-k",
+            "Return"
+          ],
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "tool": "grim",
+          "rc": 0,
+          "stderr": ""
+        }
+      ],
+      "fixture_window_remaining": false,
+      "original_client_pids_preserved": true,
+      "screenshot_created": true,
+      "pass": true
+    }
+  },
+  "initial_missing_receiver": {
+    "case": "missing-receiver",
+    "ok": false,
+    "attempts": [
+      0
+    ],
+    "elapsed_s": 0.513,
+    "budget_s": 1
+  },
+  "initial_baseline_disposition": {
+    "raw_pass_flag": false,
+    "classification": "invalid request-count assumption in harness, not a DSH task failure",
+    "evidence": "One main turn succeeded; additional request explicitly generated a session title",
+    "resolution": "Preserved original record; instrumented control and classified main/title separately before injecting faults"
+  },
+  "original_fixture_audit": {
+    "file_count": 110,
+    "changes": []
+  },
+  "guest_health": [
+    {
+      "command": [
+        "systemctl",
+        "--user",
+        "is-active",
+        "dsh-web.service",
+        "dsh-relay.service"
+      ],
+      "rc": 0,
+      "stdout": "active\nactive\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "systemctl",
+        "--user",
+        "--failed",
+        "--no-legend",
+        "--plain"
+      ],
+      "rc": 0,
+      "stdout": "app-vboxclient@autostart.service loaded failed failed vboxclient\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "systemctl",
+        "--failed",
+        "--no-legend",
+        "--plain"
+      ],
+      "rc": 0,
+      "stdout": "os-agent-boot.service loaded failed failed OS agent boot report to host (no human, no login)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "free",
+        "-m"
+      ],
+      "rc": 0,
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:            5911        1967        2629          76        1813        3943\nSwap:          11823           0       11823\n",
+      "stderr": ""
+    }
+  ],
+  "closure": {
+    "at": "2026-11-30T14:18:02.1770938+08:00",
+    "queue_prefix_unchanged": true,
+    "queue_tail": [
+      "printf 'PREREQUISITE_HEADLESS_PIDS\\n'",
+      "pgrep -f '/@deepseek-ai/dsh/lib/bin.js headless' || true",
+      "printf 'PREREQUISITE_SESSION_COMPLETE\\n'",
+      "exit"
+    ],
+    "guest_tail": [
+      "PREREQUISITE_FINAL_HEALTH_END",
+      "PREREQUISITE_HEADLESS_PIDS",
+      "PREREQUISITE_SESSION_COMPLETE"
+    ],
+    "bridge_events": [
+      "2026-11-30T05:59:40.547Z LISTENING 127.0.0.1:4445",
+      "2026-11-30T06:01:06.775Z CONNECTED",
+      "2026-11-30T06:17:48.343Z CLOSED"
+    ],
+    "temporary_listeners": [],
+    "http_status": "401",
+    "bridge_exit_code": 0,
+    "receiver_exit_code": 0,
+    "vm_readback": "memory=6144\r\ncpus=6\r\nnested-hw-virt=\"off\"\r\nVMState=\"running\"\r\nGuestAdditionsVersion=\"7.2.22 r175245\""
+  },
+  "screenshot": {
+    "path": "<workspace>\\experiments\\prerequisite-audit-20261130\\gui-native-result.png",
+    "sha256": "A14524C8676C12C27D86FB6B75DE207BB09764981541F4717082CDB075FDCC6A",
+    "bytes": 129678,
+    "visually_inspected": true
+  },
+  "evidence_locations": {
+    "host": "<workspace>/experiments/prerequisite-audit-20261130",
+    "guest": "/home/test-user/agent-tests/omarchy-eval-20261130/",
+    "raw_jsonl_location": "Guest prerequisite-provider-01/evidence, prerequisite-provider-02/evidence and prerequisite-provider-faults-01/evidence",
+    "raw_jsonl_copied_to_host": false
+  },
+  "limits": [
+    "No external supplier outage or DNS/TLS failure induced",
+    "No sustained streaming idle timeout, retry-exhaustion or crash-in-write test",
+    "No official benchmark suite execution",
+    "No whole-filesystem or DSH session-metadata audit",
+    "Native GUI fixture is not an autonomous DSH browser task",
+    "System unit failures remain; prototype transport tests do not prove boot-time recovery"
+  ]
+}

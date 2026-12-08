@@ -1,0 +1,258 @@
+{
+  "sources": {
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\0302-btrfs-zstd-decompress-direct-to-page.patch": "d8e64b9da3beab7c33832c019da50d0977b39dc32ec1f649a7c3bc93a2fdb9a5",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\8211-xe-shrinker-skip-active-vm.patch": "aca937a2c48d862d7308c8c7eddd26b3edafe331be330d22c29e4b2ba316c211",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\8214-xe-shrinker-protect-only-small-active-vms.patch": "d29c2750eac7bf8cead6deeca756925b15b27754446f13f80a760c17b8125d4e",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\8225-xe-shrinker-active-vm-ram-divisor.patch": "c0aa69a5cb6e65f6e0cd46226d295ea423adbfc2925003286da876da127f9779",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\8230-mm-swap-in-lru-drain-for-synchronous-swap.patch": "e810b44bc3728b48e3b29c8c7705a87e66215b21c4a465216e94951bb69aab1d",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\derived-kernel\\kernel\\sched\\fair.c": "6b5487a280dfd46c7046ed436df74e499df32a2d99ecec5c9ddb27f8d2739f05"
+  },
+  "adaptation": "Original function/branch text; mocked kernel containers, memory mapping and clock. Scheduler helpers supply equal-weight virtual time. Function boundaries only.",
+  "executable_sha256": "b908762375faefe118a14f7a3a32507b5c3e5ececf5d6e9bf036d73f8c1ecb2b",
+  "exit_code": 0,
+  "stderr": "",
+  "cases": [
+    {
+      "case": "BT01-prefix",
+      "writable_or_skip_bytes": 4096,
+      "page_offset": -1
+    },
+    {
+      "case": "BT02-full-page",
+      "writable_or_skip_bytes": 4096,
+      "page_offset": 0
+    },
+    {
+      "case": "BT03-last-byte",
+      "writable_or_skip_bytes": 1,
+      "page_offset": 4095
+    },
+    {
+      "case": "BT04-subpage",
+      "writable_or_skip_bytes": 1024,
+      "page_offset": 512
+    },
+    {
+      "case": "BT05-gap",
+      "writable_or_skip_bytes": 4096,
+      "page_offset": -1
+    },
+    {
+      "case": "BT06-underflow-prefix",
+      "writable_or_skip_bytes": 4096,
+      "page_offset": -1
+    },
+    {
+      "case": "BT07-underflow-page",
+      "writable_or_skip_bytes": 4096,
+      "page_offset": 0
+    },
+    {
+      "case": "SW00",
+      "synchronous": 0,
+      "write": 0,
+      "ksm": 0,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW01",
+      "synchronous": 1,
+      "write": 0,
+      "ksm": 0,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW02",
+      "synchronous": 0,
+      "write": 1,
+      "ksm": 0,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW03",
+      "synchronous": 1,
+      "write": 1,
+      "ksm": 0,
+      "on_lru": 0,
+      "drain_calls": 1
+    },
+    {
+      "case": "SW04",
+      "synchronous": 0,
+      "write": 0,
+      "ksm": 1,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW05",
+      "synchronous": 1,
+      "write": 0,
+      "ksm": 1,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW06",
+      "synchronous": 0,
+      "write": 1,
+      "ksm": 1,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW07",
+      "synchronous": 1,
+      "write": 1,
+      "ksm": 1,
+      "on_lru": 0,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW08",
+      "synchronous": 0,
+      "write": 0,
+      "ksm": 0,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW09",
+      "synchronous": 1,
+      "write": 0,
+      "ksm": 0,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW10",
+      "synchronous": 0,
+      "write": 1,
+      "ksm": 0,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW11",
+      "synchronous": 1,
+      "write": 1,
+      "ksm": 0,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW12",
+      "synchronous": 0,
+      "write": 0,
+      "ksm": 1,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW13",
+      "synchronous": 1,
+      "write": 0,
+      "ksm": 1,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW14",
+      "synchronous": 0,
+      "write": 1,
+      "ksm": 1,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "SW15",
+      "synchronous": 1,
+      "write": 1,
+      "ksm": 1,
+      "on_lru": 1,
+      "drain_calls": 0
+    },
+    {
+      "case": "XE01-auto-boundary",
+      "divisor": -1,
+      "pages": 200,
+      "protected": 1
+    },
+    {
+      "case": "XE02-auto-too-large",
+      "divisor": -1,
+      "pages": 201,
+      "protected": 0
+    },
+    {
+      "case": "XE03-old-eighth",
+      "divisor": 8,
+      "pages": 200,
+      "protected": 0
+    },
+    {
+      "case": "XE04-no-size-limit",
+      "divisor": 0,
+      "pages": 999,
+      "protected": 1
+    },
+    {
+      "case": "XE05-window-exact",
+      "divisor": -1,
+      "pages": 100,
+      "protected": 0
+    },
+    {
+      "case": "XE06-window-inside",
+      "divisor": -1,
+      "pages": 100,
+      "protected": 1
+    },
+    {
+      "case": "XE07-never-submitted",
+      "divisor": -1,
+      "pages": 100,
+      "protected": 0
+    },
+    {
+      "case": "XE08-fault-mode",
+      "divisor": -1,
+      "pages": 100,
+      "protected": 0
+    },
+    {
+      "case": "XE09-disabled",
+      "divisor": -1,
+      "pages": 100,
+      "protected": 0
+    },
+    {
+      "case": "SC00",
+      "positive_lag": 0,
+      "wakeup": 1
+    },
+    {
+      "case": "SC01",
+      "positive_lag": 1000,
+      "wakeup": 1
+    },
+    {
+      "case": "SC02",
+      "positive_lag": 0,
+      "wakeup": 0
+    },
+    {
+      "case": "SC03",
+      "positive_lag": 0,
+      "wakeup": 1
+    },
+    {
+      "case": "SC04",
+      "positive_lag": 0,
+      "wakeup": 1
+    }
+  ]
+}

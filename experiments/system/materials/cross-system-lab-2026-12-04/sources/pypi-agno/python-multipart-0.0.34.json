@@ -1,0 +1,118 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Andrew Dunham <andrew@du.nham.ca>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Environment :: Web Environment",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3 :: Only",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15",
+      "Topic :: Software Development :: Libraries :: Python Modules"
+    ],
+    "description": "# Python-Multipart\n\n[![CI](https://github.com/Kludex/python-multipart/actions/workflows/main.yml/badge.svg)](https://github.com/Kludex/python-multipart/actions/workflows/main.yml)\n[![PyPI](https://img.shields.io/pypi/v/python-multipart.svg)](https://pypi.org/project/python-multipart)\n[![Python versions](https://img.shields.io/pypi/pyversions/python-multipart.svg)](https://pypi.org/project/python-multipart)\n[![Discord](https://img.shields.io/discord/1051468649518616576?logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/RxKUF5JuHs)\n\nPython-Multipart reads the data that a web browser sends when someone submits a form or uploads a file.\n\n```console\npip install python-multipart\n```\n\nIt powers file uploads in [Starlette](https://starlette.dev) and [FastAPI](https://fastapi.tiangolo.com).\n\n## What problem does it solve?\n\n### A form sends data\n\nWhen you fill in a form on a website and click \"Submit\", your browser sends the data to a server.\nThe server is a program, maybe written in Python, that has to read that data and make sense of it.\n\n### Files need a special format\n\nA form with only text, like a username, is sent as one short line: `username=alice`.\n\nA form with a file is different. A file can contain anything, even text that looks like `username=alice`.\nSo the browser uses a format called `multipart/form-data`. It splits the request into **parts**, one per form field, separated by a **boundary**: a marker string the browser picks.\n\nThis is what the server receives when you send a username and a file called `cat.txt`:\n\n```text\n--boundary\nContent-Disposition: form-data; name=\"username\"\n\nalice\n--boundary\nContent-Disposition: form-data; name=\"avatar\"; filename=\"cat.txt\"\nContent-Type: text/plain\n\nmeow\n--boundary--\n```\n\nEach part has some headers (the field name, the file name) and then the content.\nEvery line ends with `\\r\\n` (a carriage return and a newline), which is why the examples below write `\\r\\n` explicitly.\nA **parser** is the code that turns this text back into fields and files. Python-Multipart is that parser.\n\n### Big files do not fit in memory\n\nAn upload can be a 5 GB video. If the server reads the whole request before it starts working, it needs 5 GB of memory, per upload.\n\nPython-Multipart is a **streaming** parser. You give it the request a small piece (a **chunk**) at a time, and it tells you what it found as soon as it finds it. The full request never has to be in memory.\n\n## Usage\n\n### Parse a whole form\n\n```python\nfrom io import BytesIO\n\nfrom python_multipart import parse_form\n\nbody = (\n    b\"--boundary\\r\\n\"\n    b'Content-Disposition: form-data; name=\"username\"\\r\\n'\n    b\"\\r\\n\"\n    b\"alice\\r\\n\"\n    b\"--boundary\\r\\n\"\n    b'Content-Disposition: form-data; name=\"avatar\"; filename=\"cat.txt\"\\r\\n'\n    b\"Content-Type: text/plain\\r\\n\"\n    b\"\\r\\n\"\n    b\"meow\\r\\n\"\n    b\"--boundary--\\r\\n\"\n)\nheaders = {\"Content-Type\": \"multipart/form-data; boundary=boundary\"}\n\n\ndef on_field(field):\n    print(\"Field:\", field.field_name, \"=\", field.value)\n\n\ndef on_file(file):\n    file.file_object.seek(0)\n    print(\"File:\", file.field_name, file.file_name, file.file_object.read())\n\n\nparse_form(headers, BytesIO(body), on_field, on_file)\n```\n\nOutput:\n\n```text\nField: b'username' = b'alice'\nFile: b'avatar' b'cat.txt' b'meow'\n```\n\n`parse_form` reads the body in chunks and calls your functions:\n\n- `on_field` runs for every text field.\n- `on_file` runs for every uploaded file.\n\nSmall files stay in memory. Once a file grows past 1 MiB, it is moved to a temporary file on disk, so a large upload does not fill up your memory.\n\n> **Real servers do not use `BytesIO`.** In a real application, the body comes from the network. Any object with a `read()` method that returns `bytes` works.\n\n### Handle each chunk yourself\n\n`parse_form` still saves every file somewhere. When you want full control, for example to send an upload straight to cloud storage, use `MultipartParser`:\n\n```python\nfrom python_multipart import MultipartParser\n\nchunks = [\n    b\"--boundary\\r\\n\",\n    b'Content-Disposition: form-data; name=\"avatar\"; filename=\"cat.txt\"\\r\\n\\r\\n',\n    b\"me\",\n    b\"ow\\r\\n--boundary--\\r\\n\",\n]\n\n\ndef on_part_data(data, start, end):\n    print(\"Got a piece of the file:\", data[start:end])\n\n\nparser = MultipartParser(\"boundary\", callbacks={\"on_part_data\": on_part_data})\nfor chunk in chunks:\n    parser.write(chunk)\nparser.finalize()\n```\n\nOutput:\n\n```text\nGot a piece of the file: b'me'\nGot a piece of the file: b'ow'\n```\n\nThe file arrived in two chunks, and you saw each one as it arrived. Nothing was stored.\n\nInstead of copying data, the parser passes you a buffer plus `start` and `end` positions that mark the part you care about.\n\n## Learn more\n\n- [Documentation](https://kludex.github.io/python-multipart/)\n- [API reference](https://kludex.github.io/python-multipart/api/)\n- [Changelog](https://github.com/Kludex/python-multipart/blob/main/CHANGELOG.md)\n\n## License\n\nApache 2.0. See [LICENSE.txt](LICENSE.txt).\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "Apache-2.0",
+    "license_files": [
+      "LICENSE.txt"
+    ],
+    "maintainer": null,
+    "maintainer_email": "Marcelo Trylesinski <marcelotryle@gmail.com>",
+    "name": "python-multipart",
+    "package_url": "https://pypi.org/project/python-multipart/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/python-multipart/",
+    "project_urls": {
+      "Changelog": "https://github.com/Kludex/python-multipart/blob/master/CHANGELOG.md",
+      "Documentation": "https://kludex.github.io/python-multipart/",
+      "Homepage": "https://github.com/Kludex/python-multipart",
+      "Source": "https://github.com/Kludex/python-multipart"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/python-multipart/0.0.34/",
+    "requires_dist": null,
+    "requires_python": ">=3.11",
+    "summary": "A streaming multipart parser for Python",
+    "version": "0.0.34",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 43723258,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "Kludex"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "7ae5098b90f36f21872617324c84a25d7d8b44426810d0e3edcd16bea35bff31"
+      },
+      "digests": {
+        "blake2b_256": "f50e090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d",
+        "md5": "6c2f5a67f4afd9fd7853f66e523a851a",
+        "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"
+      },
+      "downloads": -1,
+      "filename": "python_multipart-0.0.34-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "6c2f5a67f4afd9fd7853f66e523a851a",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.11",
+      "size": 32585,
+      "upload_time": "2026-11-16T10:40:37",
+      "upload_time_iso_8601": "2026-11-16T10:40:37.119518Z",
+      "url": "https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "7ec0c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8",
+        "md5": "963ca89b1cbe155469fa6fa93f9b951b",
+        "sha256": "b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"
+      },
+      "downloads": -1,
+      "filename": "python_multipart-0.0.34.tar.gz",
+      "has_sig": false,
+      "md5_digest": "963ca89b1cbe155469fa6fa93f9b951b",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.11",
+      "size": 52456,
+      "upload_time": "2026-11-16T10:40:38",
+      "upload_time_iso_8601": "2026-11-16T10:40:38.261084Z",
+      "url": "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

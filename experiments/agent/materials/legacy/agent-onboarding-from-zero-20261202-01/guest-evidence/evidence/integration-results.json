@@ -1,0 +1,63 @@
+[
+  {
+    "agent": "cline",
+    "exit_code": 0,
+    "prompt_preserved": true,
+    "marker_present": true,
+    "actual_argv": [
+      "/tmp/omarchy-agent-onboarding-20261202-01/packages/cline/bin/cline",
+      "--plan",
+      "--",
+      "-边界检查 \"double quoted\" 'single quoted' spaces; $(printf SHOULD_NOT_RUN). Reply only OMARCHY_PROTOCOL_OK."
+    ],
+    "passed": true
+  },
+  {
+    "agent": "aider",
+    "exit_code": 0,
+    "prompt_preserved": true,
+    "marker_present": true,
+    "actual_argv": [
+      "/tmp/omarchy-agent-onboarding-20261202-01/packages/python/bin/python3.12",
+      "-B",
+      "-m",
+      "aider",
+      "--message=-边界检查 \"double quoted\" 'single quoted' spaces; $(printf SHOULD_NOT_RUN). Reply only OMARCHY_PROTOCOL_OK."
+    ],
+    "passed": true
+  },
+  {
+    "agent": "mini",
+    "exit_code": 0,
+    "prompt_preserved": true,
+    "marker_present": true,
+    "actual_argv": [
+      "/tmp/omarchy-agent-onboarding-20261202-01/packages/python/bin/python3.12",
+      "-B",
+      "-m",
+      "minisweagent.run.mini",
+      "-c",
+      "mini.yaml",
+      "-c",
+      "/tmp/omarchy-agent-onboarding-20261202-01/cases/mini-integrated/fixture-config.yaml",
+      "--task=-边界检查 \"double quoted\" 'single quoted' spaces; $(printf SHOULD_NOT_RUN). Reply only OMARCHY_PROTOCOL_OK.",
+      "--exit-immediately"
+    ],
+    "passed": true,
+    "trajectory_exit_status": "Submitted",
+    "executed_actions": [
+      {
+        "raw_output": "OMARCHY_PROTOCOL_OK\n",
+        "returncode": 0,
+        "timestamp": 1796205407.938682,
+        "exception_info": ""
+      },
+      {
+        "raw_output": "",
+        "returncode": -1,
+        "timestamp": 1796205408.0232055,
+        "exception_info": "action was not executed"
+      }
+    ]
+  }
+]

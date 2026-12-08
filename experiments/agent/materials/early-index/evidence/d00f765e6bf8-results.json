@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "question": "Incremental Omarchy adaptation work for an already-supported agent versus an unlisted agent",
+  "source_commit": "58a8c6aec092c4dd92fce019d941d0dc63794209",
+  "source_baseline_sha256": [
+    {
+      "relative": "bin\\omarchy-agent",
+      "sha256": "CE29CE6873DF97C8277E31FFCDAD96D8D4A79B56CF4BDC7ADF25394F71E26FAF"
+    },
+    {
+      "relative": "bin\\omarchy-launch-tui",
+      "sha256": "0ADCAEAE25DB378FFCC4AC73E804B832DAC71EAB3F8804D284CF641FB6CEBEBE"
+    },
+    {
+      "relative": "bin\\omarchy-install-ai-cli",
+      "sha256": "40CED31C172C9C63EE6DDC3DDCF05F4BDFC3B913F653299DA9CA2014A08707E1"
+    }
+  ],
+  "environment": {
+    "host": "Windows",
+    "shell": "Git Bash",
+    "execution_scope": "Isolated launcher copies with terminal and command-presence test doubles",
+    "cli_presence": "Simulated installed",
+    "real_agent_execution": false,
+    "real_model_requests": false,
+    "virtual_machine_modified": false
+  },
+  "agents": {
+    "supported": "OpenCode",
+    "unlisted": "Aider",
+    "support_scope": "Explicit launch and installation registration in the pinned source version"
+  },
+  "measured_delta": {
+    "opencode_dispatch_files_changed": 0,
+    "aider_prototype_dispatch_files_changed": 1,
+    "aider_prototype_lines_added": 4,
+    "aider_prototype_lines_deleted": 0,
+    "scope": "Launcher dispatch and prompt-argument mapping only",
+    "test_scaffolding_excluded": true,
+    "person_days_measured": null
+  },
+  "verification": {
+    "assertions_passed": 11,
+    "assertions_failed": 0,
+    "expected_rejections": [
+      "unlisted_check",
+      "prototype_resume_rejected",
+      "unlisted_package"
+    ],
+    "cases": [
+      {
+        "id": "supported_check",
+        "command": "bash stock/omarchy-agent --check --agent opencode",
+        "output": "",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "unlisted_check",
+        "command": "bash stock/omarchy-agent --check --agent aider",
+        "output": "Unsupported default agent: aider",
+        "exit_code": 1,
+        "assertion": "PASS"
+      },
+      {
+        "id": "supported_launch",
+        "command": "bash stock/omarchy-agent --agent opencode --app-id=org.omarchy.opencode --prompt test\\ prompt\\ alpha",
+        "output": "TRACE_LAUNCH <--app-id=org.omarchy.opencode> <opencode> <--auto> <--prompt> <test prompt alpha>",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "supported_resume",
+        "command": "bash stock/omarchy-agent --agent opencode --session fixture-session",
+        "output": "TRACE_LAUNCH <--app-id=org.omarchy.agent> <opencode> <--auto> <--session> <fixture-session>",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "prototype_check",
+        "command": "bash prototype/omarchy-agent --check --agent aider",
+        "output": "",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "prototype_launch",
+        "command": "bash prototype/omarchy-agent --agent aider --app-id=org.omarchy.aider",
+        "output": "TRACE_LAUNCH <--app-id=org.omarchy.aider> <aider>",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "prototype_message",
+        "command": "bash prototype/omarchy-agent --agent aider --prompt test\\ prompt\\ alpha",
+        "output": "TRACE_LAUNCH <--app-id=org.omarchy.agent> <aider> <--message> <test prompt alpha>",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "prototype_resume_rejected",
+        "command": "bash prototype/omarchy-agent --check --agent aider --session fixture-session",
+        "output": "aider does not support --session or --continue; omit it to open a new session with --prompt.",
+        "exit_code": 2,
+        "assertion": "PASS"
+      },
+      {
+        "id": "supported_package",
+        "command": "bash stock/omarchy-install-ai-cli --package opencode",
+        "output": "opencode",
+        "exit_code": 0,
+        "assertion": "PASS"
+      },
+      {
+        "id": "unlisted_package",
+        "command": "bash stock/omarchy-install-ai-cli --package aider",
+        "output": "Usage: omarchy-install-ai-cli [--check|--package] <agent>",
+        "exit_code": 1,
+        "assertion": "PASS"
+      },
+      {
+        "id": "generic_terminal_route",
+        "command": "bash stock/omarchy-launch-tui --app-id=org.omarchy.aider aider",
+        "output": "TRACE_LAUNCH <--dir=/d/VMs/Omarchy/experiments/agent-os-integration-effort-20261202/supported-vs-unlisted> <--app-id=org.omarchy.aider> <-e> <sh> <-c> <printf \"\\033]2;%s\\007\" \"$1\"; shift; exec \"$@\"> <_> <aider> <aider>",
+        "exit_code": 0,
+        "assertion": "PASS"
+      }
+    ]
+  },
+  "files": {
+    "report": "../Omarchy已支持与未支持Agent接入对比.md",
+    "log": "command-output.txt",
+    "patch": "minimal-aider-dispatch.patch",
+    "runner": "run-checks.sh"
+  },
+  "interpretation": "The prototype routes Aider startup and --message arguments. It does not implement full native integration or validate a live Agent session. Aider resume rejection is an expected result, not successful session restoration.",
+  "references": {
+    "source": "https://github.com/basecamp/omarchy/blob/58a8c6aec092c4dd92fce019d941d0dc63794209/bin/omarchy-agent",
+    "aider_options": "https://aider.chat/docs/config/options.html"
+  }
+}

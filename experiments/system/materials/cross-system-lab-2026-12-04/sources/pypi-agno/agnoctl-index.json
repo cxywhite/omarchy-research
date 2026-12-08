@@ -1,0 +1,941 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Agno Team <hello@agno.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Scientific/Engineering :: Artificial Intelligence"
+    ],
+    "description": "# agnoctl\n\nThe CLI for [AgentOS](https://docs.agno.com), built for humans and coding agents.\n\nCreate a new AgentOS interactively:\n\n```bash\nuvx agno create\n```\n\nChoose from nine maintained starters—Docker, AWS, Azure, Fly, GCP, Helm, Modal,\nRailway, and Render—using the arrow keys or `1`–`9`, then name your project.\nPress Enter to use `agentos-docker` and `agent-platform`. The CLI clones the\ntemplate and copies `example.env` to `.env`.\n\nThen enter the project and choose a setup path:\n\n```bash\ncd agent-platform\n```\n\nRecommended: open the project in your coding agent and ask it to **run the\n`setup-platform` skill in `.agents/skills/`**. The skill configures the project,\nstarts it, verifies it, connects the AgentOS UI, and helps build your first agent.\n\nOr set it up manually: add your secrets to `.env`, then run:\n\n```bash\nuvx agno up\n```\n\nFor automation, pass the project name and optional template explicitly:\n\n```bash\nuvx agno create my-agentos --template agentos-railway --json\n```\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "License-File"
+    ],
+    "home_page": null,
+    "keywords": "agno, agentos, agents, cli, mcp",
+    "license": "Apache License\n                                   Version 2.0, January 2004\n                                http://www.apache.org/licenses/\n        \n           TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n        \n           1. Definitions.\n        \n              \"License\" shall mean the terms and conditions for use, reproduction,\n              and distribution as defined by Sections 1 through 9 of this document.\n        \n              \"Licensor\" shall mean the copyright owner or entity authorized by\n              the copyright owner that is granting the License.\n        \n              \"Legal Entity\" shall mean the union of the acting entity and all\n              other entities that control, are controlled by, or are under common\n              control with that entity. For the purposes of this definition,\n              \"control\" means (i) the power, direct or indirect, to cause the\n              direction or management of such entity, whether by contract or\n              otherwise, or (ii) ownership of fifty percent (50%) or more of the\n              outstanding shares, or (iii) beneficial ownership of such entity.\n        \n              \"You\" (or \"Your\") shall mean an individual or Legal Entity\n              exercising permissions granted by this License.\n        \n              \"Source\" form shall mean the preferred form for making modifications,\n              including but not limited to software source code, documentation\n              source, and configuration files.\n        \n              \"Object\" form shall mean any form resulting from mechanical\n              transformation or translation of a Source form, including but\n              not limited to compiled object code, generated documentation,\n              and conversions to other media types.\n        \n              \"Work\" shall mean the work of authorship, whether in Source or\n              Object form, made available under the License, as indicated by a\n              copyright notice that is included in or attached to the work\n              (an example is provided in the Appendix below).\n        \n              \"Derivative Works\" shall mean any work, whether in Source or Object\n              form, that is based on (or derived from) the Work and for which the\n              editorial revisions, annotations, elaborations, or other modifications\n              represent, as a whole, an original work of authorship. For the purposes\n              of this License, Derivative Works shall not include works that remain\n              separable from, or merely link (or bind by name) to the interfaces of,\n              the Work and Derivative Works thereof.\n        \n              \"Contribution\" shall mean any work of authorship, including\n              the original version of the Work and any modifications or additions\n              to that Work or Derivative Works thereof, that is intentionally\n              submitted to Licensor for inclusion in the Work by the copyright owner\n              or by an individual or Legal Entity authorized to submit on behalf of\n              the copyright owner. For the purposes of this definition, \"submitted\"\n              means any form of electronic, verbal, or written communication sent\n              to the Licensor or its representatives, including but not limited to\n              communication on electronic mailing lists, source code control systems,\n              and issue tracking systems that are managed by, or on behalf of, the\n              Licensor for the purpose of discussing and improving the Work, but\n              excluding communication that is conspicuously marked or otherwise\n              designated in writing by the copyright owner as \"Not a Contribution.\"\n        \n              \"Contributor\" shall mean Licensor and any individual or Legal Entity\n              on behalf of whom a Contribution has been received by Licensor and\n              subsequently incorporated within the Work.\n        \n           2. Grant of Copyright License. Subject to the terms and conditions of\n              this License, each Contributor hereby grants to You a perpetual,\n              worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n              copyright license to reproduce, prepare Derivative Works of,\n              publicly display, publicly perform, sublicense, and distribute the\n              Work and such Derivative Works in Source or Object form.\n        \n           3. Grant of Patent License. Subject to the terms and conditions of\n              this License, each Contributor hereby grants to You a perpetual,\n              worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n              (except as stated in this section) patent license to make, have made,\n              use, offer to sell, sell, import, and otherwise transfer the Work,\n              where such license applies only to those patent claims licensable\n              by such Contributor that are necessarily infringed by their\n              Contribution(s) alone or by combination of their Contribution(s)\n              with the Work to which such Contribution(s) was submitted. If You\n              institute patent litigation against any entity (including a\n              cross-claim or counterclaim in a lawsuit) alleging that the Work\n              or a Contribution incorporated within the Work constitutes direct\n              or contributory patent infringement, then any patent licenses\n              granted to You under this License for that Work shall terminate\n              as of the date such litigation is filed.\n        \n           4. Redistribution. You may reproduce and distribute copies of the\n              Work or Derivative Works thereof in any medium, with or without\n              modifications, and in Source or Object form, provided that You\n              meet the following conditions:\n        \n              (a) You must give any other recipients of the Work or\n                  Derivative Works a copy of this License; and\n        \n              (b) You must cause any modified files to carry prominent notices\n                  stating that You changed the files; and\n        \n              (c) You must retain, in the Source form of any Derivative Works\n                  that You distribute, all copyright, patent, trademark, and\n                  attribution notices from the Source form of the Work,\n                  excluding those notices that do not pertain to any part of\n                  the Derivative Works; and\n        \n              (d) If the Work includes a \"NOTICE\" text file as part of its\n                  distribution, then any Derivative Works that You distribute must\n                  include a readable copy of the attribution notices contained\n                  within such NOTICE file, excluding those notices that do not\n                  pertain to any part of the Derivative Works, in at least one\n                  of the following places: within a NOTICE text file distributed\n                  as part of the Derivative Works; within the Source form or\n                  documentation, if provided along with the Derivative Works; or,\n                  within a display generated by the Derivative Works, if and\n                  wherever such third-party notices normally appear. The contents\n                  of the NOTICE file are for informational purposes only and\n                  do not modify the License. You may add Your own attribution\n                  notices within Derivative Works that You distribute, alongside\n                  or as an addendum to the NOTICE text from the Work, provided\n                  that such additional attribution notices cannot be construed\n                  as modifying the License.\n        \n              You may add Your own copyright statement to Your modifications and\n              may provide additional or different license terms and conditions\n              for use, reproduction, or distribution of Your modifications, or\n              for any such Derivative Works as a whole, provided Your use,\n              reproduction, and distribution of the Work otherwise complies with\n              the conditions stated in this License.\n        \n           5. Submission of Contributions. Unless You explicitly state otherwise,\n              any Contribution intentionally submitted for inclusion in the Work\n              by You to the Licensor shall be under the terms and conditions of\n              this License, without any additional terms or conditions.\n              Notwithstanding the above, nothing herein shall supersede or modify\n              the terms of any separate license agreement you may have executed\n              with Licensor regarding such Contributions.\n        \n           6. Trademarks. This License does not grant permission to use the trade\n              names, trademarks, service marks, or product names of the Licensor,\n              except as required for reasonable and customary use in describing the\n              origin of the Work and reproducing the content of the NOTICE file.\n        \n           7. Disclaimer of Warranty. Unless required by applicable law or\n              agreed to in writing, Licensor provides the Work (and each\n              Contributor provides its Contributions) on an \"AS IS\" BASIS,\n              WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n              implied, including, without limitation, any warranties or conditions\n              of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n              PARTICULAR PURPOSE. You are solely responsible for determining the\n              appropriateness of using or redistributing the Work and assume any\n              risks associated with Your exercise of permissions under this License.\n        \n           8. Limitation of Liability. In no event and under no legal theory,\n              whether in tort (including negligence), contract, or otherwise,\n              unless required by applicable law (such as deliberate and grossly\n              negligent acts) or agreed to in writing, shall any Contributor be\n              liable to You for damages, including any direct, indirect, special,\n              incidental, or consequential damages of any character arising as a\n              result of this License or out of the use or inability to use the\n              Work (including but not limited to damages for loss of goodwill,\n              work stoppage, computer failure or malfunction, or any and all\n              other commercial damages or losses), even if such Contributor\n              has been advised of the possibility of such damages.\n        \n           9. Accepting Warranty or Additional Liability. While redistributing\n              the Work or Derivative Works thereof, You may choose to offer,\n              and charge a fee for, acceptance of support, warranty, indemnity,\n              or other liability obligations and/or rights consistent with this\n              License. However, in accepting such obligations, You may act only\n              on Your own behalf and on Your sole responsibility, not on behalf\n              of any other Contributor, and only if You agree to indemnify,\n              defend, and hold each Contributor harmless for any liability\n              incurred by, or claims asserted against, such Contributor by reason\n              of your accepting any such warranty or additional liability.\n        \n           END OF TERMS AND CONDITIONS\n        \n           APPENDIX: How to apply the Apache License to your work.\n        \n              To apply the Apache License to your work, attach the following\n              boilerplate notice, with the fields enclosed by brackets \"[]\"\n              replaced with your own identifying information. (Don't include\n              the brackets!)  The text should be enclosed in the appropriate\n              comment syntax for the file format. We also recommend that a\n              file or class name and description of purpose be included on the\n              same \"printed page\" as the copyright notice for easier\n              identification within third-party archives.\n        \n           Copyright 2025-2026 Agno Inc.\n        \n           Licensed under the Apache License, Version 2.0 (the \"License\");\n           you may not use this file except in compliance with the License.\n           You may obtain a copy of the License at\n        \n               http://www.apache.org/licenses/LICENSE-2.0\n        \n           Unless required by applicable law or agreed to in writing, software\n           distributed under the License is distributed on an \"AS IS\" BASIS,\n           WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n           See the License for the specific language governing permissions and\n           limitations under the License.\n        ",
+    "license_expression": null,
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "agnoctl",
+    "package_url": "https://pypi.org/project/agnoctl/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/agnoctl/",
+    "project_urls": {
+      "documentation": "https://docs.agno.com",
+      "homepage": "https://agno.com",
+      "repository": "https://github.com/agno-agi/agno"
+    },
+    "provides_extra": [
+      "dev"
+    ],
+    "release_url": "https://pypi.org/project/agnoctl/0.2.1/",
+    "requires_dist": [
+      "httpx",
+      "questionary<3,>=2.1.1",
+      "rich",
+      "typer",
+      "tomli; python_version < \"3.11\"",
+      "mypy==2.1.0; extra == \"dev\"",
+      "pytest==9.1.1; extra == \"dev\"",
+      "ruff==0.15.20; extra == \"dev\""
+    ],
+    "requires_python": "<4,>=3.9",
+    "summary": "The Agno CLI: connect and operate AgentOS from the terminal, built for humans and coding agents",
+    "version": "0.2.1",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 41138845,
+  "ownership": {
+    "organization": "Agno",
+    "roles": []
+  },
+  "releases": {
+    "0.1.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c740414ec60fd67948852b9e8149103fdf8187f312fbe531843450d8ed22261c"
+        },
+        "digests": {
+          "blake2b_256": "1939a2aa5f2e3a25c43864bb43313156c246c5de75df471c3ef38432f2d56138",
+          "md5": "a517b9ce007ebd33a2c5bfe5dfe27f3f",
+          "sha256": "ae8a1aee6101154a12af5e08817904253dcdf9a03aad9b95d66618942a5f6394"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a517b9ce007ebd33a2c5bfe5dfe27f3f",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 50316,
+        "upload_time": "2026-07-07T11:07:09",
+        "upload_time_iso_8601": "2026-07-07T11:07:09.722436Z",
+        "url": "https://files.pythonhosted.org/packages/19/39/a2aa5f2e3a25c43864bb43313156c246c5de75df471c3ef38432f2d56138/agnoctl-0.1.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "859e35c59b99b30868634d863cf7b97e681a437d695006ce588d0907f3af8a5a",
+          "md5": "5654053a3617e76e20050cb0fdbcf01a",
+          "sha256": "fea968412c3f407a13585b9f66002dd9fa8fcf467dbf47ae6cb8333d8debb4b4"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "5654053a3617e76e20050cb0fdbcf01a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 56027,
+        "upload_time": "2026-07-07T11:07:11",
+        "upload_time_iso_8601": "2026-07-07T11:07:11.172159Z",
+        "url": "https://files.pythonhosted.org/packages/85/9e/35c59b99b30868634d863cf7b97e681a437d695006ce588d0907f3af8a5a/agnoctl-0.1.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.0a1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "817f48c9ba787f673368b32e3b66c9f9cf8962ca452bde156a6bbb046e8046cc"
+        },
+        "digests": {
+          "blake2b_256": "2a56712da53e5f6a925566af86fec1404109fe4723fa29a7d0bde091bd194c10",
+          "md5": "f753553e07a3a9c3ac67a86282749dc1",
+          "sha256": "6bb2d944120c105d3ce3141340b023479280d6d8b6f66f86df278be05803e153"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f753553e07a3a9c3ac67a86282749dc1",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 47840,
+        "upload_time": "2026-07-04T23:54:47",
+        "upload_time_iso_8601": "2026-07-04T23:54:47.850253Z",
+        "url": "https://files.pythonhosted.org/packages/2a/56/712da53e5f6a925566af86fec1404109fe4723fa29a7d0bde091bd194c10/agnoctl-0.1.0a1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "37ed43f604a02c609bc56e53245f9e3197f9d54f7420763d0e3a885d605d2ae8",
+          "md5": "c17d3947a24d074c58d537c029fc5cc2",
+          "sha256": "c0e362ca9020b92c1b8c13cbd6e9a35e32987ca3189579f57c6e8a8ac046ba47"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c17d3947a24d074c58d537c029fc5cc2",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 51914,
+        "upload_time": "2026-07-04T23:54:49",
+        "upload_time_iso_8601": "2026-07-04T23:54:49.157746Z",
+        "url": "https://files.pythonhosted.org/packages/37/ed/43f604a02c609bc56e53245f9e3197f9d54f7420763d0e3a885d605d2ae8/agnoctl-0.1.0a1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.0a2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e08f808f99ed0a48b230860594413068762af8c11a0fe14205c6f5331a09307b"
+        },
+        "digests": {
+          "blake2b_256": "3c1f82850091274be2ba3a93fb2b7ff784bc1f6074261895c7a331099cc043af",
+          "md5": "b4c753a15b4a5a88b336dccaf4ebf3fa",
+          "sha256": "4db7f33a487fb8ff9189046e8c3e9ed119879118a118ddd4a489cdaa47e742a3"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b4c753a15b4a5a88b336dccaf4ebf3fa",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 48701,
+        "upload_time": "2026-07-05T11:11:02",
+        "upload_time_iso_8601": "2026-07-05T11:11:02.703712Z",
+        "url": "https://files.pythonhosted.org/packages/3c/1f/82850091274be2ba3a93fb2b7ff784bc1f6074261895c7a331099cc043af/agnoctl-0.1.0a2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a5e70afa0af8942c963c42581d5f6989c80081c694e343f0ed2bb217402fb876",
+          "md5": "88f4727f67a3c38d290c2454887d0a24",
+          "sha256": "b3ce6284c61b73c8ae024e0fdef55220125227a637bbdac01fb4706b9da4fbd0"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "88f4727f67a3c38d290c2454887d0a24",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 53383,
+        "upload_time": "2026-07-05T11:11:03",
+        "upload_time_iso_8601": "2026-07-05T11:11:03.985292Z",
+        "url": "https://files.pythonhosted.org/packages/a5/e7/0afa0af8942c963c42581d5f6989c80081c694e343f0ed2bb217402fb876/agnoctl-0.1.0a2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.0a3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8a2f93af0be536ac49863efcb2c842f6267627fb6f22c0e201e38b36aef5e56d"
+        },
+        "digests": {
+          "blake2b_256": "d4c95d5b4858b4f57b4c9696ae45d7f7f0bd1f4179590eb70a31bb007d3e753d",
+          "md5": "b1e14bded71644c350d849be99ac6f7d",
+          "sha256": "7d04d9311ed6c5e248c773f09981447a4ff787f6131aaa94d79f74eca435eadf"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b1e14bded71644c350d849be99ac6f7d",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 48702,
+        "upload_time": "2026-07-05T13:38:39",
+        "upload_time_iso_8601": "2026-07-05T13:38:39.313197Z",
+        "url": "https://files.pythonhosted.org/packages/d4/c9/5d5b4858b4f57b4c9696ae45d7f7f0bd1f4179590eb70a31bb007d3e753d/agnoctl-0.1.0a3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "73016a391cea90acd49700f3a29552431893b8fdddde12b3007be1d1b0e74803",
+          "md5": "c6bfbc45ffa0b33359f7d803a835e6c2",
+          "sha256": "d452dfb07c9914c36f82bd74ac14823bd60c3672516cb769b5ec4902672820e7"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c6bfbc45ffa0b33359f7d803a835e6c2",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 53361,
+        "upload_time": "2026-07-05T13:38:40",
+        "upload_time_iso_8601": "2026-07-05T13:38:40.775599Z",
+        "url": "https://files.pythonhosted.org/packages/73/01/6a391cea90acd49700f3a29552431893b8fdddde12b3007be1d1b0e74803/agnoctl-0.1.0a3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.0a4": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "0dfd26f483c05b365ce73988f5a204cfce5558e7fbffe90e1c6dec10fa61e56c"
+        },
+        "digests": {
+          "blake2b_256": "dfd70f880e1df0efb716b53bee75e0c0fabbd0e3dfaa8224e961f6d7e65b43d2",
+          "md5": "1fd40c0fe9c01ccba9869f5be5d093f2",
+          "sha256": "9afca1c380cc47a048db13ada1ae52e1e79e02365297dfa9b24cb1c6aaac2ab6"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1fd40c0fe9c01ccba9869f5be5d093f2",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 48702,
+        "upload_time": "2026-07-05T22:51:32",
+        "upload_time_iso_8601": "2026-07-05T22:51:32.025104Z",
+        "url": "https://files.pythonhosted.org/packages/df/d7/0f880e1df0efb716b53bee75e0c0fabbd0e3dfaa8224e961f6d7e65b43d2/agnoctl-0.1.0a4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ebc71759b9d925a6b4e102c5420ad28261e1ebc8a781b7b303d2d7eec90c3fe5",
+          "md5": "d540889ba4248853003a5c1ce230b7cf",
+          "sha256": "8b48aac646edfc07247fdbcdb970e0e61a42bfdc5cb54b1c933b24c8515f93cf"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d540889ba4248853003a5c1ce230b7cf",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 53349,
+        "upload_time": "2026-07-05T22:51:33",
+        "upload_time_iso_8601": "2026-07-05T22:51:33.405619Z",
+        "url": "https://files.pythonhosted.org/packages/eb/c7/1759b9d925a6b4e102c5420ad28261e1ebc8a781b7b303d2d7eec90c3fe5/agnoctl-0.1.0a4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.0a5": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7a416e367be3dba1468e2f2272a8766706003128a73c52a3875d2c7722889d12"
+        },
+        "digests": {
+          "blake2b_256": "a8979ff5a3045a34786380df65beb87ddcf9b122e1702d902eac62814a2b2768",
+          "md5": "88d764928458e64f6e7a880059bc83ce",
+          "sha256": "c7a6f426aeae467542e6b258ed966bf68a7cf56401c04e2db68ed927fc73a20e"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a5-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "88d764928458e64f6e7a880059bc83ce",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 50343,
+        "upload_time": "2026-07-06T13:58:50",
+        "upload_time_iso_8601": "2026-07-06T13:58:50.148914Z",
+        "url": "https://files.pythonhosted.org/packages/a8/97/9ff5a3045a34786380df65beb87ddcf9b122e1702d902eac62814a2b2768/agnoctl-0.1.0a5-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e7c66084021b014b454f9b8c9c7aef418cc468a830b5abd698a19c37cf3764ba",
+          "md5": "9395a93e05e3eebeadd87e411ca23977",
+          "sha256": "1448a9353fa18a8b779239fcf7f417745280a5bd8f4705e0639dc67b7892e50a"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9395a93e05e3eebeadd87e411ca23977",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 55997,
+        "upload_time": "2026-07-06T13:58:51",
+        "upload_time_iso_8601": "2026-07-06T13:58:51.449159Z",
+        "url": "https://files.pythonhosted.org/packages/e7/c6/6084021b014b454f9b8c9c7aef418cc468a830b5abd698a19c37cf3764ba/agnoctl-0.1.0a5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.0a7": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7626e05755d4933779b50611de28f6c75d491a601375a61668814f70e6cc2699"
+        },
+        "digests": {
+          "blake2b_256": "190a264a6d4d7a26c03b665deee07c34db36299a613847cbfd5a082814f89afe",
+          "md5": "2d389dc5715c21eaac60542b9e2f673c",
+          "sha256": "5085ef565d718e21da666d54f54257fa4524b1014ab4f00f4748a77a9450133b"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a7-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "2d389dc5715c21eaac60542b9e2f673c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 50344,
+        "upload_time": "2026-07-06T23:28:06",
+        "upload_time_iso_8601": "2026-07-06T23:28:06.502111Z",
+        "url": "https://files.pythonhosted.org/packages/19/0a/264a6d4d7a26c03b665deee07c34db36299a613847cbfd5a082814f89afe/agnoctl-0.1.0a7-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "88e3dd0431d7738c43ebfe5412223d3b2c6970cbe7fd290ee088c71c02631226",
+          "md5": "31fdccbfdb6ea7b682a931e034bddaad",
+          "sha256": "055fd51d6ab624aa3ea495f800007706e7cf560b1287e2f98dd6b37ed0cb12df"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.0a7.tar.gz",
+        "has_sig": false,
+        "md5_digest": "31fdccbfdb6ea7b682a931e034bddaad",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 55994,
+        "upload_time": "2026-07-06T23:28:07",
+        "upload_time_iso_8601": "2026-07-06T23:28:07.751253Z",
+        "url": "https://files.pythonhosted.org/packages/88/e3/dd0431d7738c43ebfe5412223d3b2c6970cbe7fd290ee088c71c02631226/agnoctl-0.1.0a7.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "def77f06ae7aeddc8f71df57e0c67959f81e69819adbd08fd249c9409dabb683"
+        },
+        "digests": {
+          "blake2b_256": "7d3683297d4f51ee2edf479f30f58bd9e4d9b6c50bfe47fb026fb065daabca30",
+          "md5": "b54c96de82c9f345184e68dfc57eb6ad",
+          "sha256": "5bc17b2dfcfe78a26dbe06b3cf7f904567b400035ca03b554d23d2d815d7142f"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b54c96de82c9f345184e68dfc57eb6ad",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 52998,
+        "upload_time": "2026-07-07T22:09:33",
+        "upload_time_iso_8601": "2026-07-07T22:09:33.062274Z",
+        "url": "https://files.pythonhosted.org/packages/7d/36/83297d4f51ee2edf479f30f58bd9e4d9b6c50bfe47fb026fb065daabca30/agnoctl-0.1.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a06af4d7ab780afca7e6049130a5a2d9a740c3285f19203f710709ce4256e8d7",
+          "md5": "1af5c5f970c07e881bca606c679c2e57",
+          "sha256": "77d9f1a1474d3895c952e67dcea88d7e3dd6c8d783e524b5456e0f2c833c2628"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "1af5c5f970c07e881bca606c679c2e57",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 60211,
+        "upload_time": "2026-07-07T22:09:34",
+        "upload_time_iso_8601": "2026-07-07T22:09:34.451263Z",
+        "url": "https://files.pythonhosted.org/packages/a0/6a/f4d7ab780afca7e6049130a5a2d9a740c3285f19203f710709ce4256e8d7/agnoctl-0.1.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "d4f4786214fc9b013f0f54f60d82debaf94bd49a2ab15a2815aaafa939b7a8f2"
+        },
+        "digests": {
+          "blake2b_256": "4f94f65f8c9ad5bcd455f0d667b25bd2d068b5db30fc58ad4e29a4d79c915a6a",
+          "md5": "20f1902195538570e86d3b4fded0d15f",
+          "sha256": "bcb41c80a871b8c358a6024ed9288e4f2d669b9a70b7448b0b28c1439875be39"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "20f1902195538570e86d3b4fded0d15f",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 71918,
+        "upload_time": "2026-07-09T11:35:09",
+        "upload_time_iso_8601": "2026-07-09T11:35:09.794395Z",
+        "url": "https://files.pythonhosted.org/packages/4f/94/f65f8c9ad5bcd455f0d667b25bd2d068b5db30fc58ad4e29a4d79c915a6a/agnoctl-0.1.2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e9c4a3a0879d11656dcd0cc44182a9d4808eff279b1ab9b875d12941ea811568",
+          "md5": "2fad283afa0165e6c1a1c16e09021021",
+          "sha256": "0ca7c56a27b1b4fe20632ac4318ebf5af20f2281bcc4474de335001d8fcaf8a5"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2fad283afa0165e6c1a1c16e09021021",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 88947,
+        "upload_time": "2026-07-09T11:35:11",
+        "upload_time_iso_8601": "2026-07-09T11:35:11.007047Z",
+        "url": "https://files.pythonhosted.org/packages/e9/c4/a3a0879d11656dcd0cc44182a9d4808eff279b1ab9b875d12941ea811568/agnoctl-0.1.2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2a1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e7047baacaef9ac15c18512bd8ae01e0072390df09f02fe80cb8271b6e363cf4"
+        },
+        "digests": {
+          "blake2b_256": "932d37a97eea37666b5b66e50b7720413f5708106be20c44439d06a1f8477b52",
+          "md5": "88d7bb8915aedd19e9fc20277ad97714",
+          "sha256": "d2fe01cccbaa083bbefbe86b2af90232b4df0b46f4ad83c119676d8288513d64"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "88d7bb8915aedd19e9fc20277ad97714",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 66292,
+        "upload_time": "2026-07-08T12:42:19",
+        "upload_time_iso_8601": "2026-07-08T12:42:19.277335Z",
+        "url": "https://files.pythonhosted.org/packages/93/2d/37a97eea37666b5b66e50b7720413f5708106be20c44439d06a1f8477b52/agnoctl-0.1.2a1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "767f1d425a7f76e6a7f09e023b298d69d379ef598c18edc7af89ded8e2a5fe8c",
+          "md5": "a2d0b300b4892ed8bc692c73b2e9ae39",
+          "sha256": "86def6d68e0a82c4c9026d001c0927c541d7aaf4f17c1d4678ac52d0a863892b"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "a2d0b300b4892ed8bc692c73b2e9ae39",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 79614,
+        "upload_time": "2026-07-08T12:42:20",
+        "upload_time_iso_8601": "2026-07-08T12:42:20.852152Z",
+        "url": "https://files.pythonhosted.org/packages/76/7f/1d425a7f76e6a7f09e023b298d69d379ef598c18edc7af89ded8e2a5fe8c/agnoctl-0.1.2a1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2a2": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7f054b4d4104a790ab9befaa0724d89c4f64d421b262c3bdd5191823d924d51c"
+        },
+        "digests": {
+          "blake2b_256": "bc3ec931f5221457efdd2ea289a6023502dc8b5cbbd060044682afaf89fb0f2e",
+          "md5": "d212e261425d1b36883b40a3ab529940",
+          "sha256": "1581501194f5c371d6d7aa87ecb42453588c63de814fcaed9db6b2ec52877a24"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d212e261425d1b36883b40a3ab529940",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 68125,
+        "upload_time": "2026-07-08T23:42:51",
+        "upload_time_iso_8601": "2026-07-08T23:42:51.038918Z",
+        "url": "https://files.pythonhosted.org/packages/bc/3e/c931f5221457efdd2ea289a6023502dc8b5cbbd060044682afaf89fb0f2e/agnoctl-0.1.2a2-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "75084bd85756d6ea4e70f3a8ba34510b2660f289c7d0300775b69911e283d1c1",
+          "md5": "4e57c8efe20030704951983980a3d91c",
+          "sha256": "ec4eec0cb69807e0690b351afa7db59c84841d4bca58e81ec58ea215b95504ea"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4e57c8efe20030704951983980a3d91c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 82597,
+        "upload_time": "2026-07-08T23:42:52",
+        "upload_time_iso_8601": "2026-07-08T23:42:52.519988Z",
+        "url": "https://files.pythonhosted.org/packages/75/08/4bd85756d6ea4e70f3a8ba34510b2660f289c7d0300775b69911e283d1c1/agnoctl-0.1.2a2.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2a3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3bbe5370cb503a54b2c38e4075ccc1c89f520e5f5cd65d979123e79a30c1c6a7"
+        },
+        "digests": {
+          "blake2b_256": "0fcaf06acd642b692df8e81ea10617dd96d2c6cec025e3d4bcb8a05278cf5f58",
+          "md5": "6f95858e68d4c812d139d761753afc09",
+          "sha256": "d6e4ec2fffdf6952d8f001df0ae126fc0e1a976e65e1ddd6cf9ea34c6b9b07b5"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "6f95858e68d4c812d139d761753afc09",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 70494,
+        "upload_time": "2026-07-09T00:25:46",
+        "upload_time_iso_8601": "2026-07-09T00:25:46.074283Z",
+        "url": "https://files.pythonhosted.org/packages/0f/ca/f06acd642b692df8e81ea10617dd96d2c6cec025e3d4bcb8a05278cf5f58/agnoctl-0.1.2a3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "80d614a2622518b2863899fee79b4fd14a8ee08a73fd9969904878988882c1a3",
+          "md5": "5a5b12dfb3695dcb10288c6464830788",
+          "sha256": "492b047a5e845f413d538f17e44b5a7731e14fbd679111fe4e8b0505b1d3efea"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "5a5b12dfb3695dcb10288c6464830788",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 86867,
+        "upload_time": "2026-07-09T00:25:47",
+        "upload_time_iso_8601": "2026-07-09T00:25:47.331818Z",
+        "url": "https://files.pythonhosted.org/packages/80/d6/14a2622518b2863899fee79b4fd14a8ee08a73fd9969904878988882c1a3/agnoctl-0.1.2a3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2a4": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "04149c9e0f305f93fdf7e5a9ccd3e6f8a38dad542abfbf3611f0d953f446f0ae"
+        },
+        "digests": {
+          "blake2b_256": "72134b5f30349d99f09d5e6b41e09767645359c6b83d62ea73022c694461d6d8",
+          "md5": "323662587f53d0c490c7096495480905",
+          "sha256": "c78b1b5b794920237a278d1df6b74c7fe0d43452cac5f35543acdf855d3c1e67"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "323662587f53d0c490c7096495480905",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 70494,
+        "upload_time": "2026-07-09T06:53:40",
+        "upload_time_iso_8601": "2026-07-09T06:53:40.740065Z",
+        "url": "https://files.pythonhosted.org/packages/72/13/4b5f30349d99f09d5e6b41e09767645359c6b83d62ea73022c694461d6d8/agnoctl-0.1.2a4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "124d3ccb404748a51b12292c99a3f36d1a85606e27a18663979f478ec3b68a7f",
+          "md5": "6a91fcee862be571844102f6df270bf5",
+          "sha256": "da7d95f305aa149f1bd7396de78d830d0826ef05a1e56735f43085ee583339f0"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.2a4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "6a91fcee862be571844102f6df270bf5",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 86851,
+        "upload_time": "2026-07-09T06:53:41",
+        "upload_time_iso_8601": "2026-07-09T06:53:41.889848Z",
+        "url": "https://files.pythonhosted.org/packages/12/4d/3ccb404748a51b12292c99a3f36d1a85606e27a18663979f478ec3b68a7f/agnoctl-0.1.2a4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.3": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "14d523a9290f930e2e0279b100014aea13f34f5fc188c85aa02c782c4d22dd2d"
+        },
+        "digests": {
+          "blake2b_256": "8974fdeb7c57543add6d10b68ffbfc16dc932eae72042064ed2afefdf4395b1b",
+          "md5": "1c12556ed8902ea91c85f6495495f610",
+          "sha256": "94e1570cf2673ace2d7fa347b51c5fb2416d6f993a0a24b4fca71b04b15e72dd"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1c12556ed8902ea91c85f6495495f610",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 73695,
+        "upload_time": "2026-07-17T09:22:56",
+        "upload_time_iso_8601": "2026-07-17T09:22:56.923429Z",
+        "url": "https://files.pythonhosted.org/packages/89/74/fdeb7c57543add6d10b68ffbfc16dc932eae72042064ed2afefdf4395b1b/agnoctl-0.1.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "61a1eafa5a39b2d97b1859d5179935388e8770cba4ed417b386d672e509e4777",
+          "md5": "835ee5e684385756c5bc51f43ceb5c25",
+          "sha256": "6fce1d2482b1f2e0a3d14b0a7c12fbd49d8df4f0bf0a4fd9fd91753cbff5efdc"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.1.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "835ee5e684385756c5bc51f43ceb5c25",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 92991,
+        "upload_time": "2026-07-17T09:22:58",
+        "upload_time_iso_8601": "2026-07-17T09:22:58.475035Z",
+        "url": "https://files.pythonhosted.org/packages/61/a1/eafa5a39b2d97b1859d5179935388e8770cba4ed417b386d672e509e4777/agnoctl-0.1.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "74e1e214a3109421b593f5f184a5f6cbcb5fd8a02a321e8d60570c47e100aec4"
+        },
+        "digests": {
+          "blake2b_256": "d43b6b78308441db94ed4a1a5bf967a8da4ede0f6c3608ea1eb37a9cb7e6ad04",
+          "md5": "6de4ba33a37c5b6682a2c134665c6584",
+          "sha256": "eee03a1febcd11d80b524aac2da527ffa134d88d92c19a529b1862fa6f965d69"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.2.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "6de4ba33a37c5b6682a2c134665c6584",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 76352,
+        "upload_time": "2026-08-24T12:52:30",
+        "upload_time_iso_8601": "2026-08-24T12:52:30.761904Z",
+        "url": "https://files.pythonhosted.org/packages/d4/3b/6b78308441db94ed4a1a5bf967a8da4ede0f6c3608ea1eb37a9cb7e6ad04/agnoctl-0.2.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "1ed4def5c39d71a8029ab83de433405846f6b3bb6e3bbaaeb99c2935087b3c4e",
+          "md5": "8142c14ccb0671755fb2bd630c5b5856",
+          "sha256": "fcc5f150e1aab3e128815c79a28e03bad4446d46864f5c39d434985e89ea214f"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.2.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "8142c14ccb0671755fb2bd630c5b5856",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 100771,
+        "upload_time": "2026-08-24T12:52:32",
+        "upload_time_iso_8601": "2026-08-24T12:52:32.205611Z",
+        "url": "https://files.pythonhosted.org/packages/1e/d4/def5c39d71a8029ab83de433405846f6b3bb6e3bbaaeb99c2935087b3c4e/agnoctl-0.2.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.0a1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3ae8c66ff54610719f1f09d0fe11ce54ba21b9e22ead0b64fa2274fa225ed9f6"
+        },
+        "digests": {
+          "blake2b_256": "a7ace015794efeef1e267d86aa8088a27f803e9c1f554767e6f3f83b96b01861",
+          "md5": "db8e1ded354e0ce4256843434df79a69",
+          "sha256": "d8db7b2aa43045c942b1b8031ef92488e45674e5043bf294bb7b5a8da34d5e27"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.2.0a1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "db8e1ded354e0ce4256843434df79a69",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 76380,
+        "upload_time": "2026-08-23T23:41:25",
+        "upload_time_iso_8601": "2026-08-23T23:41:25.053869Z",
+        "url": "https://files.pythonhosted.org/packages/a7/ac/e015794efeef1e267d86aa8088a27f803e9c1f554767e6f3f83b96b01861/agnoctl-0.2.0a1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "7e0d7eb1cbe2d2e2a90677cfe05b36d5ac0ccd395f5e8f318bb59bee987271e0",
+          "md5": "09365a1d8da3fc66f9ec212d3bc6555e",
+          "sha256": "6edd1dd0c71fd7e9ee717d7d1b663477b1bb65c00e475666e2aa63f599864dc4"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.2.0a1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "09365a1d8da3fc66f9ec212d3bc6555e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 100757,
+        "upload_time": "2026-08-23T23:41:26",
+        "upload_time_iso_8601": "2026-08-23T23:41:26.401963Z",
+        "url": "https://files.pythonhosted.org/packages/7e/0d/7eb1cbe2d2e2a90677cfe05b36d5ac0ccd395f5e8f318bb59bee987271e0/agnoctl-0.2.0a1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.2.1": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "5b67136cc19390249f98fd8b9a4775ac4db6bdec0c3cc32dcefcdea674b96355"
+        },
+        "digests": {
+          "blake2b_256": "1ee6126f7fa607b422980986d368f691f0f8649179108e23023b3a048d6dd16c",
+          "md5": "40f526963969198f6526ef8bef421871",
+          "sha256": "b748ad43deb5d7acbf7f14988a868e22433c76fe059d6b955c34b5044e0e1ea4"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.2.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "40f526963969198f6526ef8bef421871",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<4,>=3.9",
+        "size": 76512,
+        "upload_time": "2026-09-16T17:41:38",
+        "upload_time_iso_8601": "2026-09-16T17:41:38.192325Z",
+        "url": "https://files.pythonhosted.org/packages/1e/e6/126f7fa607b422980986d368f691f0f8649179108e23023b3a048d6dd16c/agnoctl-0.2.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e8f440418c3bbdc10079f01a6ac223b117ece9e16640bfa9d4680a3fbca5b81b",
+          "md5": "374554fb688fd31095191fdafc8df829",
+          "sha256": "b53e9b3a4081548ac15233c5f52f70de5702c830a87a304c7797c1e22691530c"
+        },
+        "downloads": -1,
+        "filename": "agnoctl-0.2.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "374554fb688fd31095191fdafc8df829",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<4,>=3.9",
+        "size": 101388,
+        "upload_time": "2026-09-16T17:41:39",
+        "upload_time_iso_8601": "2026-09-16T17:41:39.485431Z",
+        "url": "https://files.pythonhosted.org/packages/e8/f4/40418c3bbdc10079f01a6ac223b117ece9e16640bfa9d4680a3fbca5b81b/agnoctl-0.2.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "5b67136cc19390249f98fd8b9a4775ac4db6bdec0c3cc32dcefcdea674b96355"
+      },
+      "digests": {
+        "blake2b_256": "1ee6126f7fa607b422980986d368f691f0f8649179108e23023b3a048d6dd16c",
+        "md5": "40f526963969198f6526ef8bef421871",
+        "sha256": "b748ad43deb5d7acbf7f14988a868e22433c76fe059d6b955c34b5044e0e1ea4"
+      },
+      "downloads": -1,
+      "filename": "agnoctl-0.2.1-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "40f526963969198f6526ef8bef421871",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": "<4,>=3.9",
+      "size": 76512,
+      "upload_time": "2026-09-16T17:41:38",
+      "upload_time_iso_8601": "2026-09-16T17:41:38.192325Z",
+      "url": "https://files.pythonhosted.org/packages/1e/e6/126f7fa607b422980986d368f691f0f8649179108e23023b3a048d6dd16c/agnoctl-0.2.1-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "e8f440418c3bbdc10079f01a6ac223b117ece9e16640bfa9d4680a3fbca5b81b",
+        "md5": "374554fb688fd31095191fdafc8df829",
+        "sha256": "b53e9b3a4081548ac15233c5f52f70de5702c830a87a304c7797c1e22691530c"
+      },
+      "downloads": -1,
+      "filename": "agnoctl-0.2.1.tar.gz",
+      "has_sig": false,
+      "md5_digest": "374554fb688fd31095191fdafc8df829",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": "<4,>=3.9",
+      "size": 101388,
+      "upload_time": "2026-09-16T17:41:39",
+      "upload_time_iso_8601": "2026-09-16T17:41:39.485431Z",
+      "url": "https://files.pythonhosted.org/packages/e8/f4/40418c3bbdc10079f01a6ac223b117ece9e16640bfa9d4680a3fbca5b81b/agnoctl-0.2.1.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

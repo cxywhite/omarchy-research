@@ -1,0 +1,26 @@
+{
+  "id": "LR002",
+  "label": "missing saved directory reports error before launch",
+  "script": "stock/resume-route-only.sh",
+  "input": [],
+  "environment_overrides": {
+    "FIXTURE_STATE": "{\"agent\": \"codex\", \"session\": \"fixture-session\", \"continue_last\": false, \"dir\": \"/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-02/absent-work\", \"prompt\": \"登录后读取合成日志\", \"app_id\": \"org.omarchy.agent\", \"account_env_name\": \"CODEX_HOME\", \"account_env_value\": \"/fixture/account-a\"}"
+  },
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Saved working directory no longer exists: /d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-02/absent-work\n",
+  "events": [
+    {
+      "kind": "notification",
+      "argv": [
+        "-u",
+        "critical",
+        "agents.resumeDirMissing",
+        "agents.resumeDirMissingBody /d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-02/absent-work"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work",
+      "delivered": true
+    }
+  ],
+  "passed": true
+}

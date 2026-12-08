@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-02",
+  "omarchy_version": "4.5.0-3",
+  "agents": {
+    "opencode": "1.19.6",
+    "goose": "1.59.0"
+  },
+  "interface": "native default-agent and terminal launcher; local synthetic model endpoints",
+  "patch_statistics": [
+    {
+      "file": "omarchy-default-agent",
+      "added": 3,
+      "removed": 2
+    },
+    {
+      "file": "omarchy-agent",
+      "added": 7,
+      "removed": 0
+    }
+  ],
+  "system_integrity": [
+    {
+      "path": "/usr/bin/omarchy-agent",
+      "before": "dcf2e705655ece2abc1ebfa53dcf77fcb732418a2fff3d81c78cf0914b9addbe",
+      "after": "dcf2e705655ece2abc1ebfa53dcf77fcb732418a2fff3d81c78cf0914b9addbe",
+      "unchanged": true
+    },
+    {
+      "path": "/usr/bin/omarchy-default-agent",
+      "before": "f3001a12767b168877e0093c024d5e1f03b8d37cbb26fafbd1004cff2c08179e",
+      "after": "f3001a12767b168877e0093c024d5e1f03b8d37cbb26fafbd1004cff2c08179e",
+      "unchanged": true
+    },
+    {
+      "path": "/usr/bin/omarchy-launch-tui",
+      "before": "f53f3f4747be5e19df5fc1e2fb91786a93c839cec84449a0fc13489a795577c0",
+      "after": "f53f3f4747be5e19df5fc1e2fb91786a93c839cec84449a0fc13489a795577c0",
+      "unchanged": true
+    },
+    {
+      "path": "/home/test-user/.config/omarchy/defaults/agent",
+      "before": "b2d076433612c2ee7f40d95fcfaf3747b79b23b7303860b4c9435f20fe3490da",
+      "after": "b2d076433612c2ee7f40d95fcfaf3747b79b23b7303860b4c9435f20fe3490da",
+      "unchanged": true
+    }
+  ],
+  "replay": [
+    {
+      "agent": "opencode",
+      "passed": true,
+      "path": "/tmp/omarchy-agent-integration-20261202-01/replay-b3511ebfff8b-opencode/result.json"
+    },
+    {
+      "agent": "goose",
+      "passed": true,
+      "path": "/tmp/omarchy-agent-integration-20261202-01/replay-b3511ebfff8b-goose/result.json"
+    }
+  ],
+  "native_session_endings": [
+    {
+      "case": "opencode-native",
+      "argv": [
+        "/tmp/omarchy-agent-integration-20261202-01/portable/opencode/opencode",
+        "--auto",
+        "--prompt",
+        "OMARCHY_INTEGRATION_CHECK: Reply only OMARCHY_PROTOCOL_OK. Do not use any tools."
+      ],
+      "exit_code": null,
+      "log_closed": false,
+      "closure": "native terminal window close; client process absent"
+    },
+    {
+      "case": "opencode-native",
+      "argv": [
+        "/tmp/omarchy-agent-integration-20261202-01/portable/opencode/opencode",
+        "--auto"
+      ],
+      "exit_code": 0,
+      "log_closed": true,
+      "closure": "CLI exit"
+    },
+    {
+      "case": "goose-adapted",
+      "argv": [
+        "/tmp/omarchy-agent-integration-20261202-01/portable/goose/goose",
+        "run",
+        "--interactive",
+        "--text",
+        "OMARCHY_INTEGRATION_CHECK: Reply only OMARCHY_PROTOCOL_OK. Do not use any tools."
+      ],
+      "exit_code": 0,
+      "log_closed": true,
+      "closure": "CLI exit"
+    },
+    {
+      "case": "goose-adapted",
+      "argv": [
+        "/tmp/omarchy-agent-integration-20261202-01/portable/goose/goose",
+        "session"
+      ],
+      "exit_code": 0,
+      "log_closed": true,
+      "closure": "CLI exit"
+    }
+  ],
+  "evidence_archive": {
+    "archive_bytes": 50923,
+    "sha256": "a05ba80217bb7d7724a3a75b74d9cbd47abfee0d2a57fdee3d94df73b4fc5bf0",
+    "file_count": 49
+  },
+  "remaining_test_processes": []
+}

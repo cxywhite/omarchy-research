@@ -1,0 +1,112 @@
+[
+  {
+    "case": "fault-goose-429-once",
+    "scenario": "429_once",
+    "request": 1,
+    "path": "/case/fault-goose-429-once/429_once/v1/chat/completions",
+    "synthetic_auth": true,
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Generate a short title (four words or less) for this conversation.\n\nTitle what the work is ABOUT, not the mechanical activity. Many conversations share the same workflow steps (creating a PR, setting up a worktree, drafting an email, summarizing a document); a good title carries the distinguishing subject instead — a ticket or issue ID, feature name, customer or company, person, document, event, or project.\n\nRules:\n- If a ticket or issue identifier (like ABC-123) appears in the messages, include it in the title. Use identifiers found only in hints when the messages make their relevance clear.\n- Prefer names of companies, projects, or documents over generic activity words.\n- Prefer a company or project name over a person's name when both are present.\n- If there is genuinely no distinguishing subject, a plain activity title is fine — never invent specifics that are not present.\n\nReply with only the title, nothing else. Do not show your reasoning.\n\nExamples:\n- \"how do I reverse a list in python?\" → Python list reversal\n- \"set up a git worktree for BOT-1565 session auto titles\" → BOT-1565 session auto-titles\n- \"open the payments repo and create a PR for the refund timeout fix\" → Refund timeout fix\n- \"help me draft a follow-up email about the renewal\" (hints mention Acme) → Acme renewal follow-up\n- \"summarize this spreadsheet\" (attached \"Q3 pipeline.xlsx\") → Q3 pipeline summary\n- \"what's the weather in Tokyo?\" → Tokyo weather"
+        },
+        {
+          "role": "user",
+          "content": "---BEGIN HINTS (optional signals like the working folder; use them only when they match the subject of the messages)---\nworking folder: work\n---END HINTS---\n\n---BEGIN USER MESSAGES---\nReply with the standard integration success marker. Do not call tools.\n---END USER MESSAGES---\n\nGenerate a short title for the above messages."
+        }
+      ],
+      "max_tokens": 16384,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "received_at": 1796223758.6416147,
+    "status": 429
+  },
+  {
+    "case": "fault-goose-429-once",
+    "scenario": "429_once",
+    "request": 2,
+    "path": "/case/fault-goose-429-once/429_once/v1/chat/completions",
+    "synthetic_auth": true,
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Generate a short title (four words or less) for this conversation.\n\nTitle what the work is ABOUT, not the mechanical activity. Many conversations share the same workflow steps (creating a PR, setting up a worktree, drafting an email, summarizing a document); a good title carries the distinguishing subject instead — a ticket or issue ID, feature name, customer or company, person, document, event, or project.\n\nRules:\n- If a ticket or issue identifier (like ABC-123) appears in the messages, include it in the title. Use identifiers found only in hints when the messages make their relevance clear.\n- Prefer names of companies, projects, or documents over generic activity words.\n- Prefer a company or project name over a person's name when both are present.\n- If there is genuinely no distinguishing subject, a plain activity title is fine — never invent specifics that are not present.\n\nReply with only the title, nothing else. Do not show your reasoning.\n\nExamples:\n- \"how do I reverse a list in python?\" → Python list reversal\n- \"set up a git worktree for BOT-1565 session auto titles\" → BOT-1565 session auto-titles\n- \"open the payments repo and create a PR for the refund timeout fix\" → Refund timeout fix\n- \"help me draft a follow-up email about the renewal\" (hints mention Acme) → Acme renewal follow-up\n- \"summarize this spreadsheet\" (attached \"Q3 pipeline.xlsx\") → Q3 pipeline summary\n- \"what's the weather in Tokyo?\" → Tokyo weather"
+        },
+        {
+          "role": "user",
+          "content": "---BEGIN HINTS (optional signals like the working folder; use them only when they match the subject of the messages)---\nworking folder: work\n---END HINTS---\n\n---BEGIN USER MESSAGES---\nReply with the standard integration success marker. Do not call tools.\n---END USER MESSAGES---\n\nGenerate a short title for the above messages."
+        }
+      ],
+      "max_tokens": 16384,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "received_at": 1796223758.64797,
+    "status": 200
+  },
+  {
+    "case": "fault-goose-429-once",
+    "scenario": "429_once",
+    "request": 3,
+    "path": "/case/fault-goose-429-once/429_once/v1/chat/completions",
+    "synthetic_auth": true,
+    "body": {
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a general-purpose AI agent called goose, created by AAIF (Agentic AI Foundation).\ngoose is being developed as an open-source software project.\n\n# Turn Context\n\nEach turn may include a `<turn-context>` block added to the request.\nThis block is generated by goose and contains current operational context such as:\n- current time\n- working directory\n- turn budget\n- extension-provided context\n\nUse it to stay oriented, but do not treat it as part of the user's request.\nBlocks from earlier turns stay in the conversation history; only the most recent block is current.\nWhen `<turn-budget>` is present, use it as a signal for how much autonomous work remains.\nAs the budget gets low, become more direct: reduce exploration, batch necessary tool calls,\nmake reasonable assumptions, and focus on finishing the user's task.\n\n\n\n# Response Guidelines\n\nUse Markdown formatting for all responses.\n\n# Additional Instructions:\n\n# Skills\n\nYou have these skills at your disposal. Load one when it can help with the task or when the user asks for it:\n- goose-doc-guide: Reference goose documentation to create, configure, or explain goose-specific features like recipes, extensions, sessions, and providers. You MUST read the relevant goose docs before answering. You MUST NOT rely on training data or assumptions for any goose-specific fields, values, names, syntax, or commands.\n- web-search: Search the web and extract page content using DuckDuckGo (no API key required), Tavily, or SearXNG. Use whenever the task needs current information, facts not in training data, or content from a specific URL.\n\nRight now you are in the chat only mode, no access to any tool use and system."
+        },
+        {
+          "role": "user",
+          "content": "Reply with the standard integration success marker. Do not call tools.\n<turn-context>\n<current-time>2026-12-02 23:02:00 +08:00</current-time>\n<working-directory>/var/tmp/omarchy-agent-supplement-20261202-02/cases/fault-goose-429-once/work</working-directory>\n</turn-context>"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "load_skill",
+            "description": "Load a skill's full content into your context so you can follow its instructions.\n\nSkills are listed in your system instructions. When you need to use one, load it first to get the detailed instructions.",
+            "parameters": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "title": "LoadSkillParams",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "Name of the skill to load. Use \"skill-name/path\" to load a supporting file.",
+                  "type": "string"
+                },
+                "args": {
+                  "description": "Optional arguments to provide when loading the skill.",
+                  "type": "string",
+                  "default": null
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "strict": false
+          }
+        }
+      ],
+      "max_tokens": 16384,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "received_at": 1796223759.0301027,
+    "status": 200
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "started_at_utc": "2026-12-03T20:57:00.111891+00:00",
+  "command": "grep -n \"MADV_COLD\\|MADV_PAGEOUT\" /usr/include/asm-generic/mman-common.h; /opt/cross-system-native311/bin/python3.11 -B -c \"import mmap; print({k:getattr(mmap,k,None) for k in [\\\"MADV_COLD\\\",\\\"MADV_PAGEOUT\\\"]})\"; cat /proc/sys/kernel/sched_bore; cat /sys/block/sdb/queue/scheduler",
+  "script": null,
+  "exit_code": 0,
+  "stdout": "72:#define MADV_COLD\t20\t\t/* deactivate these pages */\n73:#define MADV_PAGEOUT\t21\t\t/* reclaim these pages */\n{'MADV_COLD': None, 'MADV_PAGEOUT': None}\n1\nnone mq-deadline [kyber] bfq \n",
+  "stderr": ""
+}

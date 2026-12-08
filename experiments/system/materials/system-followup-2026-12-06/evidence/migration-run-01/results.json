@@ -1,0 +1,385 @@
+{
+  "source": "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy\\bin\\omarchy-migrate",
+  "source_sha256": "984d83a28bbddbdaec56b3fd4677fe228d3948a1e782bee86abdf9a8f82f1857",
+  "execution_copy_sha256": "3dae259261ccbd1d213c79063f0599fefec85772473b0b12dc2de9914c857f9e",
+  "adaptation": "CRLF to LF in new source copy; translation and notification commands are recording stubs; original migration control flow unchanged",
+  "bash": "D:/App/Git/bin/bash.exe",
+  "cases": [
+    {
+      "id": "MR01",
+      "mode": "success",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 0,
+          "seconds": 1.7190000000118744,
+          "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 0.2960000000020955,
+          "stdout": "",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true
+      },
+      "all_checks": true
+    },
+    {
+      "id": "MR02",
+      "mode": "before",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 42,
+          "seconds": 0.7190000000118744,
+          "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n"
+          },
+          "executions": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 0.9689999999827705,
+          "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true,
+        "no_later_migration_first_run": true
+      },
+      "all_checks": true
+    },
+    {
+      "id": "MR03",
+      "mode": "partial-append",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 42,
+          "seconds": 0.7179999999934807,
+          "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n"
+          },
+          "executions": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 0.9690000000118744,
+          "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\nB-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true,
+        "duplicate_content": true,
+        "no_later_migration_first_run": true
+      },
+      "all_checks": true
+    },
+    {
+      "id": "MR04",
+      "mode": "partial-idempotent",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 42,
+          "seconds": 0.6870000000053551,
+          "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n"
+          },
+          "executions": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 0.9849999999860302,
+          "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true,
+        "single_content": true,
+        "no_later_migration_first_run": true
+      },
+      "all_checks": true
+    },
+    {
+      "id": "MR05",
+      "mode": "deferred",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 0,
+          "seconds": 0.7960000000020955,
+          "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\nupdate.migrationDeferred 020-b\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n"
+          },
+          "executions": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 1.0,
+          "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true,
+        "no_later_migration_first_run": true
+      },
+      "all_checks": true
+    },
+    {
+      "id": "MR06",
+      "mode": "old-state",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 0,
+          "seconds": 0.28200000000651926,
+          "stdout": "",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {},
+          "executions": []
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 0.29699999999138527,
+          "stdout": "",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {},
+          "executions": []
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true,
+        "configuration_missing": true
+      },
+      "all_checks": true
+    },
+    {
+      "id": "MR07",
+      "mode": "fresh-state",
+      "rounds": [
+        {
+          "iteration": 1,
+          "exit_code": 0,
+          "seconds": 1.312000000005355,
+          "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "iteration": 2,
+          "exit_code": 0,
+          "seconds": 0.28099999998812564,
+          "stdout": "",
+          "stderr": "",
+          "markers": [
+            "010-a.sh",
+            "020-b.sh",
+            "030-c.sh"
+          ],
+          "config": {
+            "config-a": "A-config\n",
+            "config-b": "B-config\n",
+            "config-c": "C-config\n"
+          },
+          "executions": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "checks": {
+        "first_exit": true,
+        "second_exit": true,
+        "execution_order": true,
+        "marker_count": true
+      },
+      "all_checks": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+import pathlib,os,sys,json
+R=pathlib.Path('/tmp/omarchy-agent-integration-supplement-20261202-01')
+source="import pathlib, os, json, subprocess, time, shlex, signal, hashlib\nROOT = pathlib.Path('/tmp/omarchy-agent-integration-supplement-20261202-01')\nPREVIOUS = pathlib.Path('/tmp/omarchy-agent-onboarding-from-zero-20261202-01')\nFIRST = pathlib.Path('/tmp/omarchy-agent-integration-20261202-01')\nPROGRAMS = {\n    'cline': [str(PREVIOUS/'packages/cline/bin/cline')],\n    'aider': [str(PREVIOUS/'packages/python/bin/python3.12'), '-B', '-m', 'aider'],\n    'mini': [str(PREVIOUS/'packages/python/bin/python3.12'), '-B', '-m', 'minisweagent.run.mini'],\n    'opencode': [str(FIRST/'portable/opencode/opencode')],\n    'goose': [str(FIRST/'portable/goose/goose')],\n}\n\ndef write(path, data, mode=0o644):\n    path = pathlib.Path(path)\n    assert path.is_relative_to(ROOT)\n    if isinstance(data, str): data = data.encode()\n    fd = os.open(path, os.O_CREAT|os.O_EXCL|os.O_WRONLY, mode)\n    with os.fdopen(fd, 'wb') as output: output.write(data)\n    assert path.read_bytes() == data\n\ndef case(name, agent=None):\n    assert name.replace('-', '').replace('_','').isalnum()\n    p = ROOT/'cases'/name\n    p.mkdir()\n    safe = ['DISPLAY','WAYLAND_DISPLAY','XDG_RUNTIME_DIR','DBUS_SESSION_BUS_ADDRESS','HYPRLAND_INSTANCE_SIGNATURE','XDG_SESSION_TYPE','TERM','COLORTERM']\n    env = {k: os.environ[k] for k in safe if k in os.environ}\n    dirs = {'HOME':p/'home','XDG_CONFIG_HOME':p/'home/.config','XDG_CACHE_HOME':p/'cache','XDG_DATA_HOME':p/'data','XDG_STATE_HOME':p/'state','TMPDIR':p/'tmp','MISE_DATA_DIR':p/'mise-data','MISE_CACHE_DIR':p/'mise-cache','MISE_CONFIG_DIR':p/'mise-config'}\n    for d in dirs.values(): d.mkdir(parents=True,exist_ok=True)\n    (p/'home/.local/bin').mkdir(parents=True)\n    (p/'work').mkdir()\n    env.update({k:str(v) for k,v in dirs.items()})\n    env.update({'PATH':str(ROOT/'bin')+':'+str(p/'home/.local/bin')+':/usr/bin:/bin','LANG':'C.UTF-8','NO_COLOR':'1','PYTHONDONTWRITEBYTECODE':'1','DISABLE_TELEMETRY':'1','DO_NOT_TRACK':'1','HTTP_PROXY':'http://127.0.0.1:9','HTTPS_PROXY':'http://127.0.0.1:9','http_proxy':'http://127.0.0.1:9','https_proxy':'http://127.0.0.1:9','NO_PROXY':'127.0.0.1,localhost','no_proxy':'127.0.0.1,localhost','LITELLM_LOCAL_MODEL_COST_MAP':'True','MISE_OFFLINE':'1','OMARCHY_PATH':'/usr/share/omarchy','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null','OPENCODE_DISABLE_AUTOUPDATE':'true','OPENCODE_DISABLE_DEFAULT_PLUGINS':'true'})\n    if agent in ['aider','mini']: env['PYTHONPATH']=str(PREVIOUS/'packages'/agent/'site-packages')\n    write(p/'environment.json',json.dumps(env,indent=2))\n    return p,env\n\ndef run(label,args,env,cwd,timeout=45,stdin=''):\n    cwd=pathlib.Path(cwd)\n    assert cwd.is_relative_to(ROOT)\n    print('$ '+shlex.join([str(a) for a in args]),flush=True)\n    start=time.monotonic()\n    proc=subprocess.Popen(args,env=env,cwd=cwd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)\n    timed_out=False\n    try: stdout,stderr=proc.communicate(stdin,timeout=timeout)\n    except subprocess.TimeoutExpired:\n        timed_out=True\n        assert os.getpgid(proc.pid)==proc.pid\n        os.killpg(proc.pid,signal.SIGTERM)\n        try: stdout,stderr=proc.communicate(timeout=8)\n        except subprocess.TimeoutExpired: raise RuntimeError('Owned test did not exit after SIGTERM; inspect before proceeding')\n    record={'command':list(args),'cwd':str(cwd),'exit_code':proc.returncode,'stdout':stdout,'stderr':stderr,'elapsed_seconds':round(time.monotonic()-start,3),'timed_out':timed_out}\n    write(ROOT/'evidence'/(label+'.json'),json.dumps(record,ensure_ascii=False,indent=2))\n    print('STDOUT:\\n'+stdout+'\\nSTDERR:\\n'+stderr+'\\nEXIT_CODE: '+str(proc.returncode)+'\\nSECONDS: '+str(record['elapsed_seconds']),flush=True)\n    return record\n"
+fd=os.open(R/'lab.py',os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o644)
+with os.fdopen(fd,'w') as f:f.write(source)
+assert (R/'lab.py').read_text()==source
+sys.path.insert(0,str(R))
+from lab import *
+
+p,env=case('capability-help')
+for name,args in [('cline-help',PROGRAMS['cline']+['--help']),('opencode-help',PROGRAMS['opencode']+['--help']),('opencode-debug-help',PROGRAMS['opencode']+['debug','--help']),('goose-run-help',PROGRAMS['goose']+['run','--help'])]:run(name,args,env,p/'work',timeout=45)
+for n in ['omarchy-provision-user']:
+ q=pathlib.Path('/usr/bin')/n
+ if q.exists():
+  text=q.read_text();write(ROOT/'originals'/n,text,0o755)
+  lines=text.splitlines()
+  for i,line in enumerate(lines):
+   if any(x in line for x in ['skills','AGENTS','CLAUDE','agent_instructions','agents/instructions']):print('PROVISION_CONTEXT',i+1,'\n'+'\n'.join(lines[max(0,i-4):i+9]))
+run('menu-locations',['rg','-n','-e','setup.default.agent','-e','menu.json','/usr/share/omarchy/default','/usr/share/omarchy/shell/plugins/menu/Menu.qml'],env,p/'work')
+for n in ['skills/omarchy/SKILL.md','skills/diagnose-crash/SKILL.md']:
+ q=pathlib.Path('/usr/share/omarchy/default/agents')/n
+ if q.exists():print('SKILL_SOURCE',n,'\n'+q.read_text());write(ROOT/'originals'/('skill-'+q.parent.name+'.md'),q.read_bytes())
+print('PREVIOUS_LAB\n'+(FIRST/'lab.py').read_text())
+for n in ['opencode-protocol','goose-protocol']:
+ q=FIRST/n/'home/.config'
+ for f in q.rglob('*'):
+  if f.is_file() and f.suffix in ['.yaml','.json'] and f.stat().st_size<5000:print('PREVIOUS_ISOLATED_CONFIG',str(f),'\n'+f.read_text())

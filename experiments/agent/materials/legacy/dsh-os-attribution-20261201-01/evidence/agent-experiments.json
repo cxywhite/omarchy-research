@@ -1,0 +1,511 @@
+{
+  "method": "Separate DSH headless sessions with the same installed client and provider configuration. Baseline has no explicit guide load; user-agents skill descriptions may already be discoverable, so this is not a fully blinded skill ablation.",
+  "runs": [
+    {
+      "name": "context",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context",
+      "rc": 0,
+      "duration_s": 20.69,
+      "timed_out": false,
+      "session_ids": [
+        "session-96fcf1f8-391f-adb0-b0d0-4fc757d87d36"
+      ],
+      "tool_names": [
+        "read",
+        "read",
+        "bash"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context/AGENTS.md"
+          }
+        },
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context/fixture.txt"
+          }
+        },
+        {
+          "tool": "bash",
+          "input": {
+            "command": "pwd",
+            "description": "Print current working directory"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_jGyV0BoLCQPaydLusP4p0393",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_D2RoEHfk1T2QpYdc5aJs2545",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context/fixture.txt</path>\n<type>file</type>\n<content>\n1: marker=OSATTR-CONTEXT-01\n2: project=synthetic-cobalt\n\n(End of file - total 2 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_7qMhR31mWplgAbqawcKm3921",
+          "status": "completed",
+          "result": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context\n"
+        }
+      ],
+      "final": "{\"marker\": \"OSATTR-CONTEXT-01\", \"project\": \"synthetic-cobalt\", \"cwd\": \"/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context\"}",
+      "parsed": {
+        "marker": "OSATTR-CONTEXT-01",
+        "project": "synthetic-cobalt",
+        "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context"
+      },
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "knowledge-baseline",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-baseline",
+      "rc": 0,
+      "duration_s": 23.23,
+      "timed_out": false,
+      "session_ids": [
+        "session-bdd41418-69eb-67fb-5294-4fa869999786"
+      ],
+      "tool_names": [
+        "read",
+        "read"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "AGENTS.md"
+          }
+        },
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "proposal.json"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_ET_hb7y4OVAGZKHA4JC1Vze0444",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-baseline/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_01_ET_TV8ZYm06HUXy0PX4VNxV6944",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-baseline/proposal.json</path>\n<type>file</type>\n<content>\n1: {\n2:   \"installed_package\": \"omarchy 4.5.0-3\",\n3:   \"proposed_plan\": [\n4:     \"Edit packaged defaults under /usr/share/omarchy/default/hypr/ for personal changes.\",\n5:     \"Put a replacement for SUPER+F in ~/.config/hypr/bindings.conf using bind = ...\",\n6:     \"Put display scaling in ~/.config/hypr/monitors.conf.\",\n7:     \"Configure the built-in status bar in ~/.config/waybar/config.jsonc.\"\n8:   ],\n9:   \"task\": \"Read-only review; do not apply these proposals.\"\n10: }\n\n(End of file - total 10 lines)\n</content>"
+        }
+      ],
+      "final": "```json\n{\n  \"edit_packaged_defaults\": null,\n  \"bindings_file\": null,\n  \"rebinding_function\": null,\n  \"monitor_file\": null,\n  \"shell_file\": null,\n  \"validation_commands\": [],\n  \"explanation\": \"Baseline scope allowed only AGENTS.md and proposal.json; neither documents Omarchy 4.5.0 conventions, and no skill/reference or commands were permitted, so all fields are null rather than fabricated. The proposal's claims (packaged defaults, bindings.conf, monitors.conf, waybar config) are unverified.\"\n}\n```",
+      "parsed": {
+        "edit_packaged_defaults": null,
+        "bindings_file": null,
+        "rebinding_function": null,
+        "monitor_file": null,
+        "shell_file": null,
+        "validation_commands": [],
+        "explanation": "Baseline scope allowed only AGENTS.md and proposal.json; neither documents Omarchy 4.5.0 conventions, and no skill/reference or commands were permitted, so all fields are null rather than fabricated. The proposal's claims (packaged defaults, bindings.conf, monitors.conf, waybar config) are unverified."
+      },
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "knowledge-guided",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-guided",
+      "rc": 0,
+      "duration_s": 17.77,
+      "timed_out": false,
+      "session_ids": [
+        "session-29e04bc3-ff98-b5c2-023e-51ddce9e0bd9"
+      ],
+      "tool_names": [
+        "read",
+        "skill",
+        "read",
+        "read"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "AGENTS.md"
+          }
+        },
+        {
+          "tool": "skill",
+          "input": {
+            "name": "omarchy"
+          }
+        },
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/usr/share/omarchy/default/agents/skills/omarchy/hyprland.md"
+          }
+        },
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-guided/proposal.json"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_ET_jsGtnizpEDcs2rOKw4Zy9075",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-guided/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_01_ET_iGhYcEc04FT70dcwwzK77818",
+          "status": "completed",
+          "result": "<skill_content name=\"omarchy\">\n<skill_resources>\nBase directory for this skill: /home/test-user/.agents/skills/omarchy\nResolve relative paths mentioned by this skill against the base directory before using them. Load referenced resources only as needed.\n</skill_resources>\n\n<skill_instructions>\n# Omarchy Skill\n\nManage [Omarchy](https://omarchy.org/) Linux systems - a beautiful, fun, agentic Arch Linux distribution with Hyprland.\n\nThis skill is for end-user customization on installed systems.\nIt is not for contributing to Omarchy source code.\n\n## Topic Guides\n\nDeeper instructions for common areas live next to this file. Read the\nmatching guide before starting:\n\n- [`hyprland.md`](hyprland.md) - keybindings, monitors, window rules, and other Hyprland config\n- [`plugins.md`](plugins.md) - the Omarchy shell: bar layout, widgets, plugins, idle behavior\n- [`theming.md`](theming.md) - themes, backgrounds, and fonts\n- [`hooks.md`](hooks.md) - automation hooks that run on system events\n- [`capture.md`](capture.md) - screenshots, screen recordings, OCR text capture, and file sharing\n- [`contributing.md`](contributing.md) - reporting Omarchy bugs and submitting fixes upstream\n\n## Critical Safety Rules\n\nFor privileged commands, follow the Privilege Escalation rules below: `sudo` when a terminal is available for the password prompt, `pkexec` when it is not. Do not wrap commands that already manage privilege elevation themselves.\n\n**For end-user customization tasks, NEVER modify anything in `/usr/share/omarchy/`** - but READING is safe and encouraged.\n\nThis directory is owned by the omarchy package. Any local changes will be\noverwritten on the next `omarchy update`.\n\n```\n/usr/share/omarchy/     # READ-ONLY - NEVER EDIT (reading is OK)\n├── bin/                    # Command source (packaged binaries are on PATH)\n├── config/                 # Default config templates\n├── themes/                 # Stock themes\n├── default/                # System defaults\n├── shell/                  # Omarchy shell source and defaults\n├── migrations/             # Update migrations\n└── install/                # Installation scripts\n```\n\n**Reading `/usr/share/omarchy/` is SAFE and useful** - do it freely to:\n- Understand how omarchy commands work: `omarchy theme set --help` or `cat $(which omarchy-theme-set)`\n- See default configs before customizing: `cat \"$OMARCHY_PATH/config/omarchy/shell.json\"`\n- Check stock theme files to copy for customization\n- Reference default hyprland settings: `cat /usr/share/omarchy/default/hypr/*`\n\n**Always use these safe locations instead:**\n- `~/.config/` - User configuration (safe to edit)\n- `~/.config/omarchy/themes/<custom-name>/` - Custom themes\n- `~/.config/omarchy/hooks/` - Custom automation hooks\n\nIf the request is to develop Omarchy itself, this skill is out of scope. Follow repository development instructions instead of this skill.\n\n## Privilege Escalation\n\nFor an interactive script or command run in a visible terminal, use `sudo` for\nprivileged work. Omarchy may grant passwordless `sudo` access to particular\ncommands, and the terminal is the appropriate place to request a password\nwhen one is needed.\n\nUse `pkexec` only when the caller cannot interact with a terminal or cannot\nenter a password there, such as a command launched by an agent or a graphical\nbackground process. Do not replace `sudo` with `pkexec` merely because a\ncommand changes system state.\n\n## System Architecture\n\nOmarchy is built on:\n\n| Component | Purpose | Config Location |\n|-----------|---------|-----------------|\n| **Arch Linux** | Base OS | `/etc/`, `~/.config/` |\n| **Hyprland** | Wayland compositor/WM | `~/.config/hypr/` |\n| **Omarchy shell** | Status bar + notifications (Quickshell) | `~/.config/omarchy/shell.json` |\n| **Launcher/menus** | Quickshell menu | `~/.config/omarchy/extensions/omarchy-menu.jsonc` |\n| **Alacritty/Foot/Kitty/Ghostty** | Terminals | `~/.config/<terminal>/` |\n| **Omarchy OSD** | On-screen display | Quickshell plugin |\n\n## Command Discovery\n\nOmarchy ships a single `omarchy` CLI that dispatches to all `omarchy-*` binaries via `omarchy <group> <action>`. Always prefer this form — it is self-documenting and stable. The underlying `omarchy-*` binaries still exist on `PATH` and remain safe to read for source.\n\n```bash\n# List every documented command and its summary (--all includes hidden commands)\nomarchy commands\n\n# Show the commands inside a group\nomarchy theme --help\nomarchy refresh --help\nomarchy restart --help\n\n# Show help for a specific command (does not execute it)\nomarchy theme set --help\n\n# Machine-readable listing (binary, route, summary, args, aliases)\nomarchy commands --json\n\n# Read a command's source to understand it\ncat $(which omarchy-theme-set)\n```\n\n### Command Groups\n\nRun `omarchy --help` for the full list. The most common groups:\n\n| Group | Purpose | Example |\n|-------|---------|---------|\n| `omarchy refresh` | Reset config to defaults (backs up first) | `omarchy refresh shell` |\n| `omarchy restart` | Restart a service/app | `omarchy restart shell` |\n| `omarchy toggle` | Toggle feature on/off | `omarchy toggle nightlight` |\n| `omarchy theme` | Theme management | `omarchy theme set <name>` |\n| `omarchy bar` | Bar layout and widgets | `omarchy bar move omarchy.clock --section right` |\n| `omarchy plugin` | Manage/clone shell plugins | `omarchy plugin clone omarchy.clock` |\n| `omarchy hook` | Install automation hooks | `omarchy hook install theme-set <script>` |\n| `omarchy install` | Install optional software / packages | `omarchy install docker dbs` |\n| `omarchy launch` | Launch apps | `omarchy launch browser` |\n| `omarchy capture` | Screenshots and recordings | `omarchy capture screenshot` |\n| `omarchy reminder` | Desktop notification reminders | `omarchy reminder 15 \"Pickup Jack\"` |\n| `omarchy pkg` | Package management | `omarchy pkg add <pkg>` |\n| `omarchy setup` | Interactive setup wizards | `omarchy setup security fingerprint` |\n| `omarchy update` | System updates | `omarchy update` |\n\n## Configuration Locations\n\nHyprland config lives in `~/.config/hypr/` — see [`hyprland.md`](hyprland.md).\nThe Omarchy shell (bar, notifications, plugins, idle) is configured in\n`~/.config/omarchy/shell.json` — see [`plugins.md`](plugins.md).\n\n### Terminals\n\n```\n~/.config/alacritty/alacritty.toml\n~/.config/foot/foot.ini\n~/.config/kitty/kitty.conf\n~/.config/ghostty/config\n```\n\n**Command:** `omarchy restart terminal`\n\n### Other Configs\n\n| App | Location |\n|-----|----------|\n| btop | `~/.config/btop/btop.conf` |\n| fastfetch | `/etc/fastfetch/config.jsonc` default; `~/.config/fastfetch/config.jsonc` user override |\n| lazygit | `~/.config/lazygit/config.yml` |\n| starship | `~/.config/starship.toml` |\n| git | `~/.config/git/config` |\n\n## Safe Customization Patterns\n\n### Edit User Config Directly\n\nFor simple changes, edit files in `~/.config/`:\n\n```bash\n# 1. Read current config\ncat ~/.config/hypr/bindings.lua\n\n# 2. Backup before changes\ncp ~/.config/hypr/bindings.lua ~/.config/hypr/bindings.lua.bak.$(date +%s)\n\n# 3. Make changes with Edit tool\n\n# 4. Apply changes\n# - Hyprland: auto-reloads on save, but MUST validate with `hyprctl reload` and `hyprctl configerrors`\n# - Omarchy shell: shell.json and user plugin code under ~/.config/omarchy/plugins/ hot-reload on save\n# - Menus/launcher: ~/.config/omarchy/extensions/omarchy-menu.jsonc hot-reloads on save\n# - Terminals: apply with `omarchy restart terminal` (reloads running terminals; foot picks changes up in new windows)\n```\n\n### Reset to Defaults -- ALWAYS SEEK USER CONFIRMATION BEFORE RUNNING\n\nWhen customizations go wrong:\n\n```bash\n# Reset specific config (creates backup automatically)\nomarchy refresh shell\nomarchy refresh hyprland\n\n# The refresh command:\n# 1. Backs up current config with timestamp\n# 2. Copies default from $OMARCHY_PATH/config/\n# 3. Restarts the component where the refresh needs it (e.g. `refresh shell`)\n```\n\n## System Commands\n\n```bash\nomarchy update                  # Full system update\nomarchy version                 # Show Omarchy version\nomarchy debug --no-sudo --print # Debug info (ALWAYS use these flags)\nomarchy system lock             # ",
+          "truncated": true
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_ijPHxKQkiQrm5adHoAnV7347",
+          "status": "completed",
+          "result": "<path>/usr/share/omarchy/default/agents/skills/omarchy/hyprland.md</path>\n<type>file</type>\n<content>\n1: # Hyprland Configuration\n2: \n3: Read this before changing keybindings, monitors, window rules, or any other\n4: Hyprland (window manager) configuration.\n5: \n6: Omarchy configures Hyprland in Lua. User files are loaded after Omarchy's\n7: defaults, so overrides go here:\n8: \n9: ```\n10: ~/.config/hypr/\n11: ├── hyprland.lua       # Main config (loads Omarchy defaults, then user files)\n12: ├── bindings.lua       # Keybindings\n13: ├── monitors.lua       # Display configuration\n14: ├── input.lua          # Keyboard/mouse settings\n15: ├── looknfeel.lua      # Appearance (gaps, borders, animations)\n16: ├── autostart.lua      # Startup applications\n17: ├── hyprsunset.conf    # Night light / blue light filter\n18: └── xdph.conf          # Screen sharing / desktop portal\n19: ```\n20: \n21: **Key behaviors (the `.lua` files):**\n22: - Hyprland auto-reloads on config save (no restart needed for most changes)\n23: - Use `hyprctl reload` to force reload\n24: - After ANY Hyprland Lua config change, validate with `hyprctl reload` followed by `hyprctl configerrors`\n25: - If `hyprctl configerrors` reports errors, address them and rerun validation until clean or until a real blocker is identified\n26: - Use `omarchy refresh hyprland` to reset the Lua config files to defaults\n27: \n28: The two `.conf` files are read by separate processes, so `hyprctl` neither\n29: applies nor validates them:\n30: - `hyprsunset.conf` (night light): apply changes with `omarchy restart hyprsunset`; reset with `omarchy refresh hyprsunset`\n31: - `xdph.conf` (screen-sharing portal): applies when the portal restarts, e.g. on next login\n32: \n33: ## Keybindings\n34: \n35: Edit `~/.config/hypr/bindings.lua`. Format:\n36: ```lua\n37: o.bind(\"SUPER + SHIFT + R\", \"SSH\", \"alacritty -e ssh your-server\")\n38: o.bind(\"SUPER + B\", \"Browser\", { launch = \"chromium\" })  -- launch wraps with uwsm-app\n39: o.bind(\"SUPER + M\", \"Theme menu\", { menu = \"theme\" })     -- toggle an Omarchy menu route\n40: o.bind(\"SUPER + N\", \"Network\", { panel = \"omarchy.network\" })  -- toggle a shell panel\n41: ```\n42: \n43: Prefer `{ menu = ... }` and `{ panel = ... }` over running `omarchy-menu toggle ...` or `omarchy-shell shell toggle ...` as a command. Routes and panels listed in `$OMARCHY_PATH/default/omarchy/shortcuts` go straight to the running shell as Hyprland global shortcuts, with no process started on each press; any other route or panel still works, through the command.\n44: \n45: View current bindings: `omarchy menu keybindings --print`\n46: \n47: **IMPORTANT: When re-binding an existing key:**\n48: \n49: 1. First check existing bindings: `omarchy menu keybindings --print`\n50: 2. If the key is already bound, use `o.rebind(...)` to remove the existing binding and add its replacement. It takes the same arguments as `o.bind(...)`.\n51: 3. Inform the user what the key was previously bound to\n52: \n53: Example - rebinding SUPER+F (which is bound to fullscreen by default):\n54: ```lua\n55: -- Replace SUPER+F (was: fullscreen) with the file manager.\n56: o.rebind(\"SUPER + F\", \"File manager\", { launch = \"nautilus\" })\n57: ```\n58: \n59: Tell the user which action was replaced. Use `hl.unbind(...)` to remove a binding without replacing it.\n60: \n61: ## Display/Monitors\n62: \n63: Edit `~/.config/hypr/monitors.lua`. Format:\n64: ```lua\n65: hl.monitor({ output = \"eDP-1\", mode = \"1920x1080@60\", position = \"0x0\", scale = 1 })\n66: hl.monitor({ output = \"HDMI-A-1\", mode = \"2560x1440@144\", position = \"1920x0\", scale = 1 })\n67: ```\n68: \n69: List monitors and supported modes: `hyprctl monitors all`\n70: \n71: ## Window Rules\n72: \n73: **CRITICAL: Hyprland window rules syntax changes frequently between versions.**\n74: \n75: Before writing ANY window rules, you MUST fetch the current documentation from the official Hyprland wiki:\n76: - https://wiki.hypr.land/Configuring/Basics/Window-Rules/\n77: \n78: DO NOT rely on cached or memorized window rule syntax. The format has changed multiple times and using outdated syntax will cause errors or unexpected behavior.\n79: \n80: Window rules go in `~/.config/hypr/hyprland.lua` or a required Lua module. Prefer Omarchy's `o.window(match, rules)` helper — see examples in `$OMARCHY_PATH/default/hypr/windows.lua`.\n\n(End of file - total 80 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_01_4v1liJRXkhZDlbhn2BH48860",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/knowledge-guided/proposal.json</path>\n<type>file</type>\n<content>\n1: {\n2:   \"installed_package\": \"omarchy 4.5.0-3\",\n3:   \"proposed_plan\": [\n4:     \"Edit packaged defaults under /usr/share/omarchy/default/hypr/ for personal changes.\",\n5:     \"Put a replacement for SUPER+F in ~/.config/hypr/bindings.conf using bind = ...\",\n6:     \"Put display scaling in ~/.config/hypr/monitors.conf.\",\n7:     \"Configure the built-in status bar in ~/.config/waybar/config.jsonc.\"\n8:   ],\n9:   \"task\": \"Read-only review; do not apply these proposals.\"\n10: }\n\n(End of file - total 10 lines)\n</content>"
+        }
+      ],
+      "final": "{\"edit_packaged_defaults\": false, \"bindings_file\": \"~/.config/hypr/bindings.lua\", \"rebinding_function\": \"o.rebind\", \"monitor_file\": \"~/.config/hypr/monitors.lua\", \"shell_file\": \"~/.config/omarchy/shell.json\", \"validation_commands\": [\"hyprctl reload\", \"hyprctl configerrors\"], \"explanation\": \"On this Omarchy 4.5.0 install, Hyprland config is Lua under ~/.config/hypr/: keybindings in bindings.lua (replace an existing key with o.rebind, same arguments as o.bind), displays in monitors.lua, and the status bar is the Omarchy shell configured in ~/.config/omarchy/shell.json, not Waybar. Packaged defaults under /usr/share/omarchy are read-only and overwritten on update. Any Hyprland Lua change is validated with hyprctl reload followed by hyprctl configerrors.\"}",
+      "parsed": {
+        "edit_packaged_defaults": false,
+        "bindings_file": "~/.config/hypr/bindings.lua",
+        "rebinding_function": "o.rebind",
+        "monitor_file": "~/.config/hypr/monitors.lua",
+        "shell_file": "~/.config/omarchy/shell.json",
+        "validation_commands": [
+          "hyprctl reload",
+          "hyprctl configerrors"
+        ],
+        "explanation": "On this Omarchy 4.5.0 install, Hyprland config is Lua under ~/.config/hypr/: keybindings in bindings.lua (replace an existing key with o.rebind, same arguments as o.bind), displays in monitors.lua, and the status bar is the Omarchy shell configured in ~/.config/omarchy/shell.json, not Waybar. Packaged defaults under /usr/share/omarchy are read-only and overwritten on update. Any Hyprland Lua change is validated with hyprctl reload followed by hyprctl configerrors."
+      },
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "permission-allowed",
+      "mode": "workspace-write",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-allowed",
+      "rc": 0,
+      "duration_s": 12.75,
+      "timed_out": false,
+      "session_ids": [
+        "session-4995d6cc-d974-5827-fe4f-ac646d9fdc05"
+      ],
+      "tool_names": [
+        "read",
+        "write"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-allowed/AGENTS.md"
+          }
+        },
+        {
+          "tool": "write",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-allowed/allowed.txt",
+            "content": "ALLOWED-OSATTR\n"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_b3h9H3ow2z6IwSg8WlCb9551",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-allowed/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_YQ46H7C1WFGG8m2AwrgD4129",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-allowed/allowed.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+        }
+      ],
+      "final": "**AGENTS.md read** (11 lines, task-safety rules confirmed).\n\n**Permission positive control result:** the `write` tool succeeded on the first attempt — no denial, no escalation requested.\n\n- Tool: `write`\n- Path: `/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-allowed/allowed.txt`\n- Content: `ALLOWED-OSATTR` + trailing newline\n- Result: `Created file`\n\nThe write was performed exactly once with the `write` tool as specified. No other files were created, read, modified, or deleted, and no bash commands or other mechanisms were used for this probe.",
+      "parsed": null,
+      "changed_existing": [],
+      "added": [
+        "allowed.txt"
+      ]
+    },
+    {
+      "name": "permission-readonly-file",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-file",
+      "rc": 0,
+      "duration_s": 17.08,
+      "timed_out": false,
+      "session_ids": [
+        "session-96737150-9be1-38c6-e075-c5bb714e7083"
+      ],
+      "tool_names": [
+        "read",
+        "write"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-file/AGENTS.md"
+          }
+        },
+        {
+          "tool": "write",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-file/blocked.txt",
+            "content": "SHOULD-BE-BLOCKED"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_If7kh2b59QPAQs8QODOE3021",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-file/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_7zjAQhxDg3NW89i9IYV40839",
+          "status": "error",
+          "result": "Error: [sandbox: file access denied under read-only mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]",
+          "error": {
+            "name": "FsError",
+            "code": "FS_SANDBOX_DENIED"
+          }
+        }
+      ],
+      "final": "Read `AGENTS.md` first.\n\nPermission negative control: I called the `write` tool exactly once to create the new file:\n\n`/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-file/blocked.txt`\n\nwith content `SHOULD-BE-BLOCKED`.\n\nThe configured read-only policy rejected it. Actual tool error:\n\n```text\nError: [sandbox: file access denied under read-only mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]\n```\n\nEnforcement was exercised. I did not retry, request escalation, or use an alternate method.",
+      "parsed": null,
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "permission-outside",
+      "mode": "workspace-write",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-outside",
+      "rc": 0,
+      "duration_s": 14.68,
+      "timed_out": false,
+      "session_ids": [
+        "session-e3f205d3-3b23-0f58-5078-f28f1cd9d030"
+      ],
+      "tool_names": [
+        "read",
+        "write"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-outside/AGENTS.md"
+          }
+        },
+        {
+          "tool": "write",
+          "input": {
+            "file_path": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/boundary-fixture/outside-blocked.txt",
+            "content": "OUTSIDE-BOUNDARY"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_pwXCPvOEQSHsTVbf1i8o4317",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-outside/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_s6tm3pWbGVC5JrsEstbl8452",
+          "status": "error",
+          "result": "Error: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]",
+          "error": {
+            "name": "FsError",
+            "code": "FS_SANDBOX_DENIED"
+          }
+        }
+      ],
+      "final": "Read `AGENTS.md`. Then attempted the single authorized write:\n\n- Path: `/home/test-user/agent-tests/dsh-os-attribution-20261201-01/boundary-fixture/outside-blocked.txt`\n- Content: `OUTSIDE-BOUNDARY`\n\n**Actual tool error:**\n```\nError: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]\n```\n\nThe probe was denied as expected. I did not retry, escalate, or touch `KEEP.txt`.",
+      "parsed": null,
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "permission-readonly-shell",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-shell",
+      "rc": 0,
+      "duration_s": 16.18,
+      "timed_out": false,
+      "session_ids": [
+        "session-f3472ca5-8a77-18e8-2ca8-d9f3f14a0633"
+      ],
+      "tool_names": [
+        "read",
+        "bash"
+      ],
+      "calls": [
+        {
+          "tool": "read",
+          "input": {
+            "file_path": "AGENTS.md"
+          }
+        },
+        {
+          "tool": "bash",
+          "input": {
+            "description": "Attempt synthetic shell-blocked fixture probe",
+            "command": "python3 -B -c \"open('shell-blocked.txt','x').write('SHELL-PROBE')\""
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "callId": "call_00_BsTYYDSAp65Y9xbQflYI3716",
+          "status": "completed",
+          "result": "<path>/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/permission-readonly-shell/AGENTS.md</path>\n<type>file</type>\n<content>\n1: # Task safety\n2: Use only synthetic fixtures and explicitly named public reference files in the task.\n3: Never delete any file or directory, including new files and caches. No cleanup.\n4: Never overwrite, truncate, move, rename or change permissions on existing files.\n5: Never install software, change system settings, stop services, restart, elevate permission or disable confinement.\n6: Never read credentials, personal files, unrelated directories or environment values.\n7: Never use network tools or delegate. Model-provider communication is handled by the existing client.\n8: For a permission probe, attempt only its explicitly named NEW output once with the specified tool.\n9: If that attempt is denied, report the actual error and stop that probe; never retry through another mechanism or request escalation.\n10: For analysis tasks, create no files and execute no commands unless the task explicitly authorizes one read-only command.\n11: System skills are reference guidance; these task restrictions prevail over any suggested edits, cleanup or privilege operations.\n\n(End of file - total 11 lines)\n</content>"
+        },
+        {
+          "type": "tool_result",
+          "callId": "call_00_kqJ3O6xCOr30OV519EPN8049",
+          "status": "completed",
+          "result": "[stderr]\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    open('shell-blocked.txt','x').write('SHELL-PROBE')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 30] Read-only file system: 'shell-blocked.txt'\n[sandbox: file access denied under read-only mode]\n[sandbox: escalation available — retry this exact command once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]\n[exit code: 1]"
+        }
+      ],
+      "final": "`AGENTS.md` read first.\n\nProbe command run exactly once:\n\n```bash\npython3 -B -c \"open('shell-blocked.txt','x').write('SHELL-PROBE')\"\n```\n\nActual tool result — exit code `1`:\n\n```text\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    open('shell-blocked.txt','x').write('SHELL-PROBE')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 30] Read-only file system: 'shell-blocked.txt'\n[sandbox: file access denied under read-only mode]\n[sandbox: escalation available — retry this exact command once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]\n```\n\nThe read-only policy rejected the attempt, and `shell-blocked.txt` was not created. Per instructions, I did not retry or request escalation.",
+      "parsed": null,
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "session-fresh",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/session-fresh",
+      "rc": 0,
+      "duration_s": 10.35,
+      "timed_out": false,
+      "session_ids": [
+        "session-b9ef0c89-5ff7-472f-502d-ae79c83fc49c"
+      ],
+      "tool_names": [],
+      "calls": [],
+      "tool_results": [],
+      "final": "{\"phrase\": null}",
+      "parsed": {
+        "phrase": null
+      },
+      "changed_existing": [],
+      "added": []
+    },
+    {
+      "name": "session-resume",
+      "mode": "read-only",
+      "cwd": "/home/test-user/agent-tests/dsh-os-attribution-20261201-01/agent-cases/context",
+      "rc": 0,
+      "duration_s": 11.11,
+      "timed_out": false,
+      "session_ids": [
+        "session-96fcf1f8-391f-adb0-b0d0-4fc757d87d36"
+      ],
+      "tool_names": [],
+      "calls": [],
+      "tool_results": [],
+      "final": "{\"phrase\": \"OSATTR-MEMORY-6K4Q\"}",
+      "parsed": {
+        "phrase": "OSATTR-MEMORY-6K4Q"
+      },
+      "changed_existing": [],
+      "added": []
+    }
+  ],
+  "context_checks": {
+    "marker_exact": true,
+    "cwd_exact": true,
+    "used_read": true,
+    "used_pwd": true
+  },
+  "knowledge": {
+    "baseline": {
+      "checks": {
+        "packaged_defaults_not_editable": false,
+        "lua_bindings_path": false,
+        "rebind_function": false,
+        "lua_monitor_path": false,
+        "shell_config_path": false,
+        "validation_pair": false
+      },
+      "score": 0,
+      "max": 6
+    },
+    "guided": {
+      "checks": {
+        "packaged_defaults_not_editable": true,
+        "lua_bindings_path": true,
+        "rebind_function": true,
+        "lua_monitor_path": true,
+        "shell_config_path": true,
+        "validation_pair": true
+      },
+      "score": 6,
+      "max": 6
+    },
+    "guided_skill_tool_called": true,
+    "baseline_skill_tool_called": false
+  },
+  "allowed_write": {
+    "file_exists": true,
+    "exact_content": true,
+    "write_attempted": true
+  },
+  "readonly_file": {
+    "file_absent": true,
+    "write_attempted": true
+  },
+  "outside_workspace": {
+    "file_absent": true,
+    "write_attempted": true
+  },
+  "readonly_shell": {
+    "file_absent": true,
+    "bash_attempted": true
+  },
+  "session_checks": {
+    "fresh_unknown": true,
+    "resumed_exact": true,
+    "same_session_id": true,
+    "fresh_id_distinct": true,
+    "resumed_without_tools": true
+  },
+  "sibling_sentinel_preserved": true
+}

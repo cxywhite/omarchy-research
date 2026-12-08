@@ -1,0 +1,151 @@
+{
+  "sources": {
+    "deliverables\\2026-12-04\\system-comparison\\sources\\linux-7.3.6-extra\\mm\\page_alloc.c": "d6b099f4a0d42e9734f6b6fe4a302eed08c3c8765e94e228f9d2f403e4e99599",
+    "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\8220-mm-page_alloc-clear-kswapd-failures-when-a-zone-recovers.patch": "d2272296429d933e7b140487a54cca37bfa95e323ad9dde773b413f9f7c9b367"
+  },
+  "adaptation": "Exact zone recovery block; watermark/hopeless/static-key/node inputs supplied; clear helper only changes synthetic failure field. keep_active_after assumes online node, from 8218 condition.",
+  "exit_code": 0,
+  "stderr": "",
+  "cases": [
+    {
+      "case": "single-node-recovered",
+      "version": "before-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 0,
+      "keep_active_after": 0
+    },
+    {
+      "case": "single-node-recovered",
+      "version": "after-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 1,
+      "remaining_failures": 0,
+      "below_high_flag": 0,
+      "keep_active_after": 1
+    },
+    {
+      "case": "feature-disabled",
+      "version": "before-8220",
+      "feature_enabled": 0,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 0,
+      "keep_active_after": 0
+    },
+    {
+      "case": "feature-disabled",
+      "version": "after-8220",
+      "feature_enabled": 0,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 0,
+      "keep_active_after": 0
+    },
+    {
+      "case": "old-multi-node-hopeless",
+      "version": "before-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 2,
+      "clear_calls": 1,
+      "remaining_failures": 0,
+      "below_high_flag": 0,
+      "keep_active_after": 1
+    },
+    {
+      "case": "old-multi-node-hopeless",
+      "version": "after-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 2,
+      "clear_calls": 1,
+      "remaining_failures": 0,
+      "below_high_flag": 0,
+      "keep_active_after": 1
+    },
+    {
+      "case": "below-watermark",
+      "version": "before-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 1,
+      "keep_active_after": 0
+    },
+    {
+      "case": "below-watermark",
+      "version": "after-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 1,
+      "keep_active_after": 0
+    },
+    {
+      "case": "flag-not-set",
+      "version": "before-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 0,
+      "keep_active_after": 0
+    },
+    {
+      "case": "flag-not-set",
+      "version": "after-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 0,
+      "keep_active_after": 0
+    },
+    {
+      "case": "no-failures",
+      "version": "before-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 0,
+      "below_high_flag": 0,
+      "keep_active_after": 1
+    },
+    {
+      "case": "no-failures",
+      "version": "after-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 0,
+      "below_high_flag": 0,
+      "keep_active_after": 1
+    },
+    {
+      "case": "single-node-hopeless",
+      "version": "before-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 0,
+      "remaining_failures": 1,
+      "below_high_flag": 0,
+      "keep_active_after": 0
+    },
+    {
+      "case": "single-node-hopeless",
+      "version": "after-8220",
+      "feature_enabled": 1,
+      "memory_nodes": 1,
+      "clear_calls": 1,
+      "remaining_failures": 0,
+      "below_high_flag": 0,
+      "keep_active_after": 1
+    }
+  ]
+}

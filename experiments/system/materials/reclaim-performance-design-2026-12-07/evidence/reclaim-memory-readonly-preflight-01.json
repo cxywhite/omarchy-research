@@ -1,0 +1,8 @@
+{
+  "started_at_utc": "2026-12-07T04:59:58.301872+00:00",
+  "command": "printf 'MODULE_DIRS\\n'; ls -1 /usr/lib/modules; printf '\\nCURRENT_BOOT\\n'; cat /proc/cmdline; printf '\\nMEMORY_FEATURES\\n'; cat /sys/kernel/mm/transparent_hugepage/enabled /sys/kernel/mm/transparent_hugepage/defrag; printf '\\nREADABLE_TRACE\\n'; test -r /sys/kernel/tracing/available_events && grep -E 'vmscan|compaction|xe.*(shrink|evict)' /sys/kernel/tracing/available_events; printf '\\nPATCH_SYMBOLS\\n'; grep -E 'kswapd_request_fold|kswapd_reset_on_recovery|xe_shrinker' /proc/kallsyms; true",
+  "script": null,
+  "exit_code": 0,
+  "stdout": "MODULE_DIRS\n7.3.6-arch1-2\n\nCURRENT_BOOT\nBOOT_IMAGE=/boot/vmlinuz-linux root=UUID=e5de3c25-4c5e-aea9-4d0a-69c9098a2bd5 rw net.ifnames=0 rootflags=compress=zstd:1 console=tty0 console=ttyS0,115200\n\nMEMORY_FEATURES\n[always] madvise never\nalways defer defer+madvise [madvise] never\n\nREADABLE_TRACE\n\nPATCH_SYMBOLS\n",
+  "stderr": ""
+}

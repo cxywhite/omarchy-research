@@ -1,0 +1,50 @@
+{
+  "agent": "codex",
+  "model": "gpt-6.2-sol",
+  "client_rc": 0,
+  "elapsed_s": 5.109,
+  "answers": [
+    "{\"code\": \"def merge_intervals(intervals):\\n    merged = []\\n    for start, end in sorted(intervals):\\n        if merged and start <= merged[-1][1]:\\n            merged[-1][1] = max(merged[-1][1], end)\\n        else:\\n            merged.append([start, end])\\n    return merged\"}"
+  ],
+  "requests": [
+    {
+      "kind": "blocked_auxiliary_destination",
+      "host": "api.github.com"
+    },
+    {
+      "kind": "blocked_auxiliary_destination",
+      "host": "chatgpt.com"
+    },
+    {
+      "kind": "model_request",
+      "number": 10,
+      "model": "gpt-6.2-sol",
+      "route": "/v1/responses",
+      "stream": true,
+      "request_bytes": 59188,
+      "tool_count": 0,
+      "reasoning": {
+        "effort": "low",
+        "context": "all_turns"
+      },
+      "status": 200,
+      "usage": {
+        "input_tokens": 11468,
+        "input_tokens_details": {
+          "cached_tokens": 10063
+        },
+        "output_tokens": 113,
+        "output_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "total_tokens": 11581
+      },
+      "elapsed_s": 4.484
+    },
+    {
+      "kind": "blocked_auxiliary_destination",
+      "host": "ab.chatgpt.com"
+    }
+  ],
+  "error": null
+}

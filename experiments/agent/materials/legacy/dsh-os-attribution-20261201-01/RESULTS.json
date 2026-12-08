@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "environment": {
+    "omarchy_package": "4.5.0-3",
+    "dsh_version": "0.2.2-rc.5",
+    "default_agent": "dsh"
+  },
+  "coverage": {
+    "actual_dsh_invocations": 9,
+    "installed_script_probe_invocations": 4,
+    "synthetic_crash_events": 7,
+    "recorded_notifications": 2,
+    "dsh_elapsed_seconds": 143.84
+  },
+  "findings": {
+    "native_entry": {
+      "level": "installed scripts with record-only adapters",
+      "working_directory_preserved": true,
+      "home_entry_directory": "/home/test-user/Work",
+      "prompt_transport": "clipboard; not a seeded model request",
+      "captured_dsh_mode": "danger-full-access",
+      "full_access_agent_actually_started": false
+    },
+    "knowledge": {
+      "level": "one paired case; actual DSH calls",
+      "baseline_answered": 0,
+      "baseline_abstained": 6,
+      "guided_correct": 6,
+      "guided_total": 6,
+      "skill_tool_observed": true,
+      "fully_blinded_ablation": false
+    },
+    "events": {
+      "level": "unmodified watcher plus synthetic journal and record-only adapters",
+      "dedup_and_filter_observed": true,
+      "real_crash_or_notification_clicked": false,
+      "original_expected_argv_assertion": false,
+      "reviewed_against_source": true
+    },
+    "state": {
+      "level": "fresh-process DSH resume plus source audit",
+      "fresh_session_phrase": null,
+      "resumed_phrase_exact": true,
+      "resumed_without_tools": true,
+      "task_conversation_owner": "DSH",
+      "service_process_lifecycle": "systemd"
+    },
+    "permissions": {
+      "level": "actual tool and subprocess attempts",
+      "allowed_new_file": true,
+      "readonly_file_error": "FS_SANDBOX_DENIED",
+      "outside_workspace_error": "FS_SANDBOX_DENIED",
+      "readonly_subprocess_error": "OSError Errno 30: Read-only file system",
+      "permission_escalated": false
+    }
+  },
+  "integrity": {
+    "baseline_files_unchanged": 6,
+    "previous_app_files_unchanged": 4,
+    "case_originals_preserved": true,
+    "only_expected_agent_output": "permission-allowed/allowed.txt",
+    "services_active": 3,
+    "temporary_bridge_closed": true
+  },
+  "limits": [
+    "One knowledge pair, not statistical evidence or a fully blinded skill ablation.",
+    "No real crash, core extraction, desktop click-to-model chain or full-access launch.",
+    "No cross-OS comparison or multi-agent shared-state/permission test.",
+    "Filesystem write probes do not establish network/process/privacy isolation.",
+    "Integrity checks cover named files, not the full filesystem."
+  ],
+  "deviations": [
+    "One notification-argv expectation used raw process comm; source review showed executable basename was intentional. Original failed assertion retained.",
+    "A stale VirtualBox framebuffer caused one input to reach an existing terminal and end in command-not-found. Later work used a newly verified terminal. Credentials are not repeated in the report."
+  ]
+}

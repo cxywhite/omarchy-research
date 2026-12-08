@@ -1,0 +1,33 @@
+{
+  "id": "LR001",
+  "label": "saved Codex routing restores directory session and account pin",
+  "script": "stock/resume-route-only.sh",
+  "input": [],
+  "environment_overrides": {
+    "FIXTURE_STATE": "{\"agent\": \"codex\", \"session\": \"fixture-session\", \"continue_last\": false, \"dir\": \"/d/VMs/Omarchy/deliverables/2026-12-03/tmp/system-agent-workflows/tests/run-02/work\", \"prompt\": \"登录后读取合成日志\", \"app_id\": \"org.omarchy.agent\", \"account_env_name\": \"CODEX_HOME\", \"account_env_value\": \"/fixture/account-a\"}"
+  },
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "events": [
+    {
+      "kind": "launch",
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "-u",
+        "CODEX_HOME",
+        "OMARCHY_AGENT_CODEX_HOME=/fixture/account-a",
+        "CODEX_HOME=/fixture/account-a",
+        "codex",
+        "--approve-for-me",
+        "resume",
+        "fixture-session",
+        "--",
+        "登录后读取合成日志"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work"
+    }
+  ],
+  "passed": true
+}

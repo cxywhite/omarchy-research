@@ -1,0 +1,2610 @@
+{
+  "source_commit": "a2bdadce7a844bcb66618d3ad602aeb585fccbb9",
+  "source_sha256": "502f12d9cb677ff613b248e58cf862c226fd88019ff2adf546707eb60c1190b3",
+  "source_url": "https://github.com/omacom/omarchy-local-ai/blob/a2bdadce7a844bcb66618d3ad602aeb585fccbb9/agent_local.py",
+  "source_functions": {
+    "LocalError": [
+      180,
+      186
+    ],
+    "fits": [
+      1395,
+      1403
+    ],
+    "pick_variant": [
+      1406,
+      1421
+    ],
+    "start_needs_gib": [
+      2850,
+      2855
+    ],
+    "_pick_to_stop": [
+      2877,
+      2891
+    ],
+    "make_room": [
+      2894,
+      2962
+    ],
+    "check_headroom": [
+      2965,
+      2988
+    ],
+    "_use_setup": [
+      4114,
+      4235
+    ],
+    "_start": [
+      5034,
+      5095
+    ]
+  },
+  "method": "Original functions with synthetic hardware and in-memory service/file/cache/time stubs.",
+  "real_models_started_or_stopped": 0,
+  "real_system_commands_executed": 0,
+  "cases": [
+    {
+      "id": "C01",
+      "scenario": "大档放不下时，选择配方中较小的一档",
+      "input": {
+        "recipe": {
+          "variant": [
+            {
+              "ctx": 65536,
+              "peak_ram_gib": 40,
+              "peak_gpu_gib": 16
+            },
+            {
+              "ctx": 32768,
+              "peak_ram_gib": 20,
+              "peak_gpu_gib": 12
+            }
+          ]
+        },
+        "ram_gib": 32,
+        "gpu_gib": 16,
+        "ctx": null
+      },
+      "actual": {
+        "ctx": 32768,
+        "reason": ""
+      },
+      "expected_ctx": 32768,
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "scenario": "所有档都超出机器容量时，没有可用配置",
+      "input": {
+        "recipe": {
+          "variant": [
+            {
+              "ctx": 65536,
+              "peak_ram_gib": 40,
+              "peak_gpu_gib": 16
+            },
+            {
+              "ctx": 32768,
+              "peak_ram_gib": 20,
+              "peak_gpu_gib": 12
+            }
+          ]
+        },
+        "ram_gib": 16,
+        "gpu_gib": 16,
+        "ctx": null
+      },
+      "actual": {
+        "ctx": null,
+        "reason": "needs 20 GiB RAM plus 8 GiB for the desktop, this machine has 16.0"
+      },
+      "expected_ctx": null,
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "scenario": "显式指定大档时，不自动改用较小档",
+      "input": {
+        "recipe": {
+          "variant": [
+            {
+              "ctx": 65536,
+              "peak_ram_gib": 40,
+              "peak_gpu_gib": 16
+            },
+            {
+              "ctx": 32768,
+              "peak_ram_gib": 20,
+              "peak_gpu_gib": 12
+            }
+          ]
+        },
+        "ram_gib": 32,
+        "gpu_gib": 16,
+        "ctx": 65536
+      },
+      "actual": {
+        "ctx": null,
+        "reason": "needs 40 GiB RAM plus 8 GiB for the desktop, this machine has 32.0"
+      },
+      "expected_ctx": null,
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "scenario": "RAM 足够但 GPU 总容量不足时拒绝该档",
+      "input": {
+        "ram_gib": 64,
+        "gpu_gib": 24,
+        "peak_ram_gib": 20,
+        "peak_gpu_gib": 25
+      },
+      "actual": {
+        "fits": false,
+        "reason": "needs 25 GiB GPU-addressable memory, this GPU has 24.0"
+      },
+      "passed": true
+    },
+    {
+      "id": "R01",
+      "scenario": "剩余资源足够：普通启动保留旧模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 26,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        }
+      },
+      "actual": {
+        "return": 0,
+        "error": null,
+        "stop_requests": [],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-a"
+        ],
+        "simulated_wait_cycles": 0,
+        "saved_started": null,
+        "messages": [
+          "Started new-model at fixture-endpoint"
+        ],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_cache_operation_stub",
+            "args": [
+              20
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "reset-failed",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "start",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "remember_model_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/load-duration"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "warmup_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              6.0,
+              4.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/manifest.json"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": false,
+        "stop_requests": [],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-a"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "scenario": "剩余 RAM 不够：普通启动报错，旧模型保留",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 8,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        }
+      },
+      "actual": {
+        "return": null,
+        "error": "Not enough free memory right now: the model needs 20 GiB RAM and 8 GiB GPU-addressable; 8.0 GiB RAM and 12.0 GiB GPU are free.\nLocal models running: old-a (stop one with: omarchy models stop <recipe>)\nLargest memory users: fixture-desktop (18.0 GiB)",
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a"
+        ],
+        "simulated_wait_cycles": 15,
+        "saved_started": null,
+        "messages": [],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "record_error_stub",
+            "args": [
+              "new-model",
+              "Not enough memory to start model (needs 20 GiB)"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": true,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "scenario": "允许腾资源：停止足够的一项，再启动新模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 8,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ],
+          "old-c": [
+            8,
+            0
+          ]
+        },
+        "make_room": true
+      },
+      "actual": {
+        "return": 0,
+        "error": null,
+        "stop_requests": [
+          "old-a"
+        ],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-c"
+        ],
+        "simulated_wait_cycles": 0,
+        "saved_started": null,
+        "messages": [
+          "Stopping old-a to make room",
+          "Started new-model at fixture-endpoint"
+        ],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "stop_request_stub",
+            "args": [
+              "old-a"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              20.0,
+              20.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_cache_operation_stub",
+            "args": [
+              20
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              20.0,
+              20.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "reset-failed",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "start",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "remember_model_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/load-duration"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "warmup_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              0.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/manifest.json"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": false,
+        "stop_requests": [
+          "old-a"
+        ],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-c"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "scenario": "停掉所有候选仍不够：不发停止请求，启动报错",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 8,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            4,
+            4
+          ],
+          "old-c": [
+            6,
+            0
+          ]
+        },
+        "make_room": true
+      },
+      "actual": {
+        "return": null,
+        "error": "Not enough free memory right now: the model needs 20 GiB RAM and 8 GiB GPU-addressable; 8.0 GiB RAM and 12.0 GiB GPU are free.\nLocal models running: old-a, old-c (stop one with: omarchy models stop <recipe>)\nLargest memory users: fixture-desktop (18.0 GiB)",
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a",
+          "old-c"
+        ],
+        "simulated_wait_cycles": 15,
+        "saved_started": null,
+        "messages": [],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "record_error_stub",
+            "args": [
+              "new-model",
+              "Not enough memory to start model (needs 20 GiB)"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": true,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a",
+          "old-c"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R05",
+      "scenario": "资源已足够：即使允许腾资源也不停旧模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 26,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        },
+        "make_room": true
+      },
+      "actual": {
+        "return": 0,
+        "error": null,
+        "stop_requests": [],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-a"
+        ],
+        "simulated_wait_cycles": 0,
+        "saved_started": null,
+        "messages": [
+          "Started new-model at fixture-endpoint"
+        ],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_cache_operation_stub",
+            "args": [
+              20
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "reset-failed",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "start",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "remember_model_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/load-duration"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "warmup_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              6.0,
+              4.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/manifest.json"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": false,
+        "stop_requests": [],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-a"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R06",
+      "scenario": "RAM 足够、显存不够：选择占用目标 GPU 的模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 26,
+        "gpu_free": 2,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ],
+          "old-c": [
+            4,
+            0
+          ]
+        },
+        "make_room": true
+      },
+      "actual": {
+        "return": 0,
+        "error": null,
+        "stop_requests": [
+          "old-a"
+        ],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-c"
+        ],
+        "simulated_wait_cycles": 0,
+        "saved_started": null,
+        "messages": [
+          "Stopping old-a to make room",
+          "Started new-model at fixture-endpoint"
+        ],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "stop_request_stub",
+            "args": [
+              "old-a"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              38.0,
+              10.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_cache_operation_stub",
+            "args": [
+              20
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              38.0,
+              10.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "reset-failed",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_control_stub",
+            "args": [
+              "start",
+              "fixture-unit:new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "remember_model_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/load-duration"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "warmup_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              18.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_write_stub",
+            "args": [
+              "fixture/manifest.json"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": false,
+        "stop_requests": [
+          "old-a"
+        ],
+        "start_requests": [
+          "new-model"
+        ],
+        "remaining_running": [
+          "new-model",
+          "old-c"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R07",
+      "scenario": "普通启动遇到显存不足：报错并保留旧模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 26,
+        "gpu_free": 2,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        }
+      },
+      "actual": {
+        "return": null,
+        "error": "Not enough free memory right now: the model needs 20 GiB RAM and 8 GiB GPU-addressable; 26.0 GiB RAM and 2.0 GiB GPU are free.\nLocal models running: old-a (stop one with: omarchy models stop <recipe>)\nLargest memory users: fixture-desktop (18.0 GiB)",
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a"
+        ],
+        "simulated_wait_cycles": 15,
+        "saved_started": null,
+        "messages": [],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              2.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "record_error_stub",
+            "args": [
+              "new-model",
+              "Not enough memory to start model (needs 20 GiB)"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": true,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a"
+        ],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "R08",
+      "scenario": "发出停止请求后仍未腾出内存：复查失败，不启动新模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 8,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        },
+        "make_room": true,
+        "release": false
+      },
+      "actual": {
+        "return": null,
+        "error": "Not enough free memory right now: the model needs 20 GiB RAM and 8 GiB GPU-addressable; 8.0 GiB RAM and 12.0 GiB GPU are free.\nLargest memory users: fixture-desktop (18.0 GiB)",
+        "stop_requests": [
+          "old-a"
+        ],
+        "start_requests": [],
+        "remaining_running": [],
+        "simulated_wait_cycles": 15,
+        "saved_started": null,
+        "messages": [
+          "Stopping old-a to make room"
+        ],
+        "events": [
+          {
+            "action": "repair_hooks_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "stop_request_stub",
+            "args": [
+              "old-a"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "weight_cache_operation_stub",
+            "args": [],
+            "kwargs": {
+              "keep": [
+                "new-model"
+              ]
+            }
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "record_error_stub",
+            "args": [
+              "new-model",
+              "Not enough memory to start model (needs 20 GiB)"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": true,
+        "stop_requests": [
+          "old-a"
+        ],
+        "start_requests": [],
+        "remaining_running": [],
+        "saved_started": null
+      },
+      "passed": true
+    },
+    {
+      "id": "I01",
+      "scenario": "首次安装后资源不够：保存为已安装、未启动",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 8,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        },
+        "fresh": true
+      },
+      "actual": {
+        "return": 0,
+        "error": null,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a"
+        ],
+        "simulated_wait_cycles": 15,
+        "saved_started": false,
+        "messages": [
+          "Recipe new-model: 1 file(s), 0.0 GiB, context 32768",
+          "  weights: fixture-repo (fixture-license)",
+          "",
+          "Installed new-model, but it can't start now: Not enough free memory right now: the model needs 20 GiB RAM and 8 GiB GPU-addressable; 8.0 GiB RAM and 12.0 GiB GPU are free.\nLocal models running: old-a (stop one with: omarchy models stop <recipe>)\nLargest memory users: fixture-desktop (18.0 GiB)",
+          "Stop another model, then press play in the local models panel or run: omarchy models start new-model",
+          "Manifest: fixture/manifest.json"
+        ],
+        "events": [
+          {
+            "action": "preflight_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "installation_status_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "image_preparation_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              8.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "sleep_stub",
+            "args": [
+              1
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "service_file_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "pair_setup_write_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "clear_status_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "save_manifest_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {
+              "started": false
+            }
+          },
+          {
+            "action": "installation_status_complete_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "unused_file_maintenance_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "catalog_refresh_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": false,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "old-a"
+        ],
+        "saved_started": false
+      },
+      "passed": true
+    },
+    {
+      "id": "I02",
+      "scenario": "首次安装后资源足够：进入激活分支，保留旧模型",
+      "input": {
+        "new_model_peak_ram_gib": 20,
+        "new_model_peak_gpu_gib": 8,
+        "machine_ram_gib": 64,
+        "machine_gpu_gib": 24,
+        "available": 26,
+        "gpu_free": 12,
+        "holders": {
+          "old-a": [
+            12,
+            8
+          ]
+        },
+        "fresh": true
+      },
+      "actual": {
+        "return": 0,
+        "error": null,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "new-model",
+          "old-a"
+        ],
+        "simulated_wait_cycles": 0,
+        "saved_started": true,
+        "messages": [
+          "Recipe new-model: 1 file(s), 0.0 GiB, context 32768",
+          "  weights: fixture-repo (fixture-license)",
+          "",
+          "Running new-model at fixture-endpoint (model id new-model, key in fixture/key-location)",
+          "Loaded in 0s, using about 20 GiB",
+          "Manifest: fixture/manifest.json",
+          "Launch an agent against it with: omarchy agent --local-model new-model"
+        ],
+        "events": [
+          {
+            "action": "preflight_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "installation_status_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "image_preparation_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "file_cache_operation_stub",
+            "args": [
+              20
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "read_available_resources",
+            "args": [
+              26.0,
+              12.0
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "activate_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {}
+          },
+          {
+            "action": "save_manifest_stub",
+            "args": [
+              "new-model"
+            ],
+            "kwargs": {
+              "started": true
+            }
+          },
+          {
+            "action": "installation_status_complete_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "unused_file_maintenance_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "catalog_refresh_stub",
+            "args": [],
+            "kwargs": {}
+          },
+          {
+            "action": "status_write_stub",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "expected": {
+        "error": false,
+        "stop_requests": [],
+        "start_requests": [],
+        "remaining_running": [
+          "new-model",
+          "old-a"
+        ],
+        "saved_started": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": 14,
+  "total": 14
+}

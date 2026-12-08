@@ -1,0 +1,42 @@
+{
+  "case": "cline-session-resume-09-validation-01",
+  "classification": "independent-saved-output-validation",
+  "source_case": "cline-session-resume-09",
+  "source_files": {
+    "result": {
+      "name": "cline-session-resume-09.json",
+      "sha256": "d5fbf810672b004dd633f4dc9c9c4711deb06a69f597f298dd6af22f3a681f9b"
+    },
+    "tui_stdout": {
+      "relative_path": "evidence/cline-session-resume-09/tui.stdout",
+      "sha256": "8f8206b1058909c898ac5dc631a3eba0ad219c9d165d5e75733e614dc5910564"
+    }
+  },
+  "validated_flow": [
+    "numeric taskId selected",
+    "resume prompt submitted with Kitty Enter",
+    "real model request contains the restored canary and new prompt",
+    "TUI shows Thinking...",
+    "TUI displays the exact restored canary",
+    "TUI prints the resumed session summary"
+  ],
+  "positions_in_control_stripped_tui": {
+    "prompt": 5153,
+    "thinking": 5291,
+    "canary": 5415,
+    "session_summary": 5457
+  },
+  "checks": {
+    "source_result_top_level_failed_only_because_proxy_response_field_missed_canary": true,
+    "numeric_task_id_used": true,
+    "real_model_request_created": true,
+    "resume_request_contains_new_prompt": true,
+    "resume_request_contains_first_canary": true,
+    "tui_contains_prompt": true,
+    "tui_enters_thinking_after_prompt": true,
+    "tui_displays_canary_after_thinking": true,
+    "tui_displays_session_summary_after_answer": true,
+    "tui_canary_occurs_once": true,
+    "all_checks_pass": true
+  }
+}

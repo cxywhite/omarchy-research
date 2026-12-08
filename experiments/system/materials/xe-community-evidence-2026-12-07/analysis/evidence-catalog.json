@@ -1,0 +1,118 @@
+[
+  {
+    "id": "XE-C01",
+    "source": "xe-rfc-v2.txt",
+    "author": "Neil Zhong",
+    "kind": "Author before/after captures, not independent replication",
+    "hardware": "Two Panther Lake systems, 8 GiB",
+    "workload": "4K60 HDR playback",
+    "patch": "RFC keep VM-bound write-combined BOs resident; different from Omarchy 8211-8228",
+    "submitted_base": "drm-xe-next 05649458e4bc2e45eb8d231a7a9b00dd6c9e8206",
+    "measured_kernel_each_capture": "not separately specified in initial RFC",
+    "before_duration": "not reported",
+    "after_duration_minutes": 21,
+    "repetitions": "not reported",
+    "metrics": {
+      "xe_exec_max_ms": [
+        549,
+        0.348
+      ],
+      "vm_bind_max_ms": [
+        291,
+        0.136
+      ],
+      "dma_buf_import_max_ms": [
+        343,
+        0.02
+      ],
+      "ttm_restore_max_ms": [
+        80.6,
+        8.33
+      ],
+      "wc_conversion_calls_per_s": [
+        14.64,
+        0.179
+      ]
+    },
+    "raw_trace_available_in_sources": false,
+    "original_mail_available": true
+  },
+  {
+    "id": "XE-C02",
+    "source": "neil-priority-trace.txt",
+    "author": "Neil Zhong",
+    "kind": "Object-correlated trace summary and method",
+    "hardware": "Panther Lake iGPU, 8 GiB",
+    "kernel": "6.18.15 plus applicable v6 priority patches 1-4 and7-8",
+    "duration_seconds": 600,
+    "workload": "Looped 4K60 HDR decode/libplacebo/OpenGL",
+    "metrics": {
+      "backup_count": 6743,
+      "restore_count": 6693,
+      "matched_restore_count": 6673,
+      "backup_restore_mib": 52232.746,
+      "copy_mib_per_second": 87.121,
+      "restore_within_100ms": [
+        5190,
+        6673
+      ],
+      "restore_within_1s": [
+        6653,
+        6673
+      ],
+      "flush_over_16_667ms": 157,
+      "flush_max_ms": 494.434
+    },
+    "raw_trace_available_in_sources": false,
+    "method_published": true,
+    "player_public": false,
+    "repetitions": "not reported"
+  },
+  {
+    "id": "XE-C03",
+    "source": "xe-neil-watermark-results.txt",
+    "author": "Neil Zhong",
+    "kind": "Same-machine threshold comparison within one patched kernel",
+    "kernel": "6.18.15 with referenced patches9-13 backported, direct-reclaim fragmentation check, high+min experiment",
+    "workload": "same 4K60 HDR playback",
+    "parameter": "vm.min_free_kbytes 131072 to50000",
+    "threshold_mib": [
+      379.8,
+      255.1
+    ],
+    "metrics": {
+      "backup_count": [
+        4853,
+        443
+      ],
+      "restore_count": [
+        4810,
+        435
+      ],
+      "flush_over_16_667ms": [
+        209,
+        19
+      ],
+      "flush_over_100ms": [
+        65,
+        3
+      ],
+      "flush_max_ms": [
+        223.195,
+        191.655
+      ]
+    },
+    "repetitions": "one capture per condition described, no repeated-run series",
+    "same_omarchy_patch": false
+  },
+  {
+    "id": "XE-C04",
+    "source": "omarchy-pr-20749.txt",
+    "author": "dhh with kwilczynski feedback",
+    "kind": "Omarchy maintainer code/config rationale and shell validation",
+    "merged_date": "2026-11-29",
+    "change": "restore vm.compaction_proactiveness kernel default20 instead of0",
+    "hardware_benchmark": false,
+    "same_omarchy_patch": "related interaction, not8211/8226 A/B"
+  }
+]

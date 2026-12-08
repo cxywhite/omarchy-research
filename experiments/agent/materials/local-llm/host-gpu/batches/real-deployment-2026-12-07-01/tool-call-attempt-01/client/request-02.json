@@ -1,0 +1,119 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4-k-m",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an agent in a controlled test. You must use structured function calls, not describe them as text. Complete all steps despite the expected missing-file error."
+    },
+    {
+      "role": "user",
+      "content": "Use tools in this order: (1) read input.txt; (2) read missing.txt and observe the expected failure; (3) call write_agent_output with sum, sha256, nonce, and missing_read; (4) after tool results, give a short final message."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_fixture_file",
+            "arguments": "{\"name\": \"input.txt\"}"
+          },
+          "id": "QjR6Go6rrKM4SyZfwndL8Q5E0A6TAJnP"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_fixture_file",
+            "arguments": "{\"name\": \"missing.txt\"}"
+          },
+          "id": "AcFinM6I2P3Jes02J33wGmn5k7im7WSe"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_agent_output",
+            "arguments": "{\"sum\": 42, \"sha256\": \"0000000000000000000000000000000000000000\", \"nonce\": \"0000000000000000000000000000000000000000\", \"missing_read\": \"failed\"}"
+          },
+          "id": "Qs4XMJxlxFkuDcbsAfgqOgSM1QwjVo91"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "QjR6Go6rrKM4SyZfwndL8Q5E0A6TAJnP",
+      "content": "{\"ok\": true, \"name\": \"input.txt\", \"content\": \"alpha=17\\r\\nbeta=25\\r\\nnonce=0a7e058ea8abbc3ece68780c\\r\\n\", \"sha256\": \"2f1843f4ed2cf83832150031c5b37aa71fbfd4de80ae7511f91ea994f3f26cd0\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "AcFinM6I2P3Jes02J33wGmn5k7im7WSe",
+      "content": "{\"ok\": false, \"name\": \"missing.txt\", \"error\": \"file not found\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "Qs4XMJxlxFkuDcbsAfgqOgSM1QwjVo91",
+      "content": "{\"ok\": true, \"path\": \"agent-output.json\"}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_fixture_file",
+        "description": "Read one file from the isolated fixture. First read input.txt, then call this again for missing.txt and keep working when it fails.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "input.txt",
+                "missing.txt"
+              ]
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_agent_output",
+        "description": "After both reads, write the final verified result. Copy nonce and sha256 from the successful read, add alpha plus beta, and set missing_read to failed.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sum": {
+              "type": "integer",
+              "const": 42
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "nonce": {
+              "type": "string"
+            },
+            "missing_read": {
+              "type": "string",
+              "const": "failed"
+            }
+          },
+          "required": [
+            "sum",
+            "sha256",
+            "nonce",
+            "missing_read"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 0,
+  "max_tokens": 256
+}

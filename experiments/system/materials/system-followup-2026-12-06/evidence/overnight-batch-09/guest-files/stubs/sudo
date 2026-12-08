@@ -1,0 +1,12 @@
+#!/usr/bin/python
+import json,os,subprocess,sys
+from pathlib import Path
+args=sys.argv[1:];config=Path(os.environ['FIXTURE_CONFIG'])
+assert config.parent.parent==Path('/var/tmp/omarchy-night-snapshot-access-20261207-01')
+with open(os.environ['FIXTURE_LOG'],'a') as f:f.write(json.dumps(args)+'\n')
+if args==['grep','-qFx','TIMELINE_CREATE="no"',str(config)]:
+ if os.environ.get('FIXTURE_DENY_READ')=='1':sys.exit(1)
+ r=subprocess.run(['/usr/bin/sudo','-n','/usr/bin/grep',*args[1:]],timeout=5);sys.exit(r.returncode)
+if args==['snapper','-c','root','--csvout','list','--columns','number,cleanup']:
+ r=subprocess.run([os.environ['FIXTURE_SNAPPER'],*args[1:]],timeout=5);sys.exit(r.returncode)
+sys.exit(97)

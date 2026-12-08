@@ -1,0 +1,42 @@
+{
+  "case": "codex-omarchy-closure-11",
+  "fixed_omarchy_source_original_sha256": "CE29CE6873DF97C8277E31FFCDAD96D8D4A79B56CF4BDC7ADF25394F71E26FAF",
+  "codex_version": "0.174.0",
+  "session_id": "2b48eb91-2eef-c426-63cb-61a8f8752b56",
+  "routes": {
+    "new": [
+      "--approve-for-me",
+      "--",
+      "<prompt>"
+    ],
+    "specified_session": [
+      "--approve-for-me",
+      "resume",
+      "<session-id>",
+      "--",
+      "<prompt>"
+    ],
+    "continue_last": [
+      "--approve-for-me",
+      "resume",
+      "--last",
+      "--",
+      "<prompt>"
+    ]
+  },
+  "observed_result": {
+    "codex_calls": 4,
+    "zero_exit_calls": 4,
+    "responses_http_200": 4,
+    "same_thread_id_on_all_calls": true,
+    "specified_session_canary_restored": true,
+    "continue_last_canary_restored": true,
+    "isolated_session_jsonl_persisted": true,
+    "all_checks_pass": true
+  },
+  "experiment_only_compatibility_adapter": {
+    "reason": "Codex original prompt exceeded the existing local model 4096-token context window",
+    "action": "remove built-in tool schemas and non-conversation developer/system items while preserving user and assistant history",
+    "part_of_omarchy": false
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-03",
+  "source_commit": "58a8c6aec092c4dd92fce019d941d0dc63794209",
+  "source_hashes": {
+    "omarchy-agent": "ce29ce6873df97c8277e31ffcdad96d8d4a79b56cf4bdc7adf25394f71e26faf",
+    "omarchy-install-ai-cli": "40ced31c172c9c63ee6ddc3ddcf05f4bdfc3b913f653299da9ca2014a08707e1"
+  },
+  "scope": "Isolated launcher execution. Presence detection and terminal launch are replaced by recording programs. No real client, model, installation or log-reading task is run.",
+  "prompt": "读取 demo.log 并给出摘要",
+  "cases": [
+    {
+      "id": "R001",
+      "name": "OpenCode receives the example task",
+      "simulated_installed": true,
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "opencode",
+        "--prompt",
+        "读取 demo.log 并给出摘要"
+      ],
+      "exit_code": 0,
+      "recorded_argv": [
+        "--app-id=org.omarchy.agent",
+        "opencode",
+        "--auto",
+        "--prompt",
+        "读取 demo.log 并给出摘要"
+      ],
+      "stdout": "LAUNCH\u0000--app-id=org.omarchy.agent\u0000opencode\u0000--auto\u0000--prompt\u0000读取 demo.log 并给出摘要\u0000",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "R002",
+      "name": "Installed Aider is rejected by the stock launcher",
+      "simulated_installed": true,
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--prompt",
+        "读取 demo.log 并给出摘要"
+      ],
+      "exit_code": 1,
+      "recorded_argv": [],
+      "stdout": "",
+      "stderr": "Unsupported default agent: aider\n",
+      "passed": true
+    },
+    {
+      "id": "R003",
+      "name": "Missing Aider stops at the installation check",
+      "simulated_installed": false,
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--prompt",
+        "读取 demo.log 并给出摘要"
+      ],
+      "exit_code": 1,
+      "recorded_argv": [],
+      "stdout": "",
+      "stderr": "aider is not installed. Choose an installed agent with: omarchy default agent <name>\n",
+      "passed": true
+    },
+    {
+      "id": "R004",
+      "name": "Aider name check bypasses installation detection",
+      "simulated_installed": false,
+      "script": "stock/omarchy-agent",
+      "input": [
+        "--check",
+        "--agent",
+        "aider"
+      ],
+      "exit_code": 1,
+      "recorded_argv": [],
+      "stdout": "",
+      "stderr": "Unsupported default agent: aider\n",
+      "passed": true
+    },
+    {
+      "id": "R005",
+      "name": "Adapted launcher converts the task to Aider message",
+      "simulated_installed": true,
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--prompt",
+        "读取 demo.log 并给出摘要"
+      ],
+      "exit_code": 0,
+      "recorded_argv": [
+        "--app-id=org.omarchy.agent",
+        "aider",
+        "--message=读取 demo.log 并给出摘要"
+      ],
+      "stdout": "LAUNCH\u0000--app-id=org.omarchy.agent\u0000aider\u0000--message=读取 demo.log 并给出摘要\u0000",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "id": "R006",
+      "name": "A startup-only addition does not install Aider",
+      "simulated_installed": false,
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--prompt",
+        "读取 demo.log 并给出摘要"
+      ],
+      "exit_code": 1,
+      "recorded_argv": [],
+      "stdout": "",
+      "stderr": "aider is not installed. Choose an installed agent with: omarchy default agent <name>\n",
+      "passed": true
+    },
+    {
+      "id": "R007",
+      "name": "A startup-only addition does not adapt session resume",
+      "simulated_installed": true,
+      "script": "adapted/omarchy-agent",
+      "input": [
+        "--agent",
+        "aider",
+        "--continue"
+      ],
+      "exit_code": 2,
+      "recorded_argv": [],
+      "stdout": "",
+      "stderr": "aider does not support --session or --continue; omit it to open a new session with --prompt.\n",
+      "passed": true
+    },
+    {
+      "id": "R008",
+      "name": "The stock installer has no Aider package mapping",
+      "simulated_installed": false,
+      "script": "stock/omarchy-install-ai-cli",
+      "input": [
+        "--package",
+        "aider"
+      ],
+      "exit_code": 1,
+      "recorded_argv": [],
+      "stdout": "",
+      "stderr": "Usage: omarchy-install-ai-cli [--check|--package] <agent>\n",
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CW003",
+  "label": "failed notification does not start dedupe window",
+  "script": "stock/omarchy-crash-watch",
+  "input": [],
+  "environment_overrides": {
+    "FIXTURE_FAIL_FIRST_SEND": "1"
+  },
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "events": [
+    {
+      "kind": "notification",
+      "argv": [
+        "--urgency",
+        "critical",
+        "--glyph",
+        "󱚡",
+        "crash.processCrashed demo-app",
+        "crash.diagnose",
+        "--exec",
+        "omarchy-agent-crash",
+        "4242",
+        "demo-app",
+        "/usr/bin/demo-app",
+        "SIGSEGV"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work",
+      "delivered": false
+    },
+    {
+      "kind": "notification",
+      "argv": [
+        "--urgency",
+        "critical",
+        "--glyph",
+        "󱚡",
+        "crash.processCrashed demo-app",
+        "crash.diagnose",
+        "--exec",
+        "omarchy-agent-crash",
+        "4243",
+        "demo-app",
+        "/usr/bin/demo-app",
+        "SIGSEGV"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work",
+      "delivered": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,4160 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "OpenInference Authors <oss@arize.com>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: Apache Software License",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15"
+    ],
+    "description": "# OpenInference Instrumentation\n\n[![PyPI Version](https://img.shields.io/pypi/v/openinference-instrumentation.svg)](https://pypi.python.org/pypi/openinference-instrumentation) \n\nUtility functions for OpenInference instrumentation.\n\n## Installation\n\n```shell\npip install openinference-instrumentation\n```\n\n## Annotation and Evaluation Attributes\n\nUse `get_annotation_attributes` and `get_evaluation_attributes` to turn typed\n`Annotation` objects into flattened OpenInference span attributes. Both helpers\nsupport `\"span\"` (the default), `\"trace\"`, and `\"session\"` scopes and assign\ncontiguous collection indices in input order.\n\n```python\nfrom openinference.instrumentation import (\n    Annotation,\n    get_annotation_attributes,\n    get_evaluation_attributes,\n)\n\nspan_annotations = get_annotation_attributes(\n    annotations=[\n        Annotation(\n            name=\"hallucination\",\n            label=\"factual\",\n            explanation=\"Every claim is supported by the retrieved documents.\",\n            annotator_kind=\"LLM\",\n            identifier=\"judge-v2\",\n            metadata={\"rubric_version\": 2},\n        )\n    ]\n)\n\ntrace_evaluations = get_evaluation_attributes(\n    evaluations=[Annotation(name=\"correctness\", score=0.95)],\n    scope=\"trace\",\n)\n\nspan.set_attributes({**span_annotations, **trace_evaluations})\n```\n\n`Annotation` has these fields:\n\n- `name` (required): criterion or metric name.\n- At least one of `score`, `label`, or `explanation` (required by the helpers).\n- `annotator_kind`: conventionally `\"HUMAN\"`, `\"LLM\"`, or `\"CODE\"`; custom values are allowed.\n- `identifier`: stable producer-assigned result identifier.\n- `metadata`: a dictionary to JSON-serialize, or an already serialized JSON object string.\n\nThe evaluation helper uses the same `Annotation` model because evaluation is an\nalternative attribute terminology for annotations. It emits `evaluations.*`\ninstead of `annotations.*`. Trace and session scopes add the corresponding\n`trace.` or `session.` prefix. Session-scoped annotations also require the\ncarrying span to have `session.id`; post-hoc span and trace annotations require\nthe target Span Link described in the\n[annotation specification](../../spec/feedback/annotations.md).\n\n## Customizing Spans\n\nThe `openinference-instrumentation` package offers utilities to track important application metadata such as sessions and metadata using Python context managers:\n\n* `using_session`: to specify a session ID to track and group a multi-turn conversation with a user\n* `using_user`: to specify a user ID to track different conversations with a given user\n* `using_metadata`: to add custom metadata, that can provide extra information that supports a wide range of operational needs\n* `using_tag`: to add tags, to help filter on specific keywords\n* `using_prompt_template`: to reflect the prompt template used, with its version and variables. This is useful for prompt template management\n* `using_attributes`: it helps handling multiple of the previous options at once in a concise manner\n  \nFor example:\n\n```python\nfrom openinference.instrumentation import using_attributes\ntags = [\"business_critical\", \"simple\", ...]\nmetadata = {\n    \"country\": \"United States\",\n    \"topic\":\"weather\",\n    ...\n}\nprompt_template = \"Please describe the weather forecast for {city} on {date}\"\nprompt_template_variables = {\"city\": \"Johannesburg\", \"date\":\"July 11\"}\nprompt_template_version = \"v1.0\"\nwith using_attributes(\n    session_id=\"my-session-id\",\n    user_id=\"my-user-id\",\n    metadata=metadata,\n    tags=tags,\n    prompt_template=prompt_template,\n    prompt_template_version=prompt_template_version,\n    prompt_template_variables=prompt_template_variables,\n):\n    # Calls within this block will generate spans with the attributes:\n    # \"session.id\" = \"my-session-id\"\n    # \"user.id\" = \"my-user-id\"\n    # \"metadata\" = \"{\\\"key-1\\\": value_1, \\\"key-2\\\": value_2, ... }\" # JSON serialized\n    # \"tag.tags\" = \"[\"tag_1\",\"tag_2\",...]\"\n    # \"llm.prompt_template.template\" = \"Please describe the weather forecast for {city} on {date}\"\n    # \"llm.prompt_template.variables\" = \"{\\\"city\\\": \\\"Johannesburg\\\", \\\"date\\\": \\\"July 11\\\"}\" # JSON serialized\n    # \"llm.prompt_template.version \" = \"v1.0\"\n    ...\n```\n\nEach helper also works as a decorator. The attributes stay attached for the whole call,\nincluding across `await` suspension points of `async def` functions and while the body of a\ngenerator or `async def` generator runs (without leaking into the code that consumes it):\n\n```python\nfrom openinference.instrumentation import using_session, using_user\n\n@using_session(\"my-session-id\")\n@using_user(\"my-user-id\")\nasync def answer(question: str) -> str:\n    # Spans created here, and by any awaited instrumented call, carry\n    # \"session.id\" = \"my-session-id\" and \"user.id\" = \"my-user-id\"\n    ...\n```\n\nWhen combining them with span-creating decorators such as `tracer.agent` or `tracer.tool`, put\nthe `using_*` decorators on top: the attributes are copied onto a span when it starts, so they\nhave to be attached before the span-creating decorator runs.\n\nSee [`examples/async_context_attribute_decorators.py`](examples/async_context_attribute_decorators.py) for a runnable example that exports to a local Phoenix server.\n\nYou can read more about this in our [docs](https://docs.arize.com/phoenix/tracing/how-to-tracing/customize-spans).\n\n## Suppressing Tracing\n\n`suppress_tracing` turns off span creation for everything inside its block. It works as a\nregular context manager and as an async one:\n\n```python\nfrom openinference.instrumentation import suppress_tracing\n\nwith suppress_tracing():\n    ...  # no spans are created here\n\nasync with suppress_tracing():\n    ...  # nor here, including across awaits\n```\n\nSee [`examples/suppress_tracing_sync_async.py`](examples/suppress_tracing_sync_async.py) for a runnable example that exports to a local Phoenix server and shows both forms.\n\n## Tracing Configuration\n\nThis package contains the central `TraceConfig` class, which lets you specify a tracing configuration that lets you control settings like data privacy and payload sizes. For instance, you may want to keep sensitive information from being logged for security reasons, or you may want to limit the size of the base64 encoded images logged to reduced payload size.\n\nIn addition, you an also use environment variables, read more [here](../../spec/configuration/trace-config.md). The following is an example of using the `TraceConfig` object:\n\n```python\nfrom openinference.instrumentation import TraceConfig\n\nconfig = TraceConfig(\n    hide_inputs=hide_inputs,\n    hide_outputs=hide_outputs,\n    hide_input_messages=hide_input_messages,\n    hide_output_messages=hide_output_messages,\n    hide_input_images=hide_input_images,\n    hide_input_text=hide_input_text,\n    hide_output_text=hide_output_text,\n    base64_image_max_length=base64_image_max_length,\n)\ntracer_provider = ...\n# This example uses the OpenAIInstrumentor, but it works with any of our auto instrumentors\nOpenAIInstrumentor().instrument(tracer_provider=tracer_provider, config=config)\n```\n\n### Overriding the configuration for a scope\n\n`using_trace_config` hides more content for spans started within its scope, for example for some requests only. It works as a context manager or a decorator, for sync and async code.\n\nA scope can only add masking. It accepts the `hide_*` fields, set to `True`, and raises `TypeError` for `False` or any other field. Content that the instrumentor's config (or an `OPENINFERENCE_HIDE_*` environment variable) hides stays hidden inside every scope, and every other field keeps the instrumentor's value. Nested scopes combine their hidden fields, so an inner scope can't unhide what an outer scope hides.\n\n```python\nfrom openinference.instrumentation import using_trace_config\n\nwith using_trace_config(hide_inputs=True, hide_outputs=True):\n    client.chat.completions.create(...)\n\n@using_trace_config(hide_inputs=True)\nasync def handle_sensitive_request(...):\n    ...\n```\n\nThe config is resolved when a span starts and applies to everything recorded on that span, so streamed responses that finish after the block exits are still covered.\n\nThe override is stored in the OpenTelemetry context. Threads started inside the block, such as `ThreadPoolExecutor` workers and `loop.run_in_executor` calls, don't inherit it, and spans created there use the instrumentor's config. `asyncio.create_task` and `asyncio.to_thread` copy the context, so they do inherit it. Propagate the context explicitly when you need the override in a thread:\n\n```python\nimport contextvars\n\nwith using_trace_config(hide_inputs=True):\n    executor.submit(contextvars.copy_context().run, call_llm, prompt)\n```\n\nInstrumentation authors: call `get_current_trace_config(config)` when a span starts and use the result for every content decision on that span, instead of the config passed to `instrument()`.\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "Apache-2.0",
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "openinference-instrumentation",
+    "package_url": "https://pypi.org/project/openinference-instrumentation/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/openinference-instrumentation/",
+    "project_urls": {
+      "Homepage": "https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation"
+    },
+    "provides_extra": [
+      "test"
+    ],
+    "release_url": "https://pypi.org/project/openinference-instrumentation/0.1.84/",
+    "requires_dist": [
+      "openinference-semantic-conventions>=0.1.46",
+      "opentelemetry-api",
+      "opentelemetry-sdk",
+      "wrapt<3,>=1.14.0",
+      "jsonschema; extra == \"test\"",
+      "openai; extra == \"test\"",
+      "pydantic>=2.0.0; extra == \"test\"",
+      "pytest-asyncio; extra == \"test\"",
+      "pytest-recording; extra == \"test\"",
+      "types-jsonschema; extra == \"test\""
+    ],
+    "requires_python": "<3.16,>=3.10",
+    "summary": "OpenInference instrumentation utilities",
+    "version": "0.1.84",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 44512582,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "arizeai"
+      }
+    ]
+  },
+  "releases": {
+    "0.1.0": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "e8a8cdadb880df5cc11461b6bfb8e8f15a9021cbd9d331845b9184667d1b8589"
+        },
+        "digests": {
+          "blake2b_256": "a0c9f2fd39591d80e8eeb0f2bec4bf5e3d95deaea7e448636251edd38da6bc53",
+          "md5": "2ddac9e1282e85c702ed91fd25924fb5",
+          "sha256": "ea9f0bf0f0b126415b7308fde02e814718ee0015db3d44810d27f8b093910b13"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "2ddac9e1282e85c702ed91fd25924fb5",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 2295,
+        "upload_time": "2024-03-26T22:34:42",
+        "upload_time_iso_8601": "2024-03-26T22:34:42.567881Z",
+        "url": "https://files.pythonhosted.org/packages/a0/c9/f2fd39591d80e8eeb0f2bec4bf5e3d95deaea7e448636251edd38da6bc53/openinference_instrumentation-0.1.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a596074ce739e3b08cca852a2a29d780ab49a39d6d54226125acacc783f1d677",
+          "md5": "4bcadb5d91fd8ff22954715f0d920287",
+          "sha256": "b6519adf61d8185d198f06b87ba4d1ec63658e83db808a1979d4841405d47531"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4bcadb5d91fd8ff22954715f0d920287",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 1665,
+        "upload_time": "2024-03-26T22:34:44",
+        "upload_time_iso_8601": "2024-03-26T22:34:44.692791Z",
+        "url": "https://files.pythonhosted.org/packages/a5/96/074ce739e3b08cca852a2a29d780ab49a39d6d54226125acacc783f1d677/openinference_instrumentation-0.1.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.1": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "dd0e0a0234bc329d26eca67fc89d7e07c27709f005efb82bc764945e70d75534"
+        },
+        "digests": {
+          "blake2b_256": "1319d32fdc4994b1f34b7a1801418bbe9548b2ca0eea3c3432b6432181648b64",
+          "md5": "6f748d9225fa072457db3ea2c35027ef",
+          "sha256": "a09fe22bb6a9ab4ea239695c76533e8eae1420f676a67a680e1ceac5b744a27b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.1-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "6f748d9225fa072457db3ea2c35027ef",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 6490,
+        "upload_time": "2024-03-26T23:22:23",
+        "upload_time_iso_8601": "2024-03-26T23:22:23.172456Z",
+        "url": "https://files.pythonhosted.org/packages/13/19/d32fdc4994b1f34b7a1801418bbe9548b2ca0eea3c3432b6432181648b64/openinference_instrumentation-0.1.1-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "98cbf30fec9257da2d756ca47c3b2d7a8767b63a473a80b7c4bac370ea9cb94a",
+          "md5": "ad76b1ff25969ab05230e591ff4b92be",
+          "sha256": "91b006a61226e2a30c8ed23a1454aff313306bb6d137e897d4a72403cdd2d548"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.1.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ad76b1ff25969ab05230e591ff4b92be",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 5578,
+        "upload_time": "2024-03-26T23:22:24",
+        "upload_time_iso_8601": "2024-03-26T23:22:24.652329Z",
+        "url": "https://files.pythonhosted.org/packages/98/cb/f30fec9257da2d756ca47c3b2d7a8767b63a473a80b7c4bac370ea9cb94a/openinference_instrumentation-0.1.1.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.10": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "010501fa71c212d52e8c1a504279bb12da172baad5a2ecb48a8e5947d71436b8"
+        },
+        "digests": {
+          "blake2b_256": "67b04c51861607a636624edd98cb94fcebf4ec2415dac5fe7b1a0fc360c95d40",
+          "md5": "7bebd05142b592931c605fa7f7dea047",
+          "sha256": "b5887171719d4b7d039474b43c5651688a6f051601b30291c5ab93054504a50f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.10-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "7bebd05142b592931c605fa7f7dea047",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 12388,
+        "upload_time": "2024-07-31T22:05:45",
+        "upload_time_iso_8601": "2024-07-31T22:05:45.841834Z",
+        "url": "https://files.pythonhosted.org/packages/67/b0/4c51861607a636624edd98cb94fcebf4ec2415dac5fe7b1a0fc360c95d40/openinference_instrumentation-0.1.10-py3-none-any.whl",
+        "yanked": true,
+        "yanked_reason": "Rename of common instrumentation config classes"
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "890b1cd6890306422a31e86a64cb7312f852742f50a2a79bde4767fec8c87b44",
+          "md5": "2aa96add42a50ec820879bdaab6131c1",
+          "sha256": "ab6de4889e87291eb4f9441e50d7ce98d7680472990c483fe3545c3e2c5ccd47"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.10.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2aa96add42a50ec820879bdaab6131c1",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 10094,
+        "upload_time": "2024-07-31T22:05:46",
+        "upload_time_iso_8601": "2024-07-31T22:05:46.789310Z",
+        "url": "https://files.pythonhosted.org/packages/89/0b/1cd6890306422a31e86a64cb7312f852742f50a2a79bde4767fec8c87b44/openinference_instrumentation-0.1.10.tar.gz",
+        "yanked": true,
+        "yanked_reason": "Rename of common instrumentation config classes"
+      }
+    ],
+    "0.1.11": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "3bacdcfa0e75c4eae2fd4149140caa7ff9f82cff711326a42cec62e9c9687c63"
+        },
+        "digests": {
+          "blake2b_256": "2d237555619dc002b5b4fc786c99b6a2d01380226be2747609b67b78598987f2",
+          "md5": "4d73103c86a2e21b7c1fb9c7b04cfb0c",
+          "sha256": "77bd56171266e5404eac2429e87aa028db89541ace4357389dd1fd3240d28a61"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.11-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4d73103c86a2e21b7c1fb9c7b04cfb0c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 12399,
+        "upload_time": "2024-07-31T22:42:25",
+        "upload_time_iso_8601": "2024-07-31T22:42:25.464975Z",
+        "url": "https://files.pythonhosted.org/packages/2d/23/7555619dc002b5b4fc786c99b6a2d01380226be2747609b67b78598987f2/openinference_instrumentation-0.1.11-py3-none-any.whl",
+        "yanked": true,
+        "yanked_reason": "Rename of common instrumentation config classes"
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "46cc77c0022f2de26c5259c54d9b6a9e741faf1bbd3c8c692d779bb2dc67ec00",
+          "md5": "7301baae98a1384671225c35093b51a0",
+          "sha256": "3db49aa44cef5f0f0475e438a14d985ea571c98deffa248e2d33008e5b002920"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.11.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7301baae98a1384671225c35093b51a0",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 10102,
+        "upload_time": "2024-07-31T22:42:27",
+        "upload_time_iso_8601": "2024-07-31T22:42:27.365389Z",
+        "url": "https://files.pythonhosted.org/packages/46/cc/77c0022f2de26c5259c54d9b6a9e741faf1bbd3c8c692d779bb2dc67ec00/openinference_instrumentation-0.1.11.tar.gz",
+        "yanked": true,
+        "yanked_reason": "Rename of common instrumentation config classes"
+      }
+    ],
+    "0.1.12": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "4977a204ca965584f7a794e5e5897dbaa8dead65c4d6ad8269e345f0e6ccff6a"
+        },
+        "digests": {
+          "blake2b_256": "24a4d9760dc10e0143c2dba57bed9147489feb736d4b2a89e887d01da309f72d",
+          "md5": "9d042069fdd08e16fb9593eefc8aea2b",
+          "sha256": "75b6d76dcc39340cc027ce517595fabf6a3ae003176559e9c2b9f6256c91af7a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.12-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "9d042069fdd08e16fb9593eefc8aea2b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 12401,
+        "upload_time": "2024-08-01T20:21:13",
+        "upload_time_iso_8601": "2024-08-01T20:21:13.184512Z",
+        "url": "https://files.pythonhosted.org/packages/24/a4/d9760dc10e0143c2dba57bed9147489feb736d4b2a89e887d01da309f72d/openinference_instrumentation-0.1.12-py3-none-any.whl",
+        "yanked": true,
+        "yanked_reason": "bug in attributes masking"
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "eebf9c0498a168d9e2c40d703c26214f98f962ee55db9e35c0599806fa8ef92d",
+          "md5": "d8f46c85aa4a9453c2dc64b8cbc28826",
+          "sha256": "fdf7394a22cc367a002ab675d6cd8c33ac5390d050fd6ae89a631e31511c7094"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.12.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d8f46c85aa4a9453c2dc64b8cbc28826",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 10103,
+        "upload_time": "2024-08-01T20:21:14",
+        "upload_time_iso_8601": "2024-08-01T20:21:14.872767Z",
+        "url": "https://files.pythonhosted.org/packages/ee/bf/9c0498a168d9e2c40d703c26214f98f962ee55db9e35c0599806fa8ef92d/openinference_instrumentation-0.1.12.tar.gz",
+        "yanked": true,
+        "yanked_reason": "bug in attributes masking"
+      }
+    ],
+    "0.1.13": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "6d54b1089c865bfd14a3780dd6ecd1788ebd9b59d36e3a274512394397701657"
+        },
+        "digests": {
+          "blake2b_256": "44551cb76d52bd294c3b5fe000aa0ef35f005f81d286d427a6b838393d739e2d",
+          "md5": "bb508e20556c08753ca10fc2b3f73b15",
+          "sha256": "4fea7b235c080fc2a6f18693c94ae1dd62e27115ed9090222c2ac5eb1eb0dfca"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.13-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "bb508e20556c08753ca10fc2b3f73b15",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 13681,
+        "upload_time": "2024-08-10T03:34:31",
+        "upload_time_iso_8601": "2024-08-10T03:34:31.083490Z",
+        "url": "https://files.pythonhosted.org/packages/44/55/1cb76d52bd294c3b5fe000aa0ef35f005f81d286d427a6b838393d739e2d/openinference_instrumentation-0.1.13-py3-none-any.whl",
+        "yanked": true,
+        "yanked_reason": "bug in attributes masking"
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d85192b65d7b66991e8113003a421e14ca91a6f2b71021d3006bf4714bf6d4b9",
+          "md5": "e20a4a03b90ca73157e44d3d1174e1d6",
+          "sha256": "53d3dde687d21ecca5e5b7d6db32a8eb9145a7592073c3eb5dbc0d8015381458"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.13.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e20a4a03b90ca73157e44d3d1174e1d6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11097,
+        "upload_time": "2024-08-10T03:34:33",
+        "upload_time_iso_8601": "2024-08-10T03:34:33.399941Z",
+        "url": "https://files.pythonhosted.org/packages/d8/51/92b65d7b66991e8113003a421e14ca91a6f2b71021d3006bf4714bf6d4b9/openinference_instrumentation-0.1.13.tar.gz",
+        "yanked": true,
+        "yanked_reason": "bug in attributes masking"
+      }
+    ],
+    "0.1.14": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "7ef420ef1fe86119c6b7aff00334cf5c3110960a5623470ce92e68e5367c18e7"
+        },
+        "digests": {
+          "blake2b_256": "a16d0ef8eed05a261df99724ea3accbde536a28849fc21960efd2386a67563eb",
+          "md5": "60958e72073aa145fcc41766b8aa70a2",
+          "sha256": "77c426075f481e7d97ca3c6c5dbb3a0da8a8d6b168bd5683ce0b8d994a062539"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.14-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "60958e72073aa145fcc41766b8aa70a2",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 13853,
+        "upload_time": "2024-08-15T00:35:02",
+        "upload_time_iso_8601": "2024-08-15T00:35:02.520346Z",
+        "url": "https://files.pythonhosted.org/packages/a1/6d/0ef8eed05a261df99724ea3accbde536a28849fc21960efd2386a67563eb/openinference_instrumentation-0.1.14-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d2bf8fe0ba407376e4b98fbd4ef4307153f84dda8d77ee0d5ff280dc47e6130f",
+          "md5": "ad96f04ff2b6c8bb3fbb23ad7d15cf86",
+          "sha256": "52ef47b1977b2432baa5f4471c3e6d36349bd0cc238d02d74b186218ecb309d1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.14.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ad96f04ff2b6c8bb3fbb23ad7d15cf86",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11268,
+        "upload_time": "2024-08-15T00:35:03",
+        "upload_time_iso_8601": "2024-08-15T00:35:03.773036Z",
+        "url": "https://files.pythonhosted.org/packages/d2/bf/8fe0ba407376e4b98fbd4ef4307153f84dda8d77ee0d5ff280dc47e6130f/openinference_instrumentation-0.1.14.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.15": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "198208838b51debcc0234745681c336bb5a6c49dec25cae5d6c70c328a880ba2"
+        },
+        "digests": {
+          "blake2b_256": "d7e371b5c5a65e91ebabb033ee5b369e2937cf9a62bad1796c9cd3c0e5209ab8",
+          "md5": "6fd948f7c95c290891334af95c697524",
+          "sha256": "d1866a4f9b738184627c7896294d5a1d5eb030ee8ddb492cb19df5072cffd8ee"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.15-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "6fd948f7c95c290891334af95c697524",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 14057,
+        "upload_time": "2024-08-16T19:25:55",
+        "upload_time_iso_8601": "2024-08-16T19:25:55.767726Z",
+        "url": "https://files.pythonhosted.org/packages/d7/e3/71b5c5a65e91ebabb033ee5b369e2937cf9a62bad1796c9cd3c0e5209ab8/openinference_instrumentation-0.1.15-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c27fd09b422cd8fa4626972d8430b17a167c6e0be3b298dfbff2c50724906881",
+          "md5": "0ae6516fb0a9afc6496f0fed3d9c9196",
+          "sha256": "d3f3f3963124b1c49e9f1a99318097f6fb988a261de852c2f72bace37d714ba8"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.15.tar.gz",
+        "has_sig": false,
+        "md5_digest": "0ae6516fb0a9afc6496f0fed3d9c9196",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11449,
+        "upload_time": "2024-08-16T19:25:56",
+        "upload_time_iso_8601": "2024-08-16T19:25:56.668171Z",
+        "url": "https://files.pythonhosted.org/packages/c2/7f/d09b422cd8fa4626972d8430b17a167c6e0be3b298dfbff2c50724906881/openinference_instrumentation-0.1.15.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.16": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "f32cb33f08d42170f5622aa3a1301c3425d656165eccbd7c2922111b7cde95ac"
+        },
+        "digests": {
+          "blake2b_256": "88d38764f124ecf54643544c33752072b4dff7fcefbc6e02ac88deb06c460b96",
+          "md5": "c5237713e91b4a7bb52f23bd1bfea68a",
+          "sha256": "4597e4cc359ff921afa12a5e8df98bf2f2968f14a2ffbb78d22bf0d7ce07cc2c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.16-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "c5237713e91b4a7bb52f23bd1bfea68a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 14039,
+        "upload_time": "2024-09-05T02:36:34",
+        "upload_time_iso_8601": "2024-09-05T02:36:34.688642Z",
+        "url": "https://files.pythonhosted.org/packages/88/d3/8764f124ecf54643544c33752072b4dff7fcefbc6e02ac88deb06c460b96/openinference_instrumentation-0.1.16-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e7a26ee1937da0bca2703406b76b4f572d768c74dee4aa68b6cc74df8bd52ba0",
+          "md5": "80a002dc0a040694e24e9ec620d2d015",
+          "sha256": "92952070c287d790405adcb83497d7f33b118f142863dc35e271608488fe437d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.16.tar.gz",
+        "has_sig": false,
+        "md5_digest": "80a002dc0a040694e24e9ec620d2d015",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11476,
+        "upload_time": "2024-09-05T02:36:36",
+        "upload_time_iso_8601": "2024-09-05T02:36:36.043740Z",
+        "url": "https://files.pythonhosted.org/packages/e7/a2/6ee1937da0bca2703406b76b4f572d768c74dee4aa68b6cc74df8bd52ba0/openinference_instrumentation-0.1.16.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.17": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "be0cfd654118887f90e5cdddfc9f3bf22da9d31101ce89e61403b4cfaf19072e"
+        },
+        "digests": {
+          "blake2b_256": "456dedc6c0bb4bef8fb964b0dd084fe4d3c036099c61a89abb8dbd5e7089d644",
+          "md5": "cd0c0ddfc3f8c84beac3e89ccc311365",
+          "sha256": "50838a32a672e9c7cd9f20b5c30c554f0bfb7ef3beb28dcedfd229369a4c92d4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.17-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "cd0c0ddfc3f8c84beac3e89ccc311365",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 14292,
+        "upload_time": "2024-09-10T16:30:13",
+        "upload_time_iso_8601": "2024-09-10T16:30:13.434454Z",
+        "url": "https://files.pythonhosted.org/packages/45/6d/edc6c0bb4bef8fb964b0dd084fe4d3c036099c61a89abb8dbd5e7089d644/openinference_instrumentation-0.1.17-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "2beb76af4a35715837a3b9cb23598256411c26e43b6c69264a557ba6ceb6032d",
+          "md5": "e24afbf998cd665fb025331f258db510",
+          "sha256": "202d622672a291bfb8fa4bb2400ec1d4d206c320586fa0726e085cb9ae9afd94"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.17.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e24afbf998cd665fb025331f258db510",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11706,
+        "upload_time": "2024-09-10T16:30:14",
+        "upload_time_iso_8601": "2024-09-10T16:30:14.682992Z",
+        "url": "https://files.pythonhosted.org/packages/2b/eb/76af4a35715837a3b9cb23598256411c26e43b6c69264a557ba6ceb6032d/openinference_instrumentation-0.1.17.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.18": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "8e704a3d694c0b933a50da4b428db6fa323049599754a41502aabdc9646609e1"
+        },
+        "digests": {
+          "blake2b_256": "c06ccc3c1b0c85719a2729ae4ba4562c01e12dd20f744bcf0a1b3e3eb3da7a72",
+          "md5": "f38b46cce30af51091ab5d76b11c5c7a",
+          "sha256": "873d1851465588b01a3d568b8efb7c6630d7094e66f56415fbf47377c0ce8659"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.18-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f38b46cce30af51091ab5d76b11c5c7a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 14281,
+        "upload_time": "2024-09-11T03:48:32",
+        "upload_time_iso_8601": "2024-09-11T03:48:32.327537Z",
+        "url": "https://files.pythonhosted.org/packages/c0/6c/cc3c1b0c85719a2729ae4ba4562c01e12dd20f744bcf0a1b3e3eb3da7a72/openinference_instrumentation-0.1.18-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "4600f356485412eec1f6cdc7e01fcbf1814e66ccb94e0c48bd9b4d0f0dacea6c",
+          "md5": "4475dbd61f212ba4e7b8d40256a71928",
+          "sha256": "d60b54a82173b31e551739c1ee04cbd9dfb33f7846c46568663bcc03e3a990f4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.18.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4475dbd61f212ba4e7b8d40256a71928",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11699,
+        "upload_time": "2024-09-11T03:48:33",
+        "upload_time_iso_8601": "2024-09-11T03:48:33.583995Z",
+        "url": "https://files.pythonhosted.org/packages/46/00/f356485412eec1f6cdc7e01fcbf1814e66ccb94e0c48bd9b4d0f0dacea6c/openinference_instrumentation-0.1.18.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.19": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "0ce32eec41fae494942f9a3e3b013c57441a862c7b30d9c03f0bc18a767d277b"
+        },
+        "digests": {
+          "blake2b_256": "dd5c5632de07c9ec5a18f9f16c1b50814cfee46cdefca9ff9417e859a42c38f8",
+          "md5": "587023b452918e3fe8b6a0b3a3131f24",
+          "sha256": "f1a6e31c0c7668f5e3849f7d4a0156409456f35ea1cb19d7495b31f2f5b7d3e5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.19-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "587023b452918e3fe8b6a0b3a3131f24",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 14569,
+        "upload_time": "2024-12-02T17:06:00",
+        "upload_time_iso_8601": "2024-12-02T17:06:00.464469Z",
+        "url": "https://files.pythonhosted.org/packages/dd/5c/5632de07c9ec5a18f9f16c1b50814cfee46cdefca9ff9417e859a42c38f8/openinference_instrumentation-0.1.19-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "f696b2c98e52caf35d1f9f1e5499646498667afbf17155c7ea8e990956bca98b",
+          "md5": "33048f649b6a74cddcc08128838171e6",
+          "sha256": "48e91e655dfe49a320f898bb1ec9e68d919e2e222b152cd33366fc94502e9a27"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.19.tar.gz",
+        "has_sig": false,
+        "md5_digest": "33048f649b6a74cddcc08128838171e6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 11801,
+        "upload_time": "2024-12-02T17:06:02",
+        "upload_time_iso_8601": "2024-12-02T17:06:02.382529Z",
+        "url": "https://files.pythonhosted.org/packages/f6/96/b2c98e52caf35d1f9f1e5499646498667afbf17155c7ea8e990956bca98b/openinference_instrumentation-0.1.19.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.2": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "0bda03c1a6cfb8236cd6410bb7be839e3c50690d4174bd11a23b0dc8dcde4d60"
+        },
+        "digests": {
+          "blake2b_256": "28680c6361ad0d86612f9527765d8bc045f696041c7ce50db5f7c26eb296fdc1",
+          "md5": "f0c307234116dcfd5774c18015b133d5",
+          "sha256": "5cca847dfa08c33ca09492e42f98652e428fecb99b97a2b313f6df5ed685d142"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.2-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f0c307234116dcfd5774c18015b133d5",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7617,
+        "upload_time": "2024-05-02T19:38:15",
+        "upload_time_iso_8601": "2024-05-02T19:38:15.252149Z",
+        "url": "https://files.pythonhosted.org/packages/28/68/0c6361ad0d86612f9527765d8bc045f696041c7ce50db5f7c26eb296fdc1/openinference_instrumentation-0.1.2-py3-none-any.whl",
+        "yanked": true,
+        "yanked_reason": "Missing minimum dependency requirement for openinfere-semantic-conventions"
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "39b0060d2849bed74ae303218b9ce8310cfd99241e4256b6b3e18f87c8f40d06",
+          "md5": "8d0bef122defb809e903814ad2be15f4",
+          "sha256": "3424e215ce2f038e1d83eee40f9962ec811f756d631816bdb7e4320e312f0edf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.2.tar.gz",
+        "has_sig": false,
+        "md5_digest": "8d0bef122defb809e903814ad2be15f4",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 6646,
+        "upload_time": "2024-05-02T19:38:16",
+        "upload_time_iso_8601": "2024-05-02T19:38:16.389211Z",
+        "url": "https://files.pythonhosted.org/packages/39/b0/060d2849bed74ae303218b9ce8310cfd99241e4256b6b3e18f87c8f40d06/openinference_instrumentation-0.1.2.tar.gz",
+        "yanked": true,
+        "yanked_reason": "Missing minimum dependency requirement for openinfere-semantic-conventions"
+      }
+    ],
+    "0.1.20": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "f68db9c70e68ade1e260ec299098d508b556c20b2ab5ea12fc7e26128589eb70"
+        },
+        "digests": {
+          "blake2b_256": "989e78eeaa7917fece691c0ee48a9c514382f9cb3af2970d8254ce2a194a5b78",
+          "md5": "49f6b7a8f7f15881dd6d634215a750c6",
+          "sha256": "6e680e0ddb6edd829f797bc9ca82ba4c2f359d5bc64492b9e931fdf2223a1b08"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.20-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "49f6b7a8f7f15881dd6d634215a750c6",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 14646,
+        "upload_time": "2024-12-13T22:17:33",
+        "upload_time_iso_8601": "2024-12-13T22:17:33.212802Z",
+        "url": "https://files.pythonhosted.org/packages/98/9e/78eeaa7917fece691c0ee48a9c514382f9cb3af2970d8254ce2a194a5b78/openinference_instrumentation-0.1.20-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "2cc503ec2b388fcd18e7797d8171a2f4a7732e56cc82e0c062095242f4cb62c8",
+          "md5": "ac663f121c2c800b4b1958b97a4cb585",
+          "sha256": "a318e22937a5553f3072476e99ea7fb8654a9ff7be52714558af2461f3ed6af0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.20.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ac663f121c2c800b4b1958b97a4cb585",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 11897,
+        "upload_time": "2024-12-13T22:17:35",
+        "upload_time_iso_8601": "2024-12-13T22:17:35.517581Z",
+        "url": "https://files.pythonhosted.org/packages/2c/c5/03ec2b388fcd18e7797d8171a2f4a7732e56cc82e0c062095242f4cb62c8/openinference_instrumentation-0.1.20.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.21": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c7ae19ba7e1d275f1ec7481543dccf0538264cc60174374391b6cbdb5de78127"
+        },
+        "digests": {
+          "blake2b_256": "42d9c7e92ee32a13a305bf9b10a2a7b719056e56981c4e5af8b19452b23a102a",
+          "md5": "c2ea5cc914afa44f36e396745e0818df",
+          "sha256": "2fab04ff64658b1fffdc47c24c2d391c28c3318d58aceeb7bf42587df7ef4d05"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.21-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "c2ea5cc914afa44f36e396745e0818df",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 19377,
+        "upload_time": "2025-01-23T06:11:42",
+        "upload_time_iso_8601": "2025-01-23T06:11:42.565168Z",
+        "url": "https://files.pythonhosted.org/packages/42/d9/c7e92ee32a13a305bf9b10a2a7b719056e56981c4e5af8b19452b23a102a/openinference_instrumentation-0.1.21-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "592cebe5c425bf4748732ab35518e64ee29aba6d5529b2f1dcdcf17358b128ba",
+          "md5": "593af991cfd1b428906ef591ad0735c1",
+          "sha256": "208448c20e5639f56ee88c56da271ed34a225bb0cd21b2cb19e112cdf7b609cf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.21.tar.gz",
+        "has_sig": false,
+        "md5_digest": "593af991cfd1b428906ef591ad0735c1",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 16923,
+        "upload_time": "2025-01-23T06:11:44",
+        "upload_time_iso_8601": "2025-01-23T06:11:44.316516Z",
+        "url": "https://files.pythonhosted.org/packages/59/2c/ebe5c425bf4748732ab35518e64ee29aba6d5529b2f1dcdcf17358b128ba/openinference_instrumentation-0.1.21.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.22": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "67517abbcdd663fdfca3886a21d7e90ad0000350a0e2b894a679fb02b0174755"
+        },
+        "digests": {
+          "blake2b_256": "772fefe21f21680411d5cd523fcc626a589c41ae49c47c94a001a54c890067c1",
+          "md5": "a223218344e77e7af4642a3937e3ba46",
+          "sha256": "56f5449c2fc5392fba4a8acca99f82206e6103d62f55fd6b38c82edb590e2ef9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.22-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a223218344e77e7af4642a3937e3ba46",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 19372,
+        "upload_time": "2025-02-04T23:10:54",
+        "upload_time_iso_8601": "2025-02-04T23:10:54.329844Z",
+        "url": "https://files.pythonhosted.org/packages/77/2f/efe21f21680411d5cd523fcc626a589c41ae49c47c94a001a54c890067c1/openinference_instrumentation-0.1.22-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "78fd817518595428c546cd1df50bc2d49428d094573578ca65de31a4d40f5242",
+          "md5": "58d55f5ed8a669a3728087fa91bced90",
+          "sha256": "9d45ad541b8155ab48318335f9649c654e447240f3bd8890dc98f2fec1d66d4b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.22.tar.gz",
+        "has_sig": false,
+        "md5_digest": "58d55f5ed8a669a3728087fa91bced90",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 16913,
+        "upload_time": "2025-02-04T23:11:15",
+        "upload_time_iso_8601": "2025-02-04T23:11:15.303124Z",
+        "url": "https://files.pythonhosted.org/packages/78/fd/817518595428c546cd1df50bc2d49428d094573578ca65de31a4d40f5242/openinference_instrumentation-0.1.22.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.23": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "db9c785c0fef3eb9b9f196d53dfe298a1bbaf2c2c0ed15e677daac079782083e"
+        },
+        "digests": {
+          "blake2b_256": "6c65d0f7a232db380b5d58e4623807ae88e1470880d1d359f7d49c400d804764",
+          "md5": "7f84adf5c9eca482962eefba3514dce6",
+          "sha256": "2aebaefff952842bf18e7d5ca18058b0f4ca56e81ace7663e52d312b086c0b5d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.23-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "7f84adf5c9eca482962eefba3514dce6",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 19425,
+        "upload_time": "2025-02-27T15:46:13",
+        "upload_time_iso_8601": "2025-02-27T15:46:13.976833Z",
+        "url": "https://files.pythonhosted.org/packages/6c/65/d0f7a232db380b5d58e4623807ae88e1470880d1d359f7d49c400d804764/openinference_instrumentation-0.1.23-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "85774c00ee61e20f5b9f18c7aebba03a0afef5e3a6a5fa891e5d5fc1d625212c",
+          "md5": "c11d14f58a1e8dffe93c0a909770562c",
+          "sha256": "18b97a7cdb4a18e7c8990ca5eeaac15dac0978f888731cb30e5997cd6a791823"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.23.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c11d14f58a1e8dffe93c0a909770562c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 16981,
+        "upload_time": "2025-02-27T15:46:24",
+        "upload_time_iso_8601": "2025-02-27T15:46:24.108093Z",
+        "url": "https://files.pythonhosted.org/packages/85/77/4c00ee61e20f5b9f18c7aebba03a0afef5e3a6a5fa891e5d5fc1d625212c/openinference_instrumentation-0.1.23.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.24": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b28d07a7c982dab3512317a506b53491ba8d36ac7ba5f5b3032f5bdf1fd0d013"
+        },
+        "digests": {
+          "blake2b_256": "2feb069b79e261fbdcec85aa058762e95fa8fdafbb51a0d1765e79292ae0d561",
+          "md5": "9dce7ee2882e485637b3b8dff682e512",
+          "sha256": "9c01e3a2dc4f4cd97008c80dfb6dd03d2ec5a27f10f85f7b108fc892dbba36b4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.24-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "9dce7ee2882e485637b3b8dff682e512",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 19431,
+        "upload_time": "2025-03-14T23:54:11",
+        "upload_time_iso_8601": "2025-03-14T23:54:11.056843Z",
+        "url": "https://files.pythonhosted.org/packages/2f/eb/069b79e261fbdcec85aa058762e95fa8fdafbb51a0d1765e79292ae0d561/openinference_instrumentation-0.1.24-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ab3d0ffbb10a4a924d7f07ed0925418ca0578d39b4aebf20d65276ea7da6a54c",
+          "md5": "e0fe064516595fe2da8d9d5f207bef9f",
+          "sha256": "25e71f4af281afd7a8bb8f0b72258e55f5008c2843bda377618f24b88655e2fa"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.24.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e0fe064516595fe2da8d9d5f207bef9f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 16983,
+        "upload_time": "2025-03-14T23:54:27",
+        "upload_time_iso_8601": "2025-03-14T23:54:27.904253Z",
+        "url": "https://files.pythonhosted.org/packages/ab/3d/0ffbb10a4a924d7f07ed0925418ca0578d39b4aebf20d65276ea7da6a54c/openinference_instrumentation-0.1.24.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.25": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f26ccdef6806d00ab4095f9070cec0e1b365e3038aa5e008f6c06c59ae8687b4"
+        },
+        "digests": {
+          "blake2b_256": "fe6bfc017d752eb7d1460151911b906d4cb9015fcaa4182ba7df390c87a162fc",
+          "md5": "fd088c5b9f1a83ce763c31700e2dd7b3",
+          "sha256": "89e60310e568c14b8fb9a36ab6ac7b7dfac6c7ee9bf8cddce2d3b833f402f3f8"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.25-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "fd088c5b9f1a83ce763c31700e2dd7b3",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 22854,
+        "upload_time": "2025-03-24T18:53:11",
+        "upload_time_iso_8601": "2025-03-24T18:53:11.205395Z",
+        "url": "https://files.pythonhosted.org/packages/fe/6b/fc017d752eb7d1460151911b906d4cb9015fcaa4182ba7df390c87a162fc/openinference_instrumentation-0.1.25-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "8db4132bcd9d108419d02bd1f86a7584587fa014725abef7746d4f96dc5748f0",
+          "md5": "50561a6867d1cdf31594acc499462fbe",
+          "sha256": "5208d7a0abb23f34d218ac431aedafb928d9cf02200570fece08a4815e6fd31f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.25.tar.gz",
+        "has_sig": false,
+        "md5_digest": "50561a6867d1cdf31594acc499462fbe",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 17494,
+        "upload_time": "2025-03-24T18:53:12",
+        "upload_time_iso_8601": "2025-03-24T18:53:12.252163Z",
+        "url": "https://files.pythonhosted.org/packages/8d/b4/132bcd9d108419d02bd1f86a7584587fa014725abef7746d4f96dc5748f0/openinference_instrumentation-0.1.25.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.26": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f380c8b641cb5740ccfac530825b271f528f10a5a2b1112da1642f27bc31902b"
+        },
+        "digests": {
+          "blake2b_256": "34c5818f6d2f72e89f3c149a77ea200d62acc83d37197d80865e7809054022e2",
+          "md5": "30602524a974ba61c30a3e7da95ddbe9",
+          "sha256": "16bfbfbe329197573e6053f52440265fcd17dcfed3425f1295cb78fc2535f9f4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.26-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "30602524a974ba61c30a3e7da95ddbe9",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 22862,
+        "upload_time": "2025-03-28T20:02:04",
+        "upload_time_iso_8601": "2025-03-28T20:02:04.860876Z",
+        "url": "https://files.pythonhosted.org/packages/34/c5/818f6d2f72e89f3c149a77ea200d62acc83d37197d80865e7809054022e2/openinference_instrumentation-0.1.26-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "8e804d42c4efce5d829c1fc310408553b971e3629746a643c03c8daa48e3182a",
+          "md5": "1e787b5baa0d5b18f0e8b0d7d3810f82",
+          "sha256": "86c35f4963ddb19f7e6a573ecc1168b2b041239f064660b972b9f2b3a2ec0ccb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.26.tar.gz",
+        "has_sig": false,
+        "md5_digest": "1e787b5baa0d5b18f0e8b0d7d3810f82",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 17492,
+        "upload_time": "2025-03-28T20:02:06",
+        "upload_time_iso_8601": "2025-03-28T20:02:06.152151Z",
+        "url": "https://files.pythonhosted.org/packages/8e/80/4d42c4efce5d829c1fc310408553b971e3629746a643c03c8daa48e3182a/openinference_instrumentation-0.1.26.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.27": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "5fc19cc8ae7fe6e9fd5329791b486244e1502b8fc26e1a598c0877d5ab1ab077"
+        },
+        "digests": {
+          "blake2b_256": "a1e77c46a4414d658f3e10f55efa3c3fd7e8a56c164205c356e6984df9938c8d",
+          "md5": "b7a798be8c2874856c824291d000f3d0",
+          "sha256": "287ffaa207a0387077a96bed62d4e0f92a1e9c043bfbe079075935d854e39aa0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.27-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b7a798be8c2874856c824291d000f3d0",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 25510,
+        "upload_time": "2025-04-10T22:47:28",
+        "upload_time_iso_8601": "2025-04-10T22:47:28.963329Z",
+        "url": "https://files.pythonhosted.org/packages/a1/e7/7c46a4414d658f3e10f55efa3c3fd7e8a56c164205c356e6984df9938c8d/openinference_instrumentation-0.1.27-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "950b67a86429dbb73b3216faca70de6f556002954f3ac04442352c62fefb8151",
+          "md5": "2f7ac42ac064114eca59c2b3c2f1ab28",
+          "sha256": "4ab692da433c8feb35e708d6a60f1886987c4b2f52856e7a3a0352b3488c059c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.27.tar.gz",
+        "has_sig": false,
+        "md5_digest": "2f7ac42ac064114eca59c2b3c2f1ab28",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 20085,
+        "upload_time": "2025-04-10T22:47:30",
+        "upload_time_iso_8601": "2025-04-10T22:47:30.209904Z",
+        "url": "https://files.pythonhosted.org/packages/95/0b/67a86429dbb73b3216faca70de6f556002954f3ac04442352c62fefb8151/openinference_instrumentation-0.1.27.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.28": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "758d9873686c6d02479699f7039b638e808e6800cacee3aa3fd5cb6c6e33fc92"
+        },
+        "digests": {
+          "blake2b_256": "1bbb323e5ca59369775f7c12c5f55de1af5b8d00e5cbd24065d43cd57f965362",
+          "md5": "35e120552caa7382fc8826eb584431f8",
+          "sha256": "4eee3b06fc6fdd777b587762a03d68f470821afe783b21e2460218ad9e158e82"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.28-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "35e120552caa7382fc8826eb584431f8",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 25512,
+        "upload_time": "2025-04-28T23:13:57",
+        "upload_time_iso_8601": "2025-04-28T23:13:57.097343Z",
+        "url": "https://files.pythonhosted.org/packages/1b/bb/323e5ca59369775f7c12c5f55de1af5b8d00e5cbd24065d43cd57f965362/openinference_instrumentation-0.1.28-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a09d545e9c3f502858bfbfcad327d6d56b9daaddbae1bf585d50480f77d241be",
+          "md5": "cc1599cb0a050f44b209e4280dea2eef",
+          "sha256": "7eee22ad63adb7f76a03181a3b0d972f5616fd6d0504c502b30a525f6f664f6a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.28.tar.gz",
+        "has_sig": false,
+        "md5_digest": "cc1599cb0a050f44b209e4280dea2eef",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 20090,
+        "upload_time": "2025-04-28T23:14:17",
+        "upload_time_iso_8601": "2025-04-28T23:14:17.294555Z",
+        "url": "https://files.pythonhosted.org/packages/a0/9d/545e9c3f502858bfbfcad327d6d56b9daaddbae1bf585d50480f77d241be/openinference_instrumentation-0.1.28.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.29": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8fa3468dd2c49f1f21aaceed02b6f8e5795ecc9298d33f5ece1a555c7d85254d"
+        },
+        "digests": {
+          "blake2b_256": "e07d2966d5a33e4f06a03d9e36bfddafb67dd8647f501deaad0b77e4c96aec73",
+          "md5": "90f203fac94a2e0e0c1a5cccf6eb18ee",
+          "sha256": "f103dfcb9b77adc44258c6b8aeb89c6455d3b4ea781d392a4882bd1714347da4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.29-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "90f203fac94a2e0e0c1a5cccf6eb18ee",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 25513,
+        "upload_time": "2025-05-12T13:03:09",
+        "upload_time_iso_8601": "2025-05-12T13:03:09.600674Z",
+        "url": "https://files.pythonhosted.org/packages/e0/7d/2966d5a33e4f06a03d9e36bfddafb67dd8647f501deaad0b77e4c96aec73/openinference_instrumentation-0.1.29-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "30c66579ce3554a34ea5ea64f1ded0af90b209e8701ed9ce5e8e4603a1e93447",
+          "md5": "be1108c0552ac0d0ee2e5a8ff3ccb296",
+          "sha256": "0ec6f009e7a071ea558af1f4649f34f348ba484258205a2ab43cbed547c8245e"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.29.tar.gz",
+        "has_sig": false,
+        "md5_digest": "be1108c0552ac0d0ee2e5a8ff3ccb296",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 20090,
+        "upload_time": "2025-05-12T13:03:10",
+        "upload_time_iso_8601": "2025-05-12T13:03:10.644219Z",
+        "url": "https://files.pythonhosted.org/packages/30/c6/6579ce3554a34ea5ea64f1ded0af90b209e8701ed9ce5e8e4603a1e93447/openinference_instrumentation-0.1.29.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.3": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "c42e1cc18ed9b4c6c0905fabd22b4214f3e4108d4e705d35ae8a8202cfaaf872"
+        },
+        "digests": {
+          "blake2b_256": "8db04d9dbc71d58da128a57bffac76cf44094afca6bd1928f41c1efb35bc1350",
+          "md5": "0090b55b251d478fadb4e27b0fbb484a",
+          "sha256": "03e4dde2d978882b953a922298f8df1fd2d9c9cdcd81b4d8f704faa6a76795f3"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.3-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "0090b55b251d478fadb4e27b0fbb484a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7623,
+        "upload_time": "2024-05-03T19:34:04",
+        "upload_time_iso_8601": "2024-05-03T19:34:04.615526Z",
+        "url": "https://files.pythonhosted.org/packages/8d/b0/4d9dbc71d58da128a57bffac76cf44094afca6bd1928f41c1efb35bc1350/openinference_instrumentation-0.1.3-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "915a1b19b73fa090438304d1600d0247c08d8fd8051bd349480361686136fd4f",
+          "md5": "9f072ccde3778d775ca7312854e2384b",
+          "sha256": "308c62c6d3351ab1d305e12354f7d3791ca0ee401b8b94a374e24c7e74d25f4a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9f072ccde3778d775ca7312854e2384b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 6648,
+        "upload_time": "2024-05-03T19:34:06",
+        "upload_time_iso_8601": "2024-05-03T19:34:06.151978Z",
+        "url": "https://files.pythonhosted.org/packages/91/5a/1b19b73fa090438304d1600d0247c08d8fd8051bd349480361686136fd4f/openinference_instrumentation-0.1.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.30": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "1deeb01f2b71a59075e0002280a26ef68cd29e50b4408e53528e56cd7b343014"
+        },
+        "digests": {
+          "blake2b_256": "f2872b4e6ae15fafaadfe606a3487fd2c9ad9d58feda99fbea9e51f2c32de7d6",
+          "md5": "3497170423bb44c9733830f9dbac186c",
+          "sha256": "ca8aa0c79b12f9ae82acee9711192b1887cd67f65268bd915cb888d28689e9c4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.30-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3497170423bb44c9733830f9dbac186c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 25534,
+        "upload_time": "2025-05-20T05:03:51",
+        "upload_time_iso_8601": "2025-05-20T05:03:51.953976Z",
+        "url": "https://files.pythonhosted.org/packages/f2/87/2b4e6ae15fafaadfe606a3487fd2c9ad9d58feda99fbea9e51f2c32de7d6/openinference_instrumentation-0.1.30-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "f55a29bc347e4dbf0de419d5af8d25ae57e396d9fc445f407c99653c1af342f5",
+          "md5": "f85f0427a4cae1d9f0066d80b2cba199",
+          "sha256": "759ac768252686cced25375508f907bdcf10ec3996b56400ed1c2663f44c50dc"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.30.tar.gz",
+        "has_sig": false,
+        "md5_digest": "f85f0427a4cae1d9f0066d80b2cba199",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 20115,
+        "upload_time": "2025-05-20T05:03:53",
+        "upload_time_iso_8601": "2025-05-20T05:03:53.367529Z",
+        "url": "https://files.pythonhosted.org/packages/f5/5a/29bc347e4dbf0de419d5af8d25ae57e396d9fc445f407c99653c1af342f5/openinference_instrumentation-0.1.30.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.31": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "7f90342f281faa6dd0cf2e142b3725b43c37906d3bf433c71fd019efe8916f5e"
+        },
+        "digests": {
+          "blake2b_256": "96295510d1ae50c0b7594bba0d0934d64568bf066798c40090fb9bcad558722b",
+          "md5": "172b318a2e60ff097731dccf06f55b17",
+          "sha256": "6ab5c9ab7cf18a1b3d6f4c7b091dd6692a706dd45f22fac9f58d9265005f5d63"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.31-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "172b318a2e60ff097731dccf06f55b17",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 25537,
+        "upload_time": "2025-05-23T00:10:35",
+        "upload_time_iso_8601": "2025-05-23T00:10:35.958047Z",
+        "url": "https://files.pythonhosted.org/packages/96/29/5510d1ae50c0b7594bba0d0934d64568bf066798c40090fb9bcad558722b/openinference_instrumentation-0.1.31-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b8327f4370eb6f56deb0a0826ed414a480a1de927a3b81fd9e9ca2b289fcf35b",
+          "md5": "faf5b34acfcd79397fc30cf4bfca22d1",
+          "sha256": "fc958e6a6cc73bab892e8f4233c5b61f8b85cdf266f41eed1759408d68e24192"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.31.tar.gz",
+        "has_sig": false,
+        "md5_digest": "faf5b34acfcd79397fc30cf4bfca22d1",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 20115,
+        "upload_time": "2025-05-23T00:10:37",
+        "upload_time_iso_8601": "2025-05-23T00:10:37.864655Z",
+        "url": "https://files.pythonhosted.org/packages/b8/32/7f4370eb6f56deb0a0826ed414a480a1de927a3b81fd9e9ca2b289fcf35b/openinference_instrumentation-0.1.31.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.32": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "ab322243228989b5b06525706aa23a4167432788abb7c9b0ba5f693d197bf2f6"
+        },
+        "digests": {
+          "blake2b_256": "812aad75feeba2024d56dc7b3748b7fc2206ea26b6a2b4c9039572212cf9d7d6",
+          "md5": "a821edaddd437e2438ebf1ea85c61d26",
+          "sha256": "dbc11a6e1cb719522749b0cd1226feaecdbeeaebe7ff0b73ecb31143a9d92b57"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.32-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a821edaddd437e2438ebf1ea85c61d26",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 26856,
+        "upload_time": "2025-05-28T03:51:16",
+        "upload_time_iso_8601": "2025-05-28T03:51:16.021239Z",
+        "url": "https://files.pythonhosted.org/packages/81/2a/ad75feeba2024d56dc7b3748b7fc2206ea26b6a2b4c9039572212cf9d7d6/openinference_instrumentation-0.1.32-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cb0d317dcf8fc1d2ea7db4b55afff6a535136c43fcfcffecd562a54f3b56d184",
+          "md5": "71c4924f7a6d57fd05c1700eb3c7cc0f",
+          "sha256": "f59e02d9b45acc8aab4c11c00f6cc6ff6b63a2487e04741cf145702e85408072"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.32.tar.gz",
+        "has_sig": false,
+        "md5_digest": "71c4924f7a6d57fd05c1700eb3c7cc0f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 21438,
+        "upload_time": "2025-05-28T03:51:16",
+        "upload_time_iso_8601": "2025-05-28T03:51:16.930485Z",
+        "url": "https://files.pythonhosted.org/packages/cb/0d/317dcf8fc1d2ea7db4b55afff6a535136c43fcfcffecd562a54f3b56d184/openinference_instrumentation-0.1.32.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.33": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8a39339585779dec54a38cb2241ff4fc6645dfe4c4c1ac6347ff11b4a0de85d9"
+        },
+        "digests": {
+          "blake2b_256": "f57a485970d7911efae3aa196bc5c0e4b107fcbb7f7f255d1e560f8052a9f740",
+          "md5": "d7a4e5c261ef0d7bec4e72493da53263",
+          "sha256": "8ed9ae2890f057601e093d98c99967fbe03e37e2788b53122e0cfe829357437f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.33-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "d7a4e5c261ef0d7bec4e72493da53263",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.8",
+        "size": 26866,
+        "upload_time": "2025-06-10T22:43:43",
+        "upload_time_iso_8601": "2025-06-10T22:43:43.338606Z",
+        "url": "https://files.pythonhosted.org/packages/f5/7a/485970d7911efae3aa196bc5c0e4b107fcbb7f7f255d1e560f8052a9f740/openinference_instrumentation-0.1.33-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "748d42c9fc225e9e327e46c741d2c42e0a1debf87a6cb041ca2dac5b4672c5a1",
+          "md5": "874d5806b02b2bef8785a81710d82832",
+          "sha256": "652c98c5bdb4caaa87ac5a73c2446de9e1b4e92c14687dbf67b0974057dfe596"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.33.tar.gz",
+        "has_sig": false,
+        "md5_digest": "874d5806b02b2bef8785a81710d82832",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.8",
+        "size": 21447,
+        "upload_time": "2025-06-10T22:43:44",
+        "upload_time_iso_8601": "2025-06-10T22:43:44.375627Z",
+        "url": "https://files.pythonhosted.org/packages/74/8d/42c9fc225e9e327e46c741d2c42e0a1debf87a6cb041ca2dac5b4672c5a1/openinference_instrumentation-0.1.33.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.34": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "6230004a0b6dea9c0bccc3fd6c5fb49adf9077b94ed90b3edcee282705ba5371"
+        },
+        "digests": {
+          "blake2b_256": "c1ad1a0a5c0a755918269f71fbca225fd70759dd79dd5bffc4723e44f0d87240",
+          "md5": "9aae2537b1de786c8e48a58eb5ed6b50",
+          "sha256": "0fff1cc6d9b86f3450fc1c88347c51c5467855992b75e7addb85bf09fd048d2d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.34-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "9aae2537b1de786c8e48a58eb5ed6b50",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 28137,
+        "upload_time": "2025-06-17T16:47:21",
+        "upload_time_iso_8601": "2025-06-17T16:47:21.658028Z",
+        "url": "https://files.pythonhosted.org/packages/c1/ad/1a0a5c0a755918269f71fbca225fd70759dd79dd5bffc4723e44f0d87240/openinference_instrumentation-0.1.34-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "2e18d074b45b04ba69bd03260d2dc0a034e5d586d8854e957695f40569278136",
+          "md5": "7dbea454926133ba0f6796ed310c563f",
+          "sha256": "fa0328e8b92fc3e22e150c46f108794946ce39fe13670aed15f23ba0105f72ab"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.34.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7dbea454926133ba0f6796ed310c563f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 22373,
+        "upload_time": "2025-06-17T16:47:22",
+        "upload_time_iso_8601": "2025-06-17T16:47:22.641272Z",
+        "url": "https://files.pythonhosted.org/packages/2e/18/d074b45b04ba69bd03260d2dc0a034e5d586d8854e957695f40569278136/openinference_instrumentation-0.1.34.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.35": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4a6d7b4f7bd6e1a8624917e286f0144c925395ebb8e52c2488d03586f369d39f"
+        },
+        "digests": {
+          "blake2b_256": "4d8dab5fca6e442ce1a3827aecc3fc00d3773ac662a5c756e8ebc37ee94146fc",
+          "md5": "dbc775f117da6835bc883e7ee696a5ef",
+          "sha256": "baf5a49a7b017ad3c3e5eb606a7abea66eec8a3a44093d590e3dcd694dd879f8"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.35-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "dbc775f117da6835bc883e7ee696a5ef",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 28194,
+        "upload_time": "2025-07-16T05:12:18",
+        "upload_time_iso_8601": "2025-07-16T05:12:18.735193Z",
+        "url": "https://files.pythonhosted.org/packages/4d/8d/ab5fca6e442ce1a3827aecc3fc00d3773ac662a5c756e8ebc37ee94146fc/openinference_instrumentation-0.1.35-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cfef1147c17a23c8a832787fe42a485613097383ec583f3de908b59fbe3ae9e7",
+          "md5": "76f5d134156b64851fa8f01285a3439c",
+          "sha256": "cdb302e2007a41a52e2b6a66de3a9fa8c0bc737edefd370703455b50d1ae23e9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.35.tar.gz",
+        "has_sig": false,
+        "md5_digest": "76f5d134156b64851fa8f01285a3439c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 22426,
+        "upload_time": "2025-07-16T05:12:19",
+        "upload_time_iso_8601": "2025-07-16T05:12:19.602950Z",
+        "url": "https://files.pythonhosted.org/packages/cf/ef/1147c17a23c8a832787fe42a485613097383ec583f3de908b59fbe3ae9e7/openinference_instrumentation-0.1.35.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.36": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "77aa5fb8fcc5c7e772c12511f5faed1f9580087cecf9c2be688c26fcedb54a1a"
+        },
+        "digests": {
+          "blake2b_256": "d9956df4c2fdfab1ccdd6211b9b08e7a6a4d184c6693e449927de3ecac90270b",
+          "md5": "b5ca72590c22c090a5830745a7b5ebda",
+          "sha256": "29c1f9e3fbbc463f50e90aee21ab005ddd07126e89443438da89255d3b518f3e"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.36-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b5ca72590c22c090a5830745a7b5ebda",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 28264,
+        "upload_time": "2025-07-29T23:13:51",
+        "upload_time_iso_8601": "2025-07-29T23:13:51.079755Z",
+        "url": "https://files.pythonhosted.org/packages/d9/95/6df4c2fdfab1ccdd6211b9b08e7a6a4d184c6693e449927de3ecac90270b/openinference_instrumentation-0.1.36-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "69fe221efd76fae8125d19c4e75da3a51b74ce5ca004d983eaac0fc49fb87f37",
+          "md5": "adeaa7603be16cea7d519ccad291da6b",
+          "sha256": "e999df002edcb3b49b942d6848dba89b0ef9a75cf81db48b11f0e12e61b968db"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.36.tar.gz",
+        "has_sig": false,
+        "md5_digest": "adeaa7603be16cea7d519ccad291da6b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 22487,
+        "upload_time": "2025-07-29T23:13:52",
+        "upload_time_iso_8601": "2025-07-29T23:13:52.236504Z",
+        "url": "https://files.pythonhosted.org/packages/69/fe/221efd76fae8125d19c4e75da3a51b74ce5ca004d983eaac0fc49fb87f37/openinference_instrumentation-0.1.36.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.37": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "17abfed071928f67797461e15bc3fd3e7fcaa03998ad763ce6eda22c622c24c4"
+        },
+        "digests": {
+          "blake2b_256": "d868acb8517ab0b1238114c9470dfb3825d30ab75c871f0f26dc0b28325a8f5c",
+          "md5": "b10fb0c8c12fd5b7154f1b0f36c3db6a",
+          "sha256": "4165642efbcad3b59b1fbf22914f8e600af51845aa5290c9b2683022795b4dfa"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.37-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b10fb0c8c12fd5b7154f1b0f36c3db6a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 28829,
+        "upload_time": "2025-08-06T00:29:45",
+        "upload_time_iso_8601": "2025-08-06T00:29:45.037383Z",
+        "url": "https://files.pythonhosted.org/packages/d8/68/acb8517ab0b1238114c9470dfb3825d30ab75c871f0f26dc0b28325a8f5c/openinference_instrumentation-0.1.37-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "26e09d3fe148d27602f794840ba7e2353ba1f25ff6f43ad32fe4390fba393ba4",
+          "md5": "697217fcee5692e23da73f1c32c063ca",
+          "sha256": "67fe1c83a864c0cb38a19165b63f28b7287f5c0d7924c47dad599e006a934fd1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.37.tar.gz",
+        "has_sig": false,
+        "md5_digest": "697217fcee5692e23da73f1c32c063ca",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 23012,
+        "upload_time": "2025-08-06T00:29:46",
+        "upload_time_iso_8601": "2025-08-06T00:29:46.227089Z",
+        "url": "https://files.pythonhosted.org/packages/26/e0/9d3fe148d27602f794840ba7e2353ba1f25ff6f43ad32fe4390fba393ba4/openinference_instrumentation-0.1.37.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.38": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "6d9c0299da1c2bdf5f6d96e2919f547d7356a999b8843dd14b8509ba838243a3"
+        },
+        "digests": {
+          "blake2b_256": "8bf772bd2dbb8bbdd785512c9d128f2056e2eaadccfaecb09d2ae59bde6d4af2",
+          "md5": "e49b6ea8a868dc9cbf6dbaf856bbad5b",
+          "sha256": "5c45d73c5f3c79e9d9e44fbf4b2c3bdae514be74396cc1880cb845b9b7acc78f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.38-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "e49b6ea8a868dc9cbf6dbaf856bbad5b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 29885,
+        "upload_time": "2025-09-02T21:06:20",
+        "upload_time_iso_8601": "2025-09-02T21:06:20.845075Z",
+        "url": "https://files.pythonhosted.org/packages/8b/f7/72bd2dbb8bbdd785512c9d128f2056e2eaadccfaecb09d2ae59bde6d4af2/openinference_instrumentation-0.1.38-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "fa8771c599f804203077f3766e7c6ce831cdfd0ca202278c35877a704e00b2cf",
+          "md5": "3416609005261457e922880063c3abcd",
+          "sha256": "b45e5d19b5c0d14e884a11ed5b888deda03d955c6e6f4478d8cefd3edaea089d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.38.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3416609005261457e922880063c3abcd",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 23749,
+        "upload_time": "2025-09-02T21:06:22",
+        "upload_time_iso_8601": "2025-09-02T21:06:22.025027Z",
+        "url": "https://files.pythonhosted.org/packages/fa/87/71c599f804203077f3766e7c6ce831cdfd0ca202278c35877a704e00b2cf/openinference_instrumentation-0.1.38.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.39": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b499df2a8ee2192a24364ca43e55cb78c042957e81da6849593c038d95e4a9d5"
+        },
+        "digests": {
+          "blake2b_256": "513a087277bcb3e651591431b6a868adca5665d56d89fee12e5f93cc8fa6c5a0",
+          "md5": "dd5c36501d1b7f1ed6815be295156cfd",
+          "sha256": "b8213976f9e126df425697417f1c1ad4f7518ad9f865305338ed25f2a137f708"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.39-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "dd5c36501d1b7f1ed6815be295156cfd",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.14,>=3.9",
+        "size": 29961,
+        "upload_time": "2025-10-07T02:06:56",
+        "upload_time_iso_8601": "2025-10-07T02:06:56.357421Z",
+        "url": "https://files.pythonhosted.org/packages/51/3a/087277bcb3e651591431b6a868adca5665d56d89fee12e5f93cc8fa6c5a0/openinference_instrumentation-0.1.39-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c85368c361e51bc936c8e470d10439b03124a11cdeedce4de6e94084ad3f1848",
+          "md5": "ac1ccf32f607852a86250cea285756b2",
+          "sha256": "bc10d9249c6bff82fbca0cd7778b0b80874eb78a9b1d472954cf0151e5779316"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.39.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ac1ccf32f607852a86250cea285756b2",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.14,>=3.9",
+        "size": 23819,
+        "upload_time": "2025-10-07T02:06:57",
+        "upload_time_iso_8601": "2025-10-07T02:06:57.617465Z",
+        "url": "https://files.pythonhosted.org/packages/c8/53/68c361e51bc936c8e470d10439b03124a11cdeedce4de6e94084ad3f1848/openinference_instrumentation-0.1.39.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.4": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "5ea0702851ab24fb68c5433f9fb55c63cb036c05cb7a81147eb1e68a0a0e59d3"
+        },
+        "digests": {
+          "blake2b_256": "c425bb7a8dc0e830d7835dd4f44e8a4b68a02a4b0fb95f3b381a68532c35f48b",
+          "md5": "4f07aab7497cb426bc38431affcd0a74",
+          "sha256": "10858afce55646af5f31556ca92edf4232f6be61a963c71985794fc01bb27d76"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.4-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4f07aab7497cb426bc38431affcd0a74",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 8114,
+        "upload_time": "2024-05-06T22:13:48",
+        "upload_time_iso_8601": "2024-05-06T22:13:48.475054Z",
+        "url": "https://files.pythonhosted.org/packages/c4/25/bb7a8dc0e830d7835dd4f44e8a4b68a02a4b0fb95f3b381a68532c35f48b/openinference_instrumentation-0.1.4-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "672e144bd56cad7d6e00899c0b3ccf1701d3ac55a1805109620f0c04165977da",
+          "md5": "65fb9ba9b9d5764d0ca3316f6627a0ff",
+          "sha256": "3a8093a3d2e35d73528ebed486ecc0629ec079b50cb615b7d57547efbe0da2cf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "65fb9ba9b9d5764d0ca3316f6627a0ff",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7185,
+        "upload_time": "2024-05-06T22:13:50",
+        "upload_time_iso_8601": "2024-05-06T22:13:50.214918Z",
+        "url": "https://files.pythonhosted.org/packages/67/2e/144bd56cad7d6e00899c0b3ccf1701d3ac55a1805109620f0c04165977da/openinference_instrumentation-0.1.4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.40": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "70cb9674d6adbc4f12138014f59778df30bef44d2c76e9f9ff6292f7796a98f5"
+        },
+        "digests": {
+          "blake2b_256": "c2fd2b6ea9d95f3eb1deba10975a14b80d7fe79528258111771580a0437d4f44",
+          "md5": "389d2d0ffb964227240c68880a8ec3ce",
+          "sha256": "d2e894f25addb1dfba563789213139876c5a01fca0a1fa8aa52a455a988a11d4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.40-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "389d2d0ffb964227240c68880a8ec3ce",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 29967,
+        "upload_time": "2025-10-10T03:48:46",
+        "upload_time_iso_8601": "2025-10-10T03:48:46.518411Z",
+        "url": "https://files.pythonhosted.org/packages/c2/fd/2b6ea9d95f3eb1deba10975a14b80d7fe79528258111771580a0437d4f44/openinference_instrumentation-0.1.40-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "3759750c25a353260a72287e618b9ccabd57f02db6bfd571c6dbf132202abeff",
+          "md5": "7e40625726d8e9e645b53a04429185d5",
+          "sha256": "3080785479793a56023806c71dccbc39418925947407667794c651f992f700a2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.40.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7e40625726d8e9e645b53a04429185d5",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23824,
+        "upload_time": "2025-10-10T03:48:48",
+        "upload_time_iso_8601": "2025-10-10T03:48:48.606781Z",
+        "url": "https://files.pythonhosted.org/packages/37/59/750c25a353260a72287e618b9ccabd57f02db6bfd571c6dbf132202abeff/openinference_instrumentation-0.1.40.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.41": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "cae10795e612fc2b33dc2302c2d90299e3595c63d9fa845f6ef388b093b2cc4e"
+        },
+        "digests": {
+          "blake2b_256": "ec9f09b901e2987f2742cc449694514be3423fd5af71d2f6ffbc5c4e157328c9",
+          "md5": "2d4135c177cac4e7accb822f493e2b95",
+          "sha256": "bc206d561ae2b745383a3f18bfc4efba3fc40617e7fee67015924852942704f9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.41-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "2d4135c177cac4e7accb822f493e2b95",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 29967,
+        "upload_time": "2025-10-20T13:56:00",
+        "upload_time_iso_8601": "2025-10-20T13:56:00.090696Z",
+        "url": "https://files.pythonhosted.org/packages/ec/9f/09b901e2987f2742cc449694514be3423fd5af71d2f6ffbc5c4e157328c9/openinference_instrumentation-0.1.41-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "fb1de40227fb6fd0683bdf47c8fed93c15b42f878a0054ef3a09c30dee9b5496",
+          "md5": "b51c36ce3bef52a9df5fcdc756d84e6c",
+          "sha256": "95beaebf8cd2729a4681aaf96a607657c9ed4d4bab6a2fce25e2e1c20850e224"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.41.tar.gz",
+        "has_sig": false,
+        "md5_digest": "b51c36ce3bef52a9df5fcdc756d84e6c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23835,
+        "upload_time": "2025-10-20T13:56:00",
+        "upload_time_iso_8601": "2025-10-20T13:56:00.935700Z",
+        "url": "https://files.pythonhosted.org/packages/fb/1d/e40227fb6fd0683bdf47c8fed93c15b42f878a0054ef3a09c30dee9b5496/openinference_instrumentation-0.1.41.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.42": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9553eba641865b2c342b6a1e9532c28448b2bca076a6a0750c3ec9c960f1a8fa"
+        },
+        "digests": {
+          "blake2b_256": "c37143ee4616fc95dbd2f560550f199c6652a5eb93f84e8aa0039bc95c19cfe0",
+          "md5": "3f15d85e50e84776aefaaeaf6113da1e",
+          "sha256": "e7521ff90833ef7cc65db526a2f59b76a496180abeaaee30ec6abbbc0b43f8ec"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.42-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3f15d85e50e84776aefaaeaf6113da1e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30086,
+        "upload_time": "2025-11-05T01:37:43",
+        "upload_time_iso_8601": "2025-11-05T01:37:43.866484Z",
+        "url": "https://files.pythonhosted.org/packages/c3/71/43ee4616fc95dbd2f560550f199c6652a5eb93f84e8aa0039bc95c19cfe0/openinference_instrumentation-0.1.42-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "00d0b19061a21fd6127d2857c77744a36073bba9c1502d1d5e8517b708eb8b7c",
+          "md5": "93434e3eb539ab4d6937d75520e9edbb",
+          "sha256": "2275babc34022e151b5492cfba41d3b12e28377f8e08cb45e5d64fe2d9d7fe37"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.42.tar.gz",
+        "has_sig": false,
+        "md5_digest": "93434e3eb539ab4d6937d75520e9edbb",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23954,
+        "upload_time": "2025-11-05T01:37:46",
+        "upload_time_iso_8601": "2025-11-05T01:37:46.869479Z",
+        "url": "https://files.pythonhosted.org/packages/00/d0/b19061a21fd6127d2857c77744a36073bba9c1502d1d5e8517b708eb8b7c/openinference_instrumentation-0.1.42.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.43": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "019beaad4cc8c37213ed0224d73cd62cd6fa2fbc207c234c034c89bf08d715bb"
+        },
+        "digests": {
+          "blake2b_256": "2aa361cb41c04ce05fa86654edac1e6e2c037d1caa828a4bc5bc3cd7a656fb62",
+          "md5": "a077ae288f2e60233a55cce23405fd68",
+          "sha256": "f8b13f39da15202a50823733b245bb296147bb417eb873000c891164c9e68935"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.43-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a077ae288f2e60233a55cce23405fd68",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30089,
+        "upload_time": "2026-01-26T09:10:27",
+        "upload_time_iso_8601": "2026-01-26T09:10:27.231649Z",
+        "url": "https://files.pythonhosted.org/packages/2a/a3/61cb41c04ce05fa86654edac1e6e2c037d1caa828a4bc5bc3cd7a656fb62/openinference_instrumentation-0.1.43-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "0965f979c42c35406eed5568530bb779a5c34540a42af563bd9049392ecf050e",
+          "md5": "4291119f15f805037d3bf8f57cf0271d",
+          "sha256": "fa9e8c84f63bb579b48b3e4cea21c10fa5a78961a6db349057ebcd7a33b541dd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.43.tar.gz",
+        "has_sig": false,
+        "md5_digest": "4291119f15f805037d3bf8f57cf0271d",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23956,
+        "upload_time": "2026-01-26T09:10:28",
+        "upload_time_iso_8601": "2026-01-26T09:10:28.320953Z",
+        "url": "https://files.pythonhosted.org/packages/09/65/f979c42c35406eed5568530bb779a5c34540a42af563bd9049392ecf050e/openinference_instrumentation-0.1.43.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.44": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "5f1dee6eb3870806c776bdc0429405094011ca64d872b3d278aaaaafb8519821"
+        },
+        "digests": {
+          "blake2b_256": "5e6d6a19587b26ffa273eb27ba7dd2482013afe3b47c8d9f1f39295216975f9f",
+          "md5": "0d3e97a2f43a2a5f757be2dbfffe38a9",
+          "sha256": "86b2a8931e0f39ecfb739901f8987c654961da03baf3cfa5d5b4f45a96897b2d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.44-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "0d3e97a2f43a2a5f757be2dbfffe38a9",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30093,
+        "upload_time": "2026-02-01T01:45:54",
+        "upload_time_iso_8601": "2026-02-01T01:45:54.932247Z",
+        "url": "https://files.pythonhosted.org/packages/5e/6d/6a19587b26ffa273eb27ba7dd2482013afe3b47c8d9f1f39295216975f9f/openinference_instrumentation-0.1.44-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "41d9c0d3040c0b5dc2b97ad20c35fb3fc1e3f2006bb4b08741ff325efcf3a96a",
+          "md5": "d93cfb1ffc7ce7cfd5a78c25889bf9f0",
+          "sha256": "141953d2da33d54d428dfba2bfebb27ce0517dc43d52e1449a09db72ec7d318e"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.44.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d93cfb1ffc7ce7cfd5a78c25889bf9f0",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23959,
+        "upload_time": "2026-02-01T01:45:55",
+        "upload_time_iso_8601": "2026-02-01T01:45:55.880822Z",
+        "url": "https://files.pythonhosted.org/packages/41/d9/c0d3040c0b5dc2b97ad20c35fb3fc1e3f2006bb4b08741ff325efcf3a96a/openinference_instrumentation-0.1.44.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.45": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9a8f0929ce7c4fc44807963dfe898464ca9663589b0f4da960af4f23da340f13"
+        },
+        "digests": {
+          "blake2b_256": "41a3f652a6ae71f33800bce4dffb727e8e5b3b0061d4ac9b6b166f0fc3ca4ed7",
+          "md5": "af301cf0963caa1ac6faa31493a52a07",
+          "sha256": "ee4bf930b8133210d6a5eb5577ca097dd9926035676e8a3a5b2ebb7e4a1129da"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.45-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "af301cf0963caa1ac6faa31493a52a07",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30118,
+        "upload_time": "2026-02-24T05:59:40",
+        "upload_time_iso_8601": "2026-02-24T05:59:40.456264Z",
+        "url": "https://files.pythonhosted.org/packages/41/a3/f652a6ae71f33800bce4dffb727e8e5b3b0061d4ac9b6b166f0fc3ca4ed7/openinference_instrumentation-0.1.45-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "892526db627b2d1d13030fdfb23cfa4437d6bb7e9c7ee42a8ec22b50e64edb6d",
+          "md5": "fae8b207ce3f0222ff9cf023369fae98",
+          "sha256": "71d58cf4a9849351ed2dccfcd023277e80d2c9326d7cb67017c8ec2062df4c9b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.45.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fae8b207ce3f0222ff9cf023369fae98",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23989,
+        "upload_time": "2026-02-24T05:59:42",
+        "upload_time_iso_8601": "2026-02-24T05:59:42.222677Z",
+        "url": "https://files.pythonhosted.org/packages/89/25/26db627b2d1d13030fdfb23cfa4437d6bb7e9c7ee42a8ec22b50e64edb6d/openinference_instrumentation-0.1.45.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.46": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "3b4ce639bd5a9cff6350258166ae65c3e0b66855ba919d4cdba7ffc3ccc00333"
+        },
+        "digests": {
+          "blake2b_256": "25d1f6668492152a4180492044313e2dc427fbc237904f6bb1629abd030e3469",
+          "md5": "b90cb6fdf4d8c124cecb0233de7751b8",
+          "sha256": "f7b63ccd5f93ce82e4e40035c9faa6b021984cbe06ad791f4cf033551533bc48"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.46-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b90cb6fdf4d8c124cecb0233de7751b8",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30124,
+        "upload_time": "2026-03-04T10:13:47",
+        "upload_time_iso_8601": "2026-03-04T10:13:47.613938Z",
+        "url": "https://files.pythonhosted.org/packages/25/d1/f6668492152a4180492044313e2dc427fbc237904f6bb1629abd030e3469/openinference_instrumentation-0.1.46-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "648d9b76b43e8b2ee2ccf1fe15b21c924095f9c0e4839919bcd4951b1c99c2ab",
+          "md5": "fa0dc791ff85dda698621d0c981ca485",
+          "sha256": "0b520002a1c682c525dcab49005c209bfd71611e8e4e4933b49779d5e899e6db"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.46.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fa0dc791ff85dda698621d0c981ca485",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23937,
+        "upload_time": "2026-03-04T10:13:48",
+        "upload_time_iso_8601": "2026-03-04T10:13:48.883181Z",
+        "url": "https://files.pythonhosted.org/packages/64/8d/9b76b43e8b2ee2ccf1fe15b21c924095f9c0e4839919bcd4951b1c99c2ab/openinference_instrumentation-0.1.46.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.47": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "c135de5c811256bdb6cd427609c01a0dbf0f5c029888dcbf97e83bbac33ec374"
+        },
+        "digests": {
+          "blake2b_256": "1a8331420c5f503fec0f6b3cc66d9a93a10b656ce77bbe16421cdb4aad5b12fe",
+          "md5": "ebab85d9052f58410527ea3959456d03",
+          "sha256": "8496b29de79d0ceb7a7e5a523920da73351f192800fddd43aebc23c58d5586b9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.47-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "ebab85d9052f58410527ea3959456d03",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30112,
+        "upload_time": "2026-04-22T00:39:24",
+        "upload_time_iso_8601": "2026-04-22T00:39:24.561474Z",
+        "url": "https://files.pythonhosted.org/packages/1a/83/31420c5f503fec0f6b3cc66d9a93a10b656ce77bbe16421cdb4aad5b12fe/openinference_instrumentation-0.1.47-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "18d4390c47304f172161e7d1ccdf6e4d02bc3f5612741a6768d652eb264b2edc",
+          "md5": "fe3b895518f47cf56dc6cf4b110d285f",
+          "sha256": "4f68930d974c04bdf765b31262fd8ec35c3b6b1b24dbbadbbdec2c685024b06b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.47.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fe3b895518f47cf56dc6cf4b110d285f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23931,
+        "upload_time": "2026-04-22T00:39:25",
+        "upload_time_iso_8601": "2026-04-22T00:39:25.472081Z",
+        "url": "https://files.pythonhosted.org/packages/18/d4/390c47304f172161e7d1ccdf6e4d02bc3f5612741a6768d652eb264b2edc/openinference_instrumentation-0.1.47.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.48": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "2f19fa4c40ebaeb44c8a6d8f83585d59e0c262cdcd300cdef3b65dcca170e03e"
+        },
+        "digests": {
+          "blake2b_256": "7a9fe6fd710e214e85181077e21ee593c92f274ff3cddf5b32866c903c156003",
+          "md5": "5f482c514d1a6685010c371b56c69c49",
+          "sha256": "aea9ca69abf11fb5a19195a16be81e2d2ca1f3a90b73b8f67df3006665f5d2b2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.48-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5f482c514d1a6685010c371b56c69c49",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30121,
+        "upload_time": "2026-04-29T00:34:05",
+        "upload_time_iso_8601": "2026-04-29T00:34:05.318379Z",
+        "url": "https://files.pythonhosted.org/packages/7a/9f/e6fd710e214e85181077e21ee593c92f274ff3cddf5b32866c903c156003/openinference_instrumentation-0.1.48-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "f96b2f5bf4bb23f96f62d774af3edd2437de99fa70639eb755e4692d922a67f3",
+          "md5": "62cd713486a1ccdc73900b7c103433f9",
+          "sha256": "7682bf713a653f02e4d7c3cd3087482fa543f69d1f610418fae6f346327d25b0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.48.tar.gz",
+        "has_sig": false,
+        "md5_digest": "62cd713486a1ccdc73900b7c103433f9",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 23936,
+        "upload_time": "2026-04-29T00:34:06",
+        "upload_time_iso_8601": "2026-04-29T00:34:06.372462Z",
+        "url": "https://files.pythonhosted.org/packages/f9/6b/2f5bf4bb23f96f62d774af3edd2437de99fa70639eb755e4692d922a67f3/openinference_instrumentation-0.1.48.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.49": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "0254d572047826cae11fc406524ac8489fe44a1365ae6c03a102d6c7df42b423"
+        },
+        "digests": {
+          "blake2b_256": "8b1c0dd34394519f2ac9227311604a9681392fdb1f4565995d6a90cd396bbc9b",
+          "md5": "28baa0ce192480c8365f1455b4171c10",
+          "sha256": "7960afc1904d9d40b9e7643a902c9d3bd3ba0d1bbc9c57d8f99d29947a23cebb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.49-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "28baa0ce192480c8365f1455b4171c10",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 30924,
+        "upload_time": "2026-05-07T16:58:56",
+        "upload_time_iso_8601": "2026-05-07T16:58:56.255026Z",
+        "url": "https://files.pythonhosted.org/packages/8b/1c/0dd34394519f2ac9227311604a9681392fdb1f4565995d6a90cd396bbc9b/openinference_instrumentation-0.1.49-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a7cafe39c30aaee9872c4277118735c1275e68c13abffe9b8ede31195ca868f0",
+          "md5": "52456194c88b8795cf56dec68c4fa576",
+          "sha256": "cdc6334b1595f7b94cbcbf8f1834fadc888364d357281243caadfcd1d6aa9fac"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.49.tar.gz",
+        "has_sig": false,
+        "md5_digest": "52456194c88b8795cf56dec68c4fa576",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 24718,
+        "upload_time": "2026-05-07T16:58:57",
+        "upload_time_iso_8601": "2026-05-07T16:58:57.438520Z",
+        "url": "https://files.pythonhosted.org/packages/a7/ca/fe39c30aaee9872c4277118735c1275e68c13abffe9b8ede31195ca868f0/openinference_instrumentation-0.1.49.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.5": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "b17d620734289a72ee4aa4388c9fd6a75ed460fb631bb67e489e766b3b51dac1"
+        },
+        "digests": {
+          "blake2b_256": "8dc47b920fa013cbe335ec603f1332e3b1411d2a5b63780c1a84d485c8b828a5",
+          "md5": "cb0dbe5866edaca9505e0d1e4d23b149",
+          "sha256": "7cb14de85fa24733a2bfe567700ff009dcea00eb92d3ec9ee6f69d4c02c992f5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.5-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "cb0dbe5866edaca9505e0d1e4d23b149",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 8124,
+        "upload_time": "2024-05-06T23:08:29",
+        "upload_time_iso_8601": "2024-05-06T23:08:29.814972Z",
+        "url": "https://files.pythonhosted.org/packages/8d/c4/7b920fa013cbe335ec603f1332e3b1411d2a5b63780c1a84d485c8b828a5/openinference_instrumentation-0.1.5-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "15b88b87094424ffbc3ef36dda8a88f884c4e234c6f5a7ebb5a93ff77cc64cfc",
+          "md5": "ed5b35a44c1662e0995252e0762c770b",
+          "sha256": "c6f47fe6c94386022e706548d3d5b2b1b29396a61acd3ad3358357c6b381e46c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ed5b35a44c1662e0995252e0762c770b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7197,
+        "upload_time": "2024-05-06T23:08:31",
+        "upload_time_iso_8601": "2024-05-06T23:08:31.370643Z",
+        "url": "https://files.pythonhosted.org/packages/15/b8/8b87094424ffbc3ef36dda8a88f884c4e234c6f5a7ebb5a93ff77cc64cfc/openinference_instrumentation-0.1.5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.50": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "86ab9d5adb7ee87cf508a9c01ef248cadb8cb1bfa64e92e15fb2dc4a5b4c0df2"
+        },
+        "digests": {
+          "blake2b_256": "020f1eba26ef9599a69e08c60df0d9826a7530fa019ad4da66a9d6d9f1841ff1",
+          "md5": "afcfeb7070a360ee578ea42a9e176420",
+          "sha256": "e757e308df590f393d02b1cfcbd934d728cf876fca2f4432b2e7052ae9b64622"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.50-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "afcfeb7070a360ee578ea42a9e176420",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 31002,
+        "upload_time": "2026-05-11T22:04:17",
+        "upload_time_iso_8601": "2026-05-11T22:04:17.120857Z",
+        "url": "https://files.pythonhosted.org/packages/02/0f/1eba26ef9599a69e08c60df0d9826a7530fa019ad4da66a9d6d9f1841ff1/openinference_instrumentation-0.1.50-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cdbc9126db2e991304d05e777c3cd107580cc1e721f2db91586dda09db7600f2",
+          "md5": "3ddaf5b415e75b70d68f8a26a56daa49",
+          "sha256": "3ce2e19bc832cbfc5e141a1a78d6f5f9547b98ddfaecf8128edd2b5e6ed5c6e6"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.50.tar.gz",
+        "has_sig": false,
+        "md5_digest": "3ddaf5b415e75b70d68f8a26a56daa49",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 24788,
+        "upload_time": "2026-05-11T22:04:18",
+        "upload_time_iso_8601": "2026-05-11T22:04:18.140099Z",
+        "url": "https://files.pythonhosted.org/packages/cd/bc/9126db2e991304d05e777c3cd107580cc1e721f2db91586dda09db7600f2/openinference_instrumentation-0.1.50.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.51": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "23db06ed0f7e8758fb509c0fed54ba785a991d692c12d54385f285d98a59ea17"
+        },
+        "digests": {
+          "blake2b_256": "f65b8224abeb096e15151c6e996f29d5604335736bb4bfce07fb13970b4e92c5",
+          "md5": "005b71fc26913e151c4f3a7c71cc4606",
+          "sha256": "a35b45f4912c2668fb6986394229fa5d785b9f7ded038793dc0ceed88f699a5b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.51-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "005b71fc26913e151c4f3a7c71cc4606",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 40504,
+        "upload_time": "2026-05-14T19:29:14",
+        "upload_time_iso_8601": "2026-05-14T19:29:14.539437Z",
+        "url": "https://files.pythonhosted.org/packages/f6/5b/8224abeb096e15151c6e996f29d5604335736bb4bfce07fb13970b4e92c5/openinference_instrumentation-0.1.51-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "f828bfeda54631d620e5a9d93904c45b55a8cee5491c449db6c1366f3b7cf23e",
+          "md5": "eb750370fe2068ce7da572607610c09a",
+          "sha256": "7923619c9e1c3f3a8ae924f909e86bdeda27186222352a7a8a7a6cecea1771a6"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.51.tar.gz",
+        "has_sig": false,
+        "md5_digest": "eb750370fe2068ce7da572607610c09a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 33294,
+        "upload_time": "2026-05-14T19:29:16",
+        "upload_time_iso_8601": "2026-05-14T19:29:16.873145Z",
+        "url": "https://files.pythonhosted.org/packages/f8/28/bfeda54631d620e5a9d93904c45b55a8cee5491c449db6c1366f3b7cf23e/openinference_instrumentation-0.1.51.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.52": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "61a151a9814ba0391aeaea543db7563c33b92911a6a39ca1afc097c04a06bde0"
+        },
+        "digests": {
+          "blake2b_256": "67f2c730507f42a538e76a12fc315b1e65e08c9d0344f6eb448189a086724120",
+          "md5": "a9b8791d20ee7803fd2c0b75738e8fcd",
+          "sha256": "98f668a5ceaf057eeee82272e855160131849766b5ffe3266cb1c229d9dfe561"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.52-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a9b8791d20ee7803fd2c0b75738e8fcd",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.9",
+        "size": 40508,
+        "upload_time": "2026-05-22T21:10:44",
+        "upload_time_iso_8601": "2026-05-22T21:10:44.152146Z",
+        "url": "https://files.pythonhosted.org/packages/67/f2/c730507f42a538e76a12fc315b1e65e08c9d0344f6eb448189a086724120/openinference_instrumentation-0.1.52-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "be0d10f658e2a7738a55c7de9717d07cfbb40537f2fc620c94718bd9e1b21c4a",
+          "md5": "cb77420752a7860c6cacc2fbd0418b56",
+          "sha256": "0fce0f390f706ca37f385ee64f19df8b290bf9e43e9a701c97377d2ad2745807"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.52.tar.gz",
+        "has_sig": false,
+        "md5_digest": "cb77420752a7860c6cacc2fbd0418b56",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.9",
+        "size": 33307,
+        "upload_time": "2026-05-22T21:10:45",
+        "upload_time_iso_8601": "2026-05-22T21:10:45.943557Z",
+        "url": "https://files.pythonhosted.org/packages/be/0d/10f658e2a7738a55c7de9717d07cfbb40537f2fc620c94718bd9e1b21c4a/openinference_instrumentation-0.1.52.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.53": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e0b89e2461b3348145abd4577b01ecd3d054f802d7d6ec37ba0e4d9762cc63af"
+        },
+        "digests": {
+          "blake2b_256": "13bb01262d9945c476e15aa21bb9ca05b18604e525d73d9761cadb677f485198",
+          "md5": "07315b39f2ee710f2619ce1d7d8f0c55",
+          "sha256": "f43695080eded47b1e03ff1b19cb5c23ea4409459cfe16c5b5748d5656832eb1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.53-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "07315b39f2ee710f2619ce1d7d8f0c55",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 40958,
+        "upload_time": "2026-06-02T16:37:20",
+        "upload_time_iso_8601": "2026-06-02T16:37:20.690679Z",
+        "url": "https://files.pythonhosted.org/packages/13/bb/01262d9945c476e15aa21bb9ca05b18604e525d73d9761cadb677f485198/openinference_instrumentation-0.1.53-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "f9b6c0e7e047ae4962f2755a3bc9141fdd6272c75c74e47dfc6aa71978a9b78f",
+          "md5": "ed52868c8cf4206fe8339a75d167600e",
+          "sha256": "3c0c145cf6e13cfa630b29d0e3ca806f3821470ffca7922f1590e3970fadd4da"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.53.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ed52868c8cf4206fe8339a75d167600e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 33712,
+        "upload_time": "2026-06-02T16:37:21",
+        "upload_time_iso_8601": "2026-06-02T16:37:21.771624Z",
+        "url": "https://files.pythonhosted.org/packages/f9/b6/c0e7e047ae4962f2755a3bc9141fdd6272c75c74e47dfc6aa71978a9b78f/openinference_instrumentation-0.1.53.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.54": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4075ca9d43a54685849ff44dd7dfb27dcc30534aafccd1bd2b3aace417b509f5"
+        },
+        "digests": {
+          "blake2b_256": "38e3c7aa7bb4845e0cfdf477ff87f9a3ec0cd2aa55a34a9f31be84d724cabbb7",
+          "md5": "3ee69cb5895d1db7c8b27a9aff84b78f",
+          "sha256": "8bc991865c90c804ac9983ef93aa6081a7a2397dd113d3d38b5465cca17892bb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.54-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3ee69cb5895d1db7c8b27a9aff84b78f",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 41197,
+        "upload_time": "2026-06-30T19:23:14",
+        "upload_time_iso_8601": "2026-06-30T19:23:14.315445Z",
+        "url": "https://files.pythonhosted.org/packages/38/e3/c7aa7bb4845e0cfdf477ff87f9a3ec0cd2aa55a34a9f31be84d724cabbb7/openinference_instrumentation-0.1.54-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c1cc62c1175ee7edc2cbdf95b5b73e0b0f305e759d407bf1bc353ff30a763365",
+          "md5": "8a6f3c9fccdfd60a12898051b779002e",
+          "sha256": "9af9817bb38816ed32856fb4cd813c1a5d9f530ab589c3473b37e06cf406ab28"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.54.tar.gz",
+        "has_sig": false,
+        "md5_digest": "8a6f3c9fccdfd60a12898051b779002e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 33938,
+        "upload_time": "2026-06-30T19:23:15",
+        "upload_time_iso_8601": "2026-06-30T19:23:15.648240Z",
+        "url": "https://files.pythonhosted.org/packages/c1/cc/62c1175ee7edc2cbdf95b5b73e0b0f305e759d407bf1bc353ff30a763365/openinference_instrumentation-0.1.54.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.55": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "d8619f1a606f586f2a037b827d4f87ec9dbcd2376e24eb333ab8ca988a001645"
+        },
+        "digests": {
+          "blake2b_256": "a47df77d889be264c4a9016108a4677b689c762d746dd071d4091e9f1e6cacbf",
+          "md5": "63fb403ab9485050f82c4e7e44f8e06a",
+          "sha256": "d267dde8d7b736fdede75125d262ecaaf403c0a228768bf906a9d9811b13f5d8"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.55-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "63fb403ab9485050f82c4e7e44f8e06a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 41407,
+        "upload_time": "2026-07-30T16:38:27",
+        "upload_time_iso_8601": "2026-07-30T16:38:27.203101Z",
+        "url": "https://files.pythonhosted.org/packages/a4/7d/f77d889be264c4a9016108a4677b689c762d746dd071d4091e9f1e6cacbf/openinference_instrumentation-0.1.55-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a069f2947ba5d73dd49dfeefd5838da741dedbb7b528af0bfe4552c36c52fa4b",
+          "md5": "5496824f206f27ac00f62a1b8a15819c",
+          "sha256": "0549c9eef85d1b4a258e7dbceef669bede2cacc76158443d7df8fd4eb98d3272"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.55.tar.gz",
+        "has_sig": false,
+        "md5_digest": "5496824f206f27ac00f62a1b8a15819c",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 34261,
+        "upload_time": "2026-07-30T16:38:28",
+        "upload_time_iso_8601": "2026-07-30T16:38:28.852113Z",
+        "url": "https://files.pythonhosted.org/packages/a0/69/f2947ba5d73dd49dfeefd5838da741dedbb7b528af0bfe4552c36c52fa4b/openinference_instrumentation-0.1.55.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.56": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9dcf752651bbd825d16e686d8c0d6d8dba4a2b8498936735dfb0bb2f7d915570"
+        },
+        "digests": {
+          "blake2b_256": "bd0925fc4ec6f7b05948bb8bf35810805f494ecea67d3c8c3e0befe3c477aa54",
+          "md5": "4d3cee5f15451ad1d59e8626c2911eed",
+          "sha256": "ae7ae74bd93c0f733cf2649056c94246e1a2d0432ddf9b675dd4e58718094b62"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.56-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4d3cee5f15451ad1d59e8626c2911eed",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 46892,
+        "upload_time": "2026-07-31T06:23:41",
+        "upload_time_iso_8601": "2026-07-31T06:23:41.955097Z",
+        "url": "https://files.pythonhosted.org/packages/bd/09/25fc4ec6f7b05948bb8bf35810805f494ecea67d3c8c3e0befe3c477aa54/openinference_instrumentation-0.1.56-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9254ad2d006229e65501eb8895d65b89a27a1330833eda41bc6e407b991aa385",
+          "md5": "33d4e23ec32b4f05fd985f2dd3d59cc8",
+          "sha256": "c43bea7f1f4460fe13c3c88aff092500cc3397aaffea37188d72246489dcbc9f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.56.tar.gz",
+        "has_sig": false,
+        "md5_digest": "33d4e23ec32b4f05fd985f2dd3d59cc8",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 39137,
+        "upload_time": "2026-07-31T06:23:43",
+        "upload_time_iso_8601": "2026-07-31T06:23:43.229810Z",
+        "url": "https://files.pythonhosted.org/packages/92/54/ad2d006229e65501eb8895d65b89a27a1330833eda41bc6e407b991aa385/openinference_instrumentation-0.1.56.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.57": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e5230ea7b47bb887cf417ea1b52e0f521f468c3ca801ec508dbfca18e43091f6"
+        },
+        "digests": {
+          "blake2b_256": "b85005db6ba8da9fcf1872597f52b66b3894a1e5b78c177a50239e30de008317",
+          "md5": "1493038174d29a807d7913ac6fadd6c1",
+          "sha256": "e06f436e93156f5e0cfedf3f34bde1a386f8e00dbff528155a506ce74c72af92"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.57-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1493038174d29a807d7913ac6fadd6c1",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 48872,
+        "upload_time": "2026-08-07T14:29:21",
+        "upload_time_iso_8601": "2026-08-07T14:29:21.632771Z",
+        "url": "https://files.pythonhosted.org/packages/b8/50/05db6ba8da9fcf1872597f52b66b3894a1e5b78c177a50239e30de008317/openinference_instrumentation-0.1.57-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "d6d108bbd17cb66c1d7749802a30a551c132fa0ecdb1169bd13cf47fb8427132",
+          "md5": "612608af7e6ab707097e7eb583594256",
+          "sha256": "2bd00a1f95ebb8a47d11615c1039128101e4abc0e9722cc4331849afdeb248fc"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.57.tar.gz",
+        "has_sig": false,
+        "md5_digest": "612608af7e6ab707097e7eb583594256",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 41183,
+        "upload_time": "2026-08-07T14:29:23",
+        "upload_time_iso_8601": "2026-08-07T14:29:23.006468Z",
+        "url": "https://files.pythonhosted.org/packages/d6/d1/08bbd17cb66c1d7749802a30a551c132fa0ecdb1169bd13cf47fb8427132/openinference_instrumentation-0.1.57.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.58": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "71537d664023f7468adf72d931bc4fb2ecf701bd8e4ca43070597683f985439a"
+        },
+        "digests": {
+          "blake2b_256": "8d81d5927eb02af9e13f521c85c5d9db6f344fe7dfb8564d54f1baf92bccc2e8",
+          "md5": "72bd7533670ae5effca9f2309c21960b",
+          "sha256": "cb51a4eeae6892fc060b9e9b7117533e6b860341a24a7d26846583c621b526f5"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.58-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "72bd7533670ae5effca9f2309c21960b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 48872,
+        "upload_time": "2026-08-25T05:32:47",
+        "upload_time_iso_8601": "2026-08-25T05:32:47.020239Z",
+        "url": "https://files.pythonhosted.org/packages/8d/81/d5927eb02af9e13f521c85c5d9db6f344fe7dfb8564d54f1baf92bccc2e8/openinference_instrumentation-0.1.58-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "7ad1560d9cef6a78d6a7c55793e73319056acc491dd349aa2d70479115f15d06",
+          "md5": "fc72e79cd389110f49c648ef7ccb059b",
+          "sha256": "c50e5463d74991200f584a8250848f7f181ac878c936be16dd4c5d4be9e7aba1"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.58.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fc72e79cd389110f49c648ef7ccb059b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 41178,
+        "upload_time": "2026-08-25T05:32:48",
+        "upload_time_iso_8601": "2026-08-25T05:32:48.409125Z",
+        "url": "https://files.pythonhosted.org/packages/7a/d1/560d9cef6a78d6a7c55793e73319056acc491dd349aa2d70479115f15d06/openinference_instrumentation-0.1.58.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.59": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "9a7d9139cbe112552d54134eeffe2f11fa7c5399c60644fad11ff5faf0ada183"
+        },
+        "digests": {
+          "blake2b_256": "cd4ae78714992424dd5b8d217eebb8411bc2d710e0fd08c14f38d30206a44801",
+          "md5": "a0d85cf0da30407a60de6416e01a3eb4",
+          "sha256": "96eb1b9a29bc934e06db69fb2d10c9ccd676c3d5c328110db6c1a861e7c084bc"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.59-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a0d85cf0da30407a60de6416e01a3eb4",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 48953,
+        "upload_time": "2026-08-25T16:51:39",
+        "upload_time_iso_8601": "2026-08-25T16:51:39.769452Z",
+        "url": "https://files.pythonhosted.org/packages/cd/4a/e78714992424dd5b8d217eebb8411bc2d710e0fd08c14f38d30206a44801/openinference_instrumentation-0.1.59-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e81d26b7ddff8fd4337fa81f1f205bee4df6da420a2cec27405a3fcb26fafb0e",
+          "md5": "de2dae849dbebf940d2cc541ad46ecad",
+          "sha256": "d9947cf0c984e61eb7628edc3163a23c2a84fa74d985ea527075a54a2ad55b3a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.59.tar.gz",
+        "has_sig": false,
+        "md5_digest": "de2dae849dbebf940d2cc541ad46ecad",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 41281,
+        "upload_time": "2026-08-25T16:51:41",
+        "upload_time_iso_8601": "2026-08-25T16:51:41.098313Z",
+        "url": "https://files.pythonhosted.org/packages/e8/1d/26b7ddff8fd4337fa81f1f205bee4df6da420a2cec27405a3fcb26fafb0e/openinference_instrumentation-0.1.59.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.6": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "3eb66b8a2aae112b3ef835b867f41b01f80d17b903e8aadd5959f10b63914ed1"
+        },
+        "digests": {
+          "blake2b_256": "4df3ac32412b0bd45fc54781954c1d1014e161c4b27beb106a2f14a3442cefb7",
+          "md5": "4990fac7d6c6cd61ecab784dd7eb2e46",
+          "sha256": "2e3210a000bdf0b3319c83a466bf7ac1e97e1d93a5da6113781347d2d30b7922"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.6-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4990fac7d6c6cd61ecab784dd7eb2e46",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 8291,
+        "upload_time": "2024-05-14T00:14:41",
+        "upload_time_iso_8601": "2024-05-14T00:14:41.419606Z",
+        "url": "https://files.pythonhosted.org/packages/4d/f3/ac32412b0bd45fc54781954c1d1014e161c4b27beb106a2f14a3442cefb7/openinference_instrumentation-0.1.6-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "0083cadc57437849348e5db0c7667ed65178b2fd0d635da3b77d30b2aaecafba",
+          "md5": "9c6de8a49de750275c5f870c7cf37fb6",
+          "sha256": "15be40b849f7f4499b50c9e0dfed2eaebd0959c33e11c42e3c005065a3cf8ead"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.6.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9c6de8a49de750275c5f870c7cf37fb6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7334,
+        "upload_time": "2024-05-14T00:14:42",
+        "upload_time_iso_8601": "2024-05-14T00:14:42.355078Z",
+        "url": "https://files.pythonhosted.org/packages/00/83/cadc57437849348e5db0c7667ed65178b2fd0d635da3b77d30b2aaecafba/openinference_instrumentation-0.1.6.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.60": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "475ac59a297de773a13811321f1a2a6019a761a9f86cffe41b88b78b514f377c"
+        },
+        "digests": {
+          "blake2b_256": "c6fba7143091246482cec5564ef0652f8fb1e8233d925ebc6d27949fc816b0f7",
+          "md5": "a6c40c19e162a8bf15d274b827aafa09",
+          "sha256": "13261ed7d076ad4174d767687eab52b4a6cd05e24ed551c678179c44424aa43b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.60-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "a6c40c19e162a8bf15d274b827aafa09",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 49410,
+        "upload_time": "2026-09-01T16:17:30",
+        "upload_time_iso_8601": "2026-09-01T16:17:30.099342Z",
+        "url": "https://files.pythonhosted.org/packages/c6/fb/a7143091246482cec5564ef0652f8fb1e8233d925ebc6d27949fc816b0f7/openinference_instrumentation-0.1.60-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "6e6acf006d58f99e591383fc305096fcaa11f948fc0b66d7983704c2c3c5c549",
+          "md5": "e894e21b0d520a446bea587011f1de9f",
+          "sha256": "a36a05c5223e36ce22ec62a3bb18d7a797d2f9e1de2576cbfbf64ab39e31ee25"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.60.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e894e21b0d520a446bea587011f1de9f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 41767,
+        "upload_time": "2026-09-01T16:17:31",
+        "upload_time_iso_8601": "2026-09-01T16:17:31.341502Z",
+        "url": "https://files.pythonhosted.org/packages/6e/6a/cf006d58f99e591383fc305096fcaa11f948fc0b66d7983704c2c3c5c549/openinference_instrumentation-0.1.60.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.61": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "dc418f404e3b97b7def95376b5381b4f8c851331564c72d905dbb1cbd554d5f8"
+        },
+        "digests": {
+          "blake2b_256": "d635f1e9968eaf99f3097a57e55734a7494d4124663a1da2547acc5fa26d3dd2",
+          "md5": "aa26b52b5183e258e9c2cf176b18f0b1",
+          "sha256": "e5b52563e2fffbe95da6979369b085aeaa22ec429e8b0350d991c373b148a3cb"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.61-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "aa26b52b5183e258e9c2cf176b18f0b1",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 50962,
+        "upload_time": "2026-09-04T20:16:10",
+        "upload_time_iso_8601": "2026-09-04T20:16:10.690614Z",
+        "url": "https://files.pythonhosted.org/packages/d6/35/f1e9968eaf99f3097a57e55734a7494d4124663a1da2547acc5fa26d3dd2/openinference_instrumentation-0.1.61-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "eb15a0e849bca3994fe503ce695dfc2da844ef51ca400813f1d171cd39538286",
+          "md5": "df144f4c4ec3f1a29048a5efb5315e1e",
+          "sha256": "eb5aaad5b377cad7f3454b87b1a00444a8ae3be03e00ded350499bd99f98fbf4"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.61.tar.gz",
+        "has_sig": false,
+        "md5_digest": "df144f4c4ec3f1a29048a5efb5315e1e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 43268,
+        "upload_time": "2026-09-04T20:16:12",
+        "upload_time_iso_8601": "2026-09-04T20:16:12.351008Z",
+        "url": "https://files.pythonhosted.org/packages/eb/15/a0e849bca3994fe503ce695dfc2da844ef51ca400813f1d171cd39538286/openinference_instrumentation-0.1.61.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.62": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "6c0c00101e0fe5e4fe554db8f83ff76874ecc204e3faa09e156598e042c701c2"
+        },
+        "digests": {
+          "blake2b_256": "9c39d0c6144b53a037376f35391edd89e00228182425bf40721587b1304b5b46",
+          "md5": "60feed3d5bff1b4911dc1a03353007d5",
+          "sha256": "aaf9d6a213e6a089924b8505c7bddb3dd790df1a85224e4c497cdeea6fce762d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.62-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "60feed3d5bff1b4911dc1a03353007d5",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 51239,
+        "upload_time": "2026-09-09T07:32:18",
+        "upload_time_iso_8601": "2026-09-09T07:32:18.549150Z",
+        "url": "https://files.pythonhosted.org/packages/9c/39/d0c6144b53a037376f35391edd89e00228182425bf40721587b1304b5b46/openinference_instrumentation-0.1.62-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "30d18a50a7b7f40170e06121964dc5ec4122ddac6cbe7c3f11aff572dc74a711",
+          "md5": "da673cea1191fd5ada5b4782c6d360b6",
+          "sha256": "37e3313c5927087c7cea3679cf2301846064ad3c5b4cdd74c13c51fc23c14210"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.62.tar.gz",
+        "has_sig": false,
+        "md5_digest": "da673cea1191fd5ada5b4782c6d360b6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 43525,
+        "upload_time": "2026-09-09T07:32:19",
+        "upload_time_iso_8601": "2026-09-09T07:32:19.976107Z",
+        "url": "https://files.pythonhosted.org/packages/30/d1/8a50a7b7f40170e06121964dc5ec4122ddac6cbe7c3f11aff572dc74a711/openinference_instrumentation-0.1.62.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.63": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "983de2b1fe3d1b93af217513ca707d596a8f6226a88ddd2a73c07e4c388e71a7"
+        },
+        "digests": {
+          "blake2b_256": "e0d9b6c1ea9235b5c1b8652331cc812026854599adfc035441b949abe3c734a5",
+          "md5": "ec439828132c8c2d4db3ce0dbad320cd",
+          "sha256": "45fe2b228652be47eda61a970a87901dff87700d764edcff317421b031615799"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.63-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "ec439828132c8c2d4db3ce0dbad320cd",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 51463,
+        "upload_time": "2026-09-10T05:43:25",
+        "upload_time_iso_8601": "2026-09-10T05:43:25.762621Z",
+        "url": "https://files.pythonhosted.org/packages/e0/d9/b6c1ea9235b5c1b8652331cc812026854599adfc035441b949abe3c734a5/openinference_instrumentation-0.1.63-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ab412b15aeb99c3211cb224957e9c91d3b83384e9809486b6c5e673c29d56bde",
+          "md5": "10b0606cb756b8f8685d9950755101d6",
+          "sha256": "74d038a62288c994be24a1983b49769382f0042a6cbc071967e6bd384fc522d0"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.63.tar.gz",
+        "has_sig": false,
+        "md5_digest": "10b0606cb756b8f8685d9950755101d6",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 43736,
+        "upload_time": "2026-09-10T05:43:27",
+        "upload_time_iso_8601": "2026-09-10T05:43:27.077311Z",
+        "url": "https://files.pythonhosted.org/packages/ab/41/2b15aeb99c3211cb224957e9c91d3b83384e9809486b6c5e673c29d56bde/openinference_instrumentation-0.1.63.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.64": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "dd8ad76be4e82e81bc081712cbc50e56e428c4a1b8712ca18aff294967d97c8f"
+        },
+        "digests": {
+          "blake2b_256": "d473c6d857e55cabef6e44d3464dafb59d8c9aeee1df165dd491b91b1f29711c",
+          "md5": "56046d0ace5c8e47001e20865e4ce778",
+          "sha256": "2403a2751662f36cd1573f0e54849daabba4bd15866f58a1aecac46a5470554f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.64-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "56046d0ace5c8e47001e20865e4ce778",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 51482,
+        "upload_time": "2026-09-15T04:52:19",
+        "upload_time_iso_8601": "2026-09-15T04:52:19.045363Z",
+        "url": "https://files.pythonhosted.org/packages/d4/73/c6d857e55cabef6e44d3464dafb59d8c9aeee1df165dd491b91b1f29711c/openinference_instrumentation-0.1.64-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "0e8f4262c5e4cc9c55951e215bd2d8af23f3ab7c8eb5b46835c89322728122ed",
+          "md5": "7ef3a0496bb780ee96f1b52a4674cd30",
+          "sha256": "014ac7f878ef2e5f70df794bf65ea5bc40a281c3c04b64760123b7d3165db287"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.64.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7ef3a0496bb780ee96f1b52a4674cd30",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 43756,
+        "upload_time": "2026-09-15T04:52:20",
+        "upload_time_iso_8601": "2026-09-15T04:52:20.485730Z",
+        "url": "https://files.pythonhosted.org/packages/0e/8f/4262c5e4cc9c55951e215bd2d8af23f3ab7c8eb5b46835c89322728122ed/openinference_instrumentation-0.1.64.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.65": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "67f62114f15f32a76119a73dd950c718d9294ac70dacf0858062f453888275a4"
+        },
+        "digests": {
+          "blake2b_256": "7c2df1d99d17b9b9cb58cb3bc411bd03c517a605deaea93c8bc2fdc1fe223337",
+          "md5": "afdbcd90fced4524b16f0e12040a4f78",
+          "sha256": "cb620740efe899e84b23c49ddbd6c9c8522a83992c57a23f4f5380932c9cded9"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.65-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "afdbcd90fced4524b16f0e12040a4f78",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 51640,
+        "upload_time": "2026-09-15T16:34:41",
+        "upload_time_iso_8601": "2026-09-15T16:34:41.301925Z",
+        "url": "https://files.pythonhosted.org/packages/7c/2d/f1d99d17b9b9cb58cb3bc411bd03c517a605deaea93c8bc2fdc1fe223337/openinference_instrumentation-0.1.65-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c542b0898f2d1663b63d7b9ec565428bfc28593230703a19b16cf3071734fd0d",
+          "md5": "9723c60ca22b19b07fc16ca2cfb7964b",
+          "sha256": "23022c090780d3470a08f2450e5eee0e89b0fe3a8f2f65c9cd6baefaceff7786"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.65.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9723c60ca22b19b07fc16ca2cfb7964b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 43902,
+        "upload_time": "2026-09-15T16:34:42",
+        "upload_time_iso_8601": "2026-09-15T16:34:42.870707Z",
+        "url": "https://files.pythonhosted.org/packages/c5/42/b0898f2d1663b63d7b9ec565428bfc28593230703a19b16cf3071734fd0d/openinference_instrumentation-0.1.65.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.66": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "f72b189d2552c3a9ba81539a5977319c2af8e00a85b87b53b372ed667c00a88e"
+        },
+        "digests": {
+          "blake2b_256": "7e7d98aab8f8428c747cc9369f261713e5f21a93910acc22f65be5e30e4b42e9",
+          "md5": "635f486f7241262e02d33279b83696cc",
+          "sha256": "6d01a0f62aaf83c771c84bb919bf49f36ec6eee074552c61cc5c311899467326"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.66-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "635f486f7241262e02d33279b83696cc",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 51738,
+        "upload_time": "2026-09-24T03:52:44",
+        "upload_time_iso_8601": "2026-09-24T03:52:44.522577Z",
+        "url": "https://files.pythonhosted.org/packages/7e/7d/98aab8f8428c747cc9369f261713e5f21a93910acc22f65be5e30e4b42e9/openinference_instrumentation-0.1.66-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "31713c4d73b3fc3eee1870bc245bfcd85768a8eb8c996d456ea3f44889595bf7",
+          "md5": "b73dc07d29121cb044dd3f294491e54e",
+          "sha256": "e0b01776fd5b1699ce720f6241bd8bc77286c0a7aa7a19f8f13ddd6ffe725c07"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.66.tar.gz",
+        "has_sig": false,
+        "md5_digest": "b73dc07d29121cb044dd3f294491e54e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 44000,
+        "upload_time": "2026-09-24T03:52:46",
+        "upload_time_iso_8601": "2026-09-24T03:52:46.106636Z",
+        "url": "https://files.pythonhosted.org/packages/31/71/3c4d73b3fc3eee1870bc245bfcd85768a8eb8c996d456ea3f44889595bf7/openinference_instrumentation-0.1.66.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.67": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "86723f3f60861fc4be583e2aea043b40d5be777e497ad57e454f91b7ba286db2"
+        },
+        "digests": {
+          "blake2b_256": "0c8943cd91ea31a1b2c0b16de4538ffcb45030672aa5fbd9b403a3c5dfaa134b",
+          "md5": "88ae7f53f0fcf32a17d626251cdf22e4",
+          "sha256": "7793706bb0e91231ede2f5556dd263d9a411514237a662a34aedc09df2f50468"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.67-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "88ae7f53f0fcf32a17d626251cdf22e4",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 51953,
+        "upload_time": "2026-10-01T02:33:13",
+        "upload_time_iso_8601": "2026-10-01T02:33:13.776236Z",
+        "url": "https://files.pythonhosted.org/packages/0c/89/43cd91ea31a1b2c0b16de4538ffcb45030672aa5fbd9b403a3c5dfaa134b/openinference_instrumentation-0.1.67-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "a39fe13920b612006fac7fb949b0d8b18e0e269f850774dd85eb848a58eb4bb7",
+          "md5": "e8ef1fd1322999d15f285b984345524d",
+          "sha256": "cf348bd936bf9409a7e68bc158c929406126d48f4b77e5aa364b1affb1f3df5c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.67.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e8ef1fd1322999d15f285b984345524d",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 44175,
+        "upload_time": "2026-10-01T02:33:15",
+        "upload_time_iso_8601": "2026-10-01T02:33:15.143798Z",
+        "url": "https://files.pythonhosted.org/packages/a3/9f/e13920b612006fac7fb949b0d8b18e0e269f850774dd85eb848a58eb4bb7/openinference_instrumentation-0.1.67.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.68": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "e2a4628a4e2876e3fe82b79e8e063cf04f84f185a7ba35fd6b4a45b6eb84751f"
+        },
+        "digests": {
+          "blake2b_256": "7f8e6a77021a0874cdf37a0e58e51796e01d9cdfe86453ced5d0aa218f16f7dd",
+          "md5": "7429184ad1c08604ff7b360278796ec6",
+          "sha256": "adc76588c0b6ae120b85cc0c0e63f3db31c2ac58f7ac0346bc541e3dd6983ef2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.68-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "7429184ad1c08604ff7b360278796ec6",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 52114,
+        "upload_time": "2026-10-01T18:22:37",
+        "upload_time_iso_8601": "2026-10-01T18:22:37.134043Z",
+        "url": "https://files.pythonhosted.org/packages/7f/8e/6a77021a0874cdf37a0e58e51796e01d9cdfe86453ced5d0aa218f16f7dd/openinference_instrumentation-0.1.68-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b0f316177469d634282945caf5339c7eccaca2eb4d44bcd64e7f09312bf00ddd",
+          "md5": "fee51d79940445eaba947d2df612a45b",
+          "sha256": "41a0f76f23bef07e98566b24c6dba7ff400840f427a5a65c4b3dce91f71f1a54"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.68.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fee51d79940445eaba947d2df612a45b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 44337,
+        "upload_time": "2026-10-01T18:22:38",
+        "upload_time_iso_8601": "2026-10-01T18:22:38.596572Z",
+        "url": "https://files.pythonhosted.org/packages/b0/f3/16177469d634282945caf5339c7eccaca2eb4d44bcd64e7f09312bf00ddd/openinference_instrumentation-0.1.68.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.69": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "356984c8cb5e51750004b358da88f4bc1e336bacc1a02d68720f2073a1890bea"
+        },
+        "digests": {
+          "blake2b_256": "382280e142bc21345a8a28bcb22a23da52e49fe965f11bfb2c65549ff627e443",
+          "md5": "b8b10b7d07be737db5f808699bbedd03",
+          "sha256": "972870484330a1d6bb142b6ba6c12633345c897dd41680fd37faa998788306ef"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.69-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "b8b10b7d07be737db5f808699bbedd03",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 54247,
+        "upload_time": "2026-10-01T19:56:11",
+        "upload_time_iso_8601": "2026-10-01T19:56:11.590454Z",
+        "url": "https://files.pythonhosted.org/packages/38/22/80e142bc21345a8a28bcb22a23da52e49fe965f11bfb2c65549ff627e443/openinference_instrumentation-0.1.69-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "08f8639528a13bc233665b2a332d093ffca2fbfe8286018215b6cf2daa424d11",
+          "md5": "0c3f95f3c5332cc447cec4538b180610",
+          "sha256": "7574944aa6631154cfa7ef152caab8ee23e30c2fbc1f901de40cc8958623660d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.69.tar.gz",
+        "has_sig": false,
+        "md5_digest": "0c3f95f3c5332cc447cec4538b180610",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 46350,
+        "upload_time": "2026-10-01T19:56:13",
+        "upload_time_iso_8601": "2026-10-01T19:56:13.329409Z",
+        "url": "https://files.pythonhosted.org/packages/08/f8/639528a13bc233665b2a332d093ffca2fbfe8286018215b6cf2daa424d11/openinference_instrumentation-0.1.69.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.7": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "9fe5ec36c6d143843734ecc5d3472b8743c1112fb58193e4dc68d26cd066f5d9"
+        },
+        "digests": {
+          "blake2b_256": "0e2b20d124ea3d3601078a3276030c5d24728c377f41603c22edbc5aef561d44",
+          "md5": "72b4e8907182f9699ad1c14bfe740f9a",
+          "sha256": "bc4cb01b41e8dafe1dd518ded049dfe2e92f23b155a5fb0fa14e40a0586b7e1f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.7-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "72b4e8907182f9699ad1c14bfe740f9a",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 8444,
+        "upload_time": "2024-05-21T16:32:52",
+        "upload_time_iso_8601": "2024-05-21T16:32:52.646538Z",
+        "url": "https://files.pythonhosted.org/packages/0e/2b/20d124ea3d3601078a3276030c5d24728c377f41603c22edbc5aef561d44/openinference_instrumentation-0.1.7-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "eb2d267dd3d8c808a918366c9fbfb78a3c5eb3aaa87f7cc1807f48925bd5b007",
+          "md5": "eebddba53943a4a7d43ccd7d2c3de114",
+          "sha256": "0e3ecc6166f1748fa8a6ad7931f508a5b685a7ca75025dd7e831fa8995d0c3f6"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.7.tar.gz",
+        "has_sig": false,
+        "md5_digest": "eebddba53943a4a7d43ccd7d2c3de114",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7483,
+        "upload_time": "2024-05-21T16:32:53",
+        "upload_time_iso_8601": "2024-05-21T16:32:53.741428Z",
+        "url": "https://files.pythonhosted.org/packages/eb/2d/267dd3d8c808a918366c9fbfb78a3c5eb3aaa87f7cc1807f48925bd5b007/openinference_instrumentation-0.1.7.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.70": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "746f7fd3b00d8f10d4156b018596b13bbbfca5e7f4913b5beac354c4397d6415"
+        },
+        "digests": {
+          "blake2b_256": "7355ca49c75272a171926e6df463a527c909fd9f884682c223d98557abfc81a0",
+          "md5": "3ae1723220011fbe795c5c1f1cf21e06",
+          "sha256": "50faba441fd1a1be39159c700630a573ff6d5e3d934c2d7e4446e3e3113537c2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.70-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3ae1723220011fbe795c5c1f1cf21e06",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 54249,
+        "upload_time": "2026-10-01T22:23:54",
+        "upload_time_iso_8601": "2026-10-01T22:23:54.597745Z",
+        "url": "https://files.pythonhosted.org/packages/73/55/ca49c75272a171926e6df463a527c909fd9f884682c223d98557abfc81a0/openinference_instrumentation-0.1.70-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "5cd0250f80a1ee358d2872cbd30b59d1de62cca0eaf853e45e67e6d557fec94e",
+          "md5": "d0e5df57e2fe9175f498641647bcbfda",
+          "sha256": "7ae8f12910faad31633dafebb1ddd367b01306421a1a2ad68f67230c989db61f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.70.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d0e5df57e2fe9175f498641647bcbfda",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 46350,
+        "upload_time": "2026-10-01T22:23:56",
+        "upload_time_iso_8601": "2026-10-01T22:23:56.383814Z",
+        "url": "https://files.pythonhosted.org/packages/5c/d0/250f80a1ee358d2872cbd30b59d1de62cca0eaf853e45e67e6d557fec94e/openinference_instrumentation-0.1.70.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.71": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "ada4aa1b3944ec0443522e53ec048ec9ee76cda623a357395168a51d2aa3886f"
+        },
+        "digests": {
+          "blake2b_256": "7c8c330101bedf614dc937d8690462ed0ad4efd7f6c3248a76a5484ba6f885e3",
+          "md5": "0fa1d6992c97e14a4f84ac625835e785",
+          "sha256": "07833fcf5d493a2ed15da16a0af70d6127d39f18ffa68f4d6827107e49fc6753"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.71-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "0fa1d6992c97e14a4f84ac625835e785",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 54511,
+        "upload_time": "2026-10-07T20:26:39",
+        "upload_time_iso_8601": "2026-10-07T20:26:39.634917Z",
+        "url": "https://files.pythonhosted.org/packages/7c/8c/330101bedf614dc937d8690462ed0ad4efd7f6c3248a76a5484ba6f885e3/openinference_instrumentation-0.1.71-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "56ecef1ca7e409ee6bddb7278b9760e0941f65911748f5dc84d17c115f6648f1",
+          "md5": "1987063e74d539992055deb9ceb65eb8",
+          "sha256": "4d267b6ce8e067572a740d6a0dbf6b4d4c6e386c5a52a7e7f61e3a714a49849d"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.71.tar.gz",
+        "has_sig": false,
+        "md5_digest": "1987063e74d539992055deb9ceb65eb8",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 46600,
+        "upload_time": "2026-10-07T20:26:41",
+        "upload_time_iso_8601": "2026-10-07T20:26:41.084657Z",
+        "url": "https://files.pythonhosted.org/packages/56/ec/ef1ca7e409ee6bddb7278b9760e0941f65911748f5dc84d17c115f6648f1/openinference_instrumentation-0.1.71.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.72": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "30a9c3232a65397b3a5992fc7aeaf6d2282a5c3d676e938686f647553d7eac02"
+        },
+        "digests": {
+          "blake2b_256": "d2bed63a820efd759f04d6463380807e1dd04ce898d54cddec23e39ef5abd216",
+          "md5": "4abd3ddf72bd48a92a19843d6d1de66e",
+          "sha256": "1eaba9604e6a0de4829094f2b5f6796a3962c36c72752b1ac7c01fca27540a0f"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.72-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "4abd3ddf72bd48a92a19843d6d1de66e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 54454,
+        "upload_time": "2026-10-23T20:49:51",
+        "upload_time_iso_8601": "2026-10-23T20:49:51.429175Z",
+        "url": "https://files.pythonhosted.org/packages/d2/be/d63a820efd759f04d6463380807e1dd04ce898d54cddec23e39ef5abd216/openinference_instrumentation-0.1.72-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "555d281d31ef653257875209cdaef355157bf4ca5e99599df88c3e02ccdbd4a7",
+          "md5": "be3a0f3908c4f5b00d710ba071770fdf",
+          "sha256": "4470a316dcb279aff45c2368e16d76ec43b2f46985ee2a4dab183b448c1bc18b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.72.tar.gz",
+        "has_sig": false,
+        "md5_digest": "be3a0f3908c4f5b00d710ba071770fdf",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 46527,
+        "upload_time": "2026-10-23T20:49:53",
+        "upload_time_iso_8601": "2026-10-23T20:49:53.504934Z",
+        "url": "https://files.pythonhosted.org/packages/55/5d/281d31ef653257875209cdaef355157bf4ca5e99599df88c3e02ccdbd4a7/openinference_instrumentation-0.1.72.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.73": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "295683dac01f09a59a9ca70380a5145d067fcded52dfbbbb171d024cecf77569"
+        },
+        "digests": {
+          "blake2b_256": "b09192fedbb98752b506ca238f38752c6fe20ae0ff366d2a58d5943df0a5af42",
+          "md5": "42eff6a0e72dc8e0ff988ceceb6ccf85",
+          "sha256": "f86a352479ab3f4c307fbc85c174cdf353a7338b52adbb810e60981e6bbe2019"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.73-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "42eff6a0e72dc8e0ff988ceceb6ccf85",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.15,>=3.10",
+        "size": 54865,
+        "upload_time": "2026-10-29T22:03:29",
+        "upload_time_iso_8601": "2026-10-29T22:03:29.584970Z",
+        "url": "https://files.pythonhosted.org/packages/b0/91/92fedbb98752b506ca238f38752c6fe20ae0ff366d2a58d5943df0a5af42/openinference_instrumentation-0.1.73-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "c22cf3b2a119319c38c3a862b70145d36c10471a7640c86789e51c18f16852b7",
+          "md5": "e8e51c980bdcdab0927fa5bb6fc0f649",
+          "sha256": "f116a796e6ed2e7dfddea6d87e8db7d885d1b6ca42911b689c30040d449e42bc"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.73.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e8e51c980bdcdab0927fa5bb6fc0f649",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.15,>=3.10",
+        "size": 47267,
+        "upload_time": "2026-10-29T22:03:31",
+        "upload_time_iso_8601": "2026-10-29T22:03:31.241512Z",
+        "url": "https://files.pythonhosted.org/packages/c2/2c/f3b2a119319c38c3a862b70145d36c10471a7640c86789e51c18f16852b7/openinference_instrumentation-0.1.73.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.74": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b69bb6652c1c91b827d78bc75167323a5352d4442cac0d9b13a2246e00cc8f98"
+        },
+        "digests": {
+          "blake2b_256": "cf0e7cffbdd5258b9ff204dc1c3137bc54510420349abd71695afcc22aa5058c",
+          "md5": "44072eb5386afa1cb68d3293c807d859",
+          "sha256": "5d14a91c9bde3acc77188d1a5c0578cd31b7ac72eb1166ab1dca7aae19996416"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.74-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "44072eb5386afa1cb68d3293c807d859",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 54868,
+        "upload_time": "2026-10-29T22:13:19",
+        "upload_time_iso_8601": "2026-10-29T22:13:19.033438Z",
+        "url": "https://files.pythonhosted.org/packages/cf/0e/7cffbdd5258b9ff204dc1c3137bc54510420349abd71695afcc22aa5058c/openinference_instrumentation-0.1.74-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "019fc693890c3fbe9414445d5f4cba4d36f138506c49955925a570afd2a48266",
+          "md5": "f2a7af61ab083d7c22e437b6ee6aaa5a",
+          "sha256": "7c7d37b27d862d275f7d607c66e73d2b38d16618e98192c709926804920743f7"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.74.tar.gz",
+        "has_sig": false,
+        "md5_digest": "f2a7af61ab083d7c22e437b6ee6aaa5a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47278,
+        "upload_time": "2026-10-29T22:13:20",
+        "upload_time_iso_8601": "2026-10-29T22:13:20.405624Z",
+        "url": "https://files.pythonhosted.org/packages/01/9f/c693890c3fbe9414445d5f4cba4d36f138506c49955925a570afd2a48266/openinference_instrumentation-0.1.74.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.75": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "4df504e119bd96c26a385814f8e2565ef88b077fa8d7b24e1bad2bc87ae7b8e6"
+        },
+        "digests": {
+          "blake2b_256": "16b4fec2f589101696a4bef7014c95dc1dc23818b82135410d4959ebeea0afb1",
+          "md5": "5dc8566c547d91e3ed4c05cf6c3d210e",
+          "sha256": "1c0e32802772d9137b35a80101769b066b8f5f620487c5f3c589470a463cfe5e"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.75-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5dc8566c547d91e3ed4c05cf6c3d210e",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55003,
+        "upload_time": "2026-10-31T04:07:22",
+        "upload_time_iso_8601": "2026-10-31T04:07:22.412029Z",
+        "url": "https://files.pythonhosted.org/packages/16/b4/fec2f589101696a4bef7014c95dc1dc23818b82135410d4959ebeea0afb1/openinference_instrumentation-0.1.75-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cee06e3b7158b37772957b2eee4ba6814bb731e85b1b0422b48029378912641b",
+          "md5": "0def214af9708afd707caa4f8f1faa55",
+          "sha256": "a857e46ee739936529ce2ef3be0dd12417eb174825877f00cf4415c54bfbe92a"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.75.tar.gz",
+        "has_sig": false,
+        "md5_digest": "0def214af9708afd707caa4f8f1faa55",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47484,
+        "upload_time": "2026-10-31T04:07:23",
+        "upload_time_iso_8601": "2026-10-31T04:07:23.687456Z",
+        "url": "https://files.pythonhosted.org/packages/ce/e0/6e3b7158b37772957b2eee4ba6814bb731e85b1b0422b48029378912641b/openinference_instrumentation-0.1.75.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.76": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "ccc9a1eee43ebfd5913417e06c8ffa3aea51b1abed9bc4777f4a0a94d5d626e8"
+        },
+        "digests": {
+          "blake2b_256": "502d02545eac409d21bec86d993990642fbd38fd6008b7c63e7cfa0fbbf11d3e",
+          "md5": "9c72805e12cf58d5a66c71172272f2a6",
+          "sha256": "3932e28e776187de89f83fc39f1082b6bfc5765312a3e454d5df50671af71115"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.76-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "9c72805e12cf58d5a66c71172272f2a6",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55052,
+        "upload_time": "2026-11-11T07:33:16",
+        "upload_time_iso_8601": "2026-11-11T07:33:16.204392Z",
+        "url": "https://files.pythonhosted.org/packages/50/2d/02545eac409d21bec86d993990642fbd38fd6008b7c63e7cfa0fbbf11d3e/openinference_instrumentation-0.1.76-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "328fa34460b5b85be7ee523aa92e808867e1f87b81867e98ca1fccb4be8837e8",
+          "md5": "e631ab80704983a5e4fbb42632a2f1df",
+          "sha256": "23ca5a17b5f2a06ba1f8ea690c0e355be09f62a2704ba4f0385628bcd2e72afd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.76.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e631ab80704983a5e4fbb42632a2f1df",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47523,
+        "upload_time": "2026-11-11T07:33:17",
+        "upload_time_iso_8601": "2026-11-11T07:33:17.617854Z",
+        "url": "https://files.pythonhosted.org/packages/32/8f/a34460b5b85be7ee523aa92e808867e1f87b81867e98ca1fccb4be8837e8/openinference_instrumentation-0.1.76.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.77": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "b6712d62fef451a304ccca2b3efbb9f03c20ebb92c10f0e5b1ffb28d326eb618"
+        },
+        "digests": {
+          "blake2b_256": "8b4e938db3f6e7b5b6db8be3ca8ebef95c292ace3be53c1a8b312e97d4403038",
+          "md5": "5a2ccebc5b275e80bb88af23c27c819b",
+          "sha256": "08b8f5e3dee767079538cd3e7c44f70b8f14f8e953e9031b273376da8bde2763"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.77-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "5a2ccebc5b275e80bb88af23c27c819b",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55053,
+        "upload_time": "2026-11-12T06:06:53",
+        "upload_time_iso_8601": "2026-11-12T06:06:53.304450Z",
+        "url": "https://files.pythonhosted.org/packages/8b/4e/938db3f6e7b5b6db8be3ca8ebef95c292ace3be53c1a8b312e97d4403038/openinference_instrumentation-0.1.77-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "85edef266725f961098440ecaa91ad753320b9c808381d4eea068edfdb17fcbe",
+          "md5": "8318f727d82db002ff2b68a561b2db99",
+          "sha256": "d2cef8d4d1d2c82be6cd0068a8f286b1d31cdf37381b8052e68494224338e93b"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.77.tar.gz",
+        "has_sig": false,
+        "md5_digest": "8318f727d82db002ff2b68a561b2db99",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47527,
+        "upload_time": "2026-11-12T06:06:54",
+        "upload_time_iso_8601": "2026-11-12T06:06:54.645219Z",
+        "url": "https://files.pythonhosted.org/packages/85/ed/ef266725f961098440ecaa91ad753320b9c808381d4eea068edfdb17fcbe/openinference_instrumentation-0.1.77.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.79": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "27a761809279de667e3bc017891126c97fc1c04690c164df8e76835b798cfb54"
+        },
+        "digests": {
+          "blake2b_256": "e4938d83821fd709102a712e9fc5cfb0a3db87a07000068d51b84ed0b20a8a11",
+          "md5": "43c702f14b5d34e288d445bc7a8d98c3",
+          "sha256": "0fe2c624c53c35e842b19fc872c5fab4fe2f5aceef7ae263fc92135bcca251e2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.79-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "43c702f14b5d34e288d445bc7a8d98c3",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55126,
+        "upload_time": "2026-11-16T23:48:01",
+        "upload_time_iso_8601": "2026-11-16T23:48:01.696957Z",
+        "url": "https://files.pythonhosted.org/packages/e4/93/8d83821fd709102a712e9fc5cfb0a3db87a07000068d51b84ed0b20a8a11/openinference_instrumentation-0.1.79-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "09489d2175b8e04ea32e4b2555ef63817cdbec70510763310804b010b6983806",
+          "md5": "7d31a8f32eaeced9a5e887ea5769011f",
+          "sha256": "a49dfe614d39b3146fbdb8256869aaab75e8dea6aeccef6ed9df18febe859665"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.79.tar.gz",
+        "has_sig": false,
+        "md5_digest": "7d31a8f32eaeced9a5e887ea5769011f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47598,
+        "upload_time": "2026-11-16T23:48:03",
+        "upload_time_iso_8601": "2026-11-16T23:48:03.123377Z",
+        "url": "https://files.pythonhosted.org/packages/09/48/9d2175b8e04ea32e4b2555ef63817cdbec70510763310804b010b6983806/openinference_instrumentation-0.1.79.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.8": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "4b67be6d423c4873472e9139b043e08e7a7d24dc5caf303611f63f004108fc0e"
+        },
+        "digests": {
+          "blake2b_256": "4af3f7a9bf9020e6bf38f0ba08a0ad0de17b382af8900e82d3f22d555a068ff8",
+          "md5": "ff3012ba80e5054484b8ab6a6fa45ae0",
+          "sha256": "2efbdcfdc75109a2aa6340115b96fb10dba53a27451cf4734ebb10442fca3f05"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.8-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "ff3012ba80e5054484b8ab6a6fa45ae0",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 8778,
+        "upload_time": "2024-07-09T21:45:05",
+        "upload_time_iso_8601": "2024-07-09T21:45:05.441538Z",
+        "url": "https://files.pythonhosted.org/packages/4a/f3/f7a9bf9020e6bf38f0ba08a0ad0de17b382af8900e82d3f22d555a068ff8/openinference_instrumentation-0.1.8-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e5c4438f44532bd39e4bbfe151c552624477b6cc7acf23b1380d7f3cbdfdef9a",
+          "md5": "744facd33eee96aca632bcfac0c5202b",
+          "sha256": "863b0120570374b42a7be692a16769c487df2a1e324abdf48814821fd9045b67"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.8.tar.gz",
+        "has_sig": false,
+        "md5_digest": "744facd33eee96aca632bcfac0c5202b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 7559,
+        "upload_time": "2024-07-09T21:45:07",
+        "upload_time_iso_8601": "2024-07-09T21:45:07.066591Z",
+        "url": "https://files.pythonhosted.org/packages/e5/c4/438f44532bd39e4bbfe151c552624477b6cc7acf23b1380d7f3cbdfdef9a/openinference_instrumentation-0.1.8.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.80": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "92c039f7e82a1b0e8027043760cbdfc252cdc7187c11c90ccf4d966d0e7213a8"
+        },
+        "digests": {
+          "blake2b_256": "43665e0297099c27cc8b003d49d756c7b587f324445816f92f8ab4abd0ab2e85",
+          "md5": "f6b5755660f0bae6ca0bdc2fe2997773",
+          "sha256": "1ce8565fbd78303520a3680c2de60e52622870c3cc47f1281bb14522a1ef00dd"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.80-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "f6b5755660f0bae6ca0bdc2fe2997773",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55127,
+        "upload_time": "2026-11-19T08:28:26",
+        "upload_time_iso_8601": "2026-11-19T08:28:26.750636Z",
+        "url": "https://files.pythonhosted.org/packages/43/66/5e0297099c27cc8b003d49d756c7b587f324445816f92f8ab4abd0ab2e85/openinference_instrumentation-0.1.80-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "82d2790ccbbfcfdf3be2aa0a1465ced32ac39710894a2128f7424aa6ba040808",
+          "md5": "301dfc29b85af6f04be76e0fe89ccb72",
+          "sha256": "352b5de1ff5acd4d8c8c0ca4ef50a97d71c6650782cc8f4d0fbdf8723581ccaf"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.80.tar.gz",
+        "has_sig": false,
+        "md5_digest": "301dfc29b85af6f04be76e0fe89ccb72",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47599,
+        "upload_time": "2026-11-19T08:28:28",
+        "upload_time_iso_8601": "2026-11-19T08:28:28.202508Z",
+        "url": "https://files.pythonhosted.org/packages/82/d2/790ccbbfcfdf3be2aa0a1465ced32ac39710894a2128f7424aa6ba040808/openinference_instrumentation-0.1.80.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.81": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "a7126069c56927ed64f78989868b27da5b1984271e87431567a4751aaeb69fe3"
+        },
+        "digests": {
+          "blake2b_256": "5d9165d568d31516815e257ed0168d25d1b3bb70702f2aaed79b452d0b478869",
+          "md5": "1af7e73fb346727fc62da57d9f9c907c",
+          "sha256": "04a8f15eb4dafdb8ab418bd163017fca9da6a12de382dd6a2117d0003561f5db"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.81-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "1af7e73fb346727fc62da57d9f9c907c",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55243,
+        "upload_time": "2026-11-19T22:45:49",
+        "upload_time_iso_8601": "2026-11-19T22:45:49.159442Z",
+        "url": "https://files.pythonhosted.org/packages/5d/91/65d568d31516815e257ed0168d25d1b3bb70702f2aaed79b452d0b478869/openinference_instrumentation-0.1.81-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "b637f3524e4b2355238a8d6411475e0c34fca66a445bf09c9347216120ee86b2",
+          "md5": "a0060cb52c7efd455252295e0ba8307f",
+          "sha256": "b7c1565d63bd408d169675b3456f4cdb8494f042af7e26747bfcd3ec5800c43c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.81.tar.gz",
+        "has_sig": false,
+        "md5_digest": "a0060cb52c7efd455252295e0ba8307f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47720,
+        "upload_time": "2026-11-19T22:45:50",
+        "upload_time_iso_8601": "2026-11-19T22:45:50.471612Z",
+        "url": "https://files.pythonhosted.org/packages/b6/37/f3524e4b2355238a8d6411475e0c34fca66a445bf09c9347216120ee86b2/openinference_instrumentation-0.1.81.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.82": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "8d6f6172c6960a89812ecf692b13735d04c69f3df82c2f427beccdce594d2831"
+        },
+        "digests": {
+          "blake2b_256": "88c1c7b98f40df7e0a58d8669c2eb33d2f883fd6b625a20b19999343571c8108",
+          "md5": "c59380fc2b6a162705199264c4ab2812",
+          "sha256": "464fd49acec9e761120ffa388cdc17470769f24774a88a201c03cc275750074c"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.82-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "c59380fc2b6a162705199264c4ab2812",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55236,
+        "upload_time": "2026-11-20T18:40:17",
+        "upload_time_iso_8601": "2026-11-20T18:40:17.300065Z",
+        "url": "https://files.pythonhosted.org/packages/88/c1/c7b98f40df7e0a58d8669c2eb33d2f883fd6b625a20b19999343571c8108/openinference_instrumentation-0.1.82-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "e764001c91864ceb1f49126a8178765d2fd292c245fa8ff25c5a1e2d3f2ba226",
+          "md5": "ccbb586fe1ca0d7781d80ae10993f500",
+          "sha256": "24f9f41054ebbce81edf6b5cb339c84c5901b36187e712ce3ce27e681b9c0e13"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.82.tar.gz",
+        "has_sig": false,
+        "md5_digest": "ccbb586fe1ca0d7781d80ae10993f500",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47716,
+        "upload_time": "2026-11-20T18:40:18",
+        "upload_time_iso_8601": "2026-11-20T18:40:18.503374Z",
+        "url": "https://files.pythonhosted.org/packages/e7/64/001c91864ceb1f49126a8178765d2fd292c245fa8ff25c5a1e2d3f2ba226/openinference_instrumentation-0.1.82.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.83": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "417f1e3f38e3a160c288b9edff241af4dff41aa4d6f8e1b76daac652164a0073"
+        },
+        "digests": {
+          "blake2b_256": "8c8f13c7a8077b213284dc5c6d4561ef40940446df387ee375fc0c79104246a7",
+          "md5": "3af22da6b8e3321f4a35001468b1c745",
+          "sha256": "d596516d8067bccf63f38a46647487b78c600f64aab95ad7c9259c79cd724733"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.83-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "3af22da6b8e3321f4a35001468b1c745",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 55387,
+        "upload_time": "2026-11-21T20:14:04",
+        "upload_time_iso_8601": "2026-11-21T20:14:04.511363Z",
+        "url": "https://files.pythonhosted.org/packages/8c/8f/13c7a8077b213284dc5c6d4561ef40940446df387ee375fc0c79104246a7/openinference_instrumentation-0.1.83-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "bf6740aebd484a5600049fce370ecf6995b6d24c9659ff6f5b89783e1b66d8ae",
+          "md5": "c4524692c7f93475ee112b5abb4f10b1",
+          "sha256": "b7d63f0ae1aafd49cf03a69231a42d267d80d01d0cabbffcf6906990115d0367"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.83.tar.gz",
+        "has_sig": false,
+        "md5_digest": "c4524692c7f93475ee112b5abb4f10b1",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 47863,
+        "upload_time": "2026-11-21T20:14:05",
+        "upload_time_iso_8601": "2026-11-21T20:14:05.790335Z",
+        "url": "https://files.pythonhosted.org/packages/bf/67/40aebd484a5600049fce370ecf6995b6d24c9659ff6f5b89783e1b66d8ae/openinference_instrumentation-0.1.83.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.84": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "ec5e274f324ea17b3d833f6f8685226a37dc7bee875dd93cae6db9fa579db323"
+        },
+        "digests": {
+          "blake2b_256": "30e701c05ae25bd566a4b743e2902d2a54c590a51c5f3fe1d4d29bcdd7a063b1",
+          "md5": "78d09cccc77399ee341df5ee17cfa302",
+          "sha256": "9f721eb6caf3473769fb223f3702042c3212e389c2cb51c54161a37026f264fe"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.84-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "78d09cccc77399ee341df5ee17cfa302",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.16,>=3.10",
+        "size": 58333,
+        "upload_time": "2026-12-03T04:51:50",
+        "upload_time_iso_8601": "2026-12-03T04:51:50.190547Z",
+        "url": "https://files.pythonhosted.org/packages/30/e7/01c05ae25bd566a4b743e2902d2a54c590a51c5f3fe1d4d29bcdd7a063b1/openinference_instrumentation-0.1.84-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "ba246f9e08124e81825a93b58f5953439834e97640cd650aa65c2a7255dd1651",
+          "md5": "38a16ee0a00048fa63601d852f936132",
+          "sha256": "427f82a5b59702d684786dca0f24e4fd7baf6d273b4f18d7991dfa921bc77890"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.84.tar.gz",
+        "has_sig": false,
+        "md5_digest": "38a16ee0a00048fa63601d852f936132",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.16,>=3.10",
+        "size": 50596,
+        "upload_time": "2026-12-03T04:51:51",
+        "upload_time_iso_8601": "2026-12-03T04:51:51.360225Z",
+        "url": "https://files.pythonhosted.org/packages/ba/24/6f9e08124e81825a93b58f5953439834e97640cd650aa65c2a7255dd1651/openinference_instrumentation-0.1.84.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.9": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "3fd260600e095f1a5dfc25cb394fd00208973bd9385f540cac8d40b87688c76c"
+        },
+        "digests": {
+          "blake2b_256": "50b1afc6bc2b90c5bc1b3b8c7b713c49f47cf2dda0566fe63c0c04db53c7e3c9",
+          "md5": "02cc8967798795d893ec3a61a1356db6",
+          "sha256": "b018d37d59cfef8d7f9403efc8b124e46308b33f1bbeecb6d5d3a3b7a07f85c2"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.9-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "02cc8967798795d893ec3a61a1356db6",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": "<3.13,>=3.8",
+        "size": 11593,
+        "upload_time": "2024-07-29T19:16:57",
+        "upload_time_iso_8601": "2024-07-29T19:16:57.350900Z",
+        "url": "https://files.pythonhosted.org/packages/50/b1/afc6bc2b90c5bc1b3b8c7b713c49f47cf2dda0566fe63c0c04db53c7e3c9/openinference_instrumentation-0.1.9-py3-none-any.whl",
+        "yanked": true,
+        "yanked_reason": "Rename of common instrumentation config classes"
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9c7ba1561290ea3ac5f30548eab3f2dc891b8462648124b9bb1fa7fd58502270",
+          "md5": "e259e25cf764ce72378e40717cb9476b",
+          "sha256": "5a79516baf1fd2c3d247092411f1132e021d93134704c830c8f9c87fa4c75147"
+        },
+        "downloads": -1,
+        "filename": "openinference_instrumentation-0.1.9.tar.gz",
+        "has_sig": false,
+        "md5_digest": "e259e25cf764ce72378e40717cb9476b",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": "<3.13,>=3.8",
+        "size": 9412,
+        "upload_time": "2024-07-29T19:16:58",
+        "upload_time_iso_8601": "2024-07-29T19:16:58.584001Z",
+        "url": "https://files.pythonhosted.org/packages/9c/7b/a1561290ea3ac5f30548eab3f2dc891b8462648124b9bb1fa7fd58502270/openinference_instrumentation-0.1.9.tar.gz",
+        "yanked": true,
+        "yanked_reason": "Rename of common instrumentation config classes"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "ec5e274f324ea17b3d833f6f8685226a37dc7bee875dd93cae6db9fa579db323"
+      },
+      "digests": {
+        "blake2b_256": "30e701c05ae25bd566a4b743e2902d2a54c590a51c5f3fe1d4d29bcdd7a063b1",
+        "md5": "78d09cccc77399ee341df5ee17cfa302",
+        "sha256": "9f721eb6caf3473769fb223f3702042c3212e389c2cb51c54161a37026f264fe"
+      },
+      "downloads": -1,
+      "filename": "openinference_instrumentation-0.1.84-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "78d09cccc77399ee341df5ee17cfa302",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": "<3.16,>=3.10",
+      "size": 58333,
+      "upload_time": "2026-12-03T04:51:50",
+      "upload_time_iso_8601": "2026-12-03T04:51:50.190547Z",
+      "url": "https://files.pythonhosted.org/packages/30/e7/01c05ae25bd566a4b743e2902d2a54c590a51c5f3fe1d4d29bcdd7a063b1/openinference_instrumentation-0.1.84-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "ba246f9e08124e81825a93b58f5953439834e97640cd650aa65c2a7255dd1651",
+        "md5": "38a16ee0a00048fa63601d852f936132",
+        "sha256": "427f82a5b59702d684786dca0f24e4fd7baf6d273b4f18d7991dfa921bc77890"
+      },
+      "downloads": -1,
+      "filename": "openinference_instrumentation-0.1.84.tar.gz",
+      "has_sig": false,
+      "md5_digest": "38a16ee0a00048fa63601d852f936132",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": "<3.16,>=3.10",
+      "size": 50596,
+      "upload_time": "2026-12-03T04:51:51",
+      "upload_time_iso_8601": "2026-12-03T04:51:51.360225Z",
+      "url": "https://files.pythonhosted.org/packages/ba/24/6f9e08124e81825a93b58f5953439834e97640cd650aa65c2a7255dd1651/openinference_instrumentation-0.1.84.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

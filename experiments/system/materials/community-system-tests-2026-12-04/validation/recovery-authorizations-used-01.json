@@ -1,0 +1,28 @@
+{
+  "saved_state_resume": {
+    "authorization": "<redacted>",
+    "executed": true,
+    "target": "omarchy-pressure-4g-2026-12-04",
+    "command": "VBoxManage startvm omarchy-pressure-4g-2026-12-04 --type headless",
+    "vbox_exit_code": 0,
+    "subsequent_guest_readiness": "Guest froze; no experimental workload started during the freeze.",
+    "evidence": "../evidence/cs-final-arch-to-omarchy-authorized-01.jsonl"
+  },
+  "one_reset": {
+    "authorization": "<redacted>",
+    "executed": true,
+    "command": "VBoxManage controlvm omarchy-pressure-4g-2026-12-04 reset",
+    "vbox_exit_code": 0,
+    "subsequent_outcome": "VBoxVMM.DLL write access violation; VM aborted. Preserved logs and configuration, then cold-started to complete this recovery.",
+    "evidence": "../evidence/cs-omarchy-authorized-reset-01.jsonl"
+  },
+  "cold_start": {
+    "executed": true,
+    "saved_state_consumed": false,
+    "evidence": "../evidence/cs-omarchy-cold-start-after-authorized-reset-01.json"
+  },
+  "complete_protection_copy": "../backups/pressure-omarchy-preserved-01/",
+  "restart_effects": "Runtime RAM and tmpfs were lost. Fourteen persistent output copies passed SHA-256 verification; pre-resume complete protected state also retained. Journald preserved the unclean journal under a new name and began a new active journal.",
+  "future_resume_or_reset_authorized": false,
+  "planned_end_state": "Save current experimental VM after workload completion; do not resume it again."
+}

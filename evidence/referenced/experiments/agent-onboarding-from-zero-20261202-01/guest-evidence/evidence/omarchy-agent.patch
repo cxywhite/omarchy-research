@@ -1,0 +1,21 @@
+--- original/omarchy-agent
++++ adapted/omarchy-agent
+@@ -56,6 +56,18 @@
+ # Agents launched from the keybinding or menu run unattended, so each one starts
+ # with its own spelling of "don't stop to ask". Pi and Ori have none to skip.
+ case "$agent" in
++cline)
++  command=(cline --plan)
++  if [[ -n ${prompt:-} ]]; then command+=(-- "$prompt"); else command+=(--tui); fi
++  ;;
++aider)
++  command=(aider)
++  [[ -n ${prompt:-} ]] && command+=("--message=$prompt")
++  ;;
++mini)
++  command=(mini)
++  [[ -n ${prompt:-} ]] && command+=("--task=$prompt" --exit-immediately)
++  ;;
+ opencode)
+   command=(opencode --auto)
+   [[ -n ${prompt:-} ]] && command+=(--prompt "$prompt")

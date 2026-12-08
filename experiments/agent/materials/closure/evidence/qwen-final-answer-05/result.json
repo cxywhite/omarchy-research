@@ -1,0 +1,424 @@
+{
+  "case": "qwen-final-answer-05",
+  "classification": "formal-qwen-overlay-with-isolated-final-answer-validation",
+  "formal_overlay_stdout": [
+    "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/qwen-final-answer-05/home/test-user/omarchy/agent-local/overlays/qwen-qwen2.5-0.5b-instruct-q4-k-m.json",
+    "omarchy-local",
+    "qwen2.5-0.5b-instruct-q4-k-m"
+  ],
+  "overlay_without_key": {
+    "baseUrl": "http://127.0.0.1:11442/v1",
+    "model": "qwen2.5-0.5b-instruct-q4-k-m",
+    "name": "Qwen2.5 0.5B Instruct Q4_K_M",
+    "keyFile": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/qwen-final-answer-05/home/test-user/omarchy/agent-local/key",
+    "contextWindow": 4096,
+    "maxTokens": 256
+  },
+  "qwen_version": "0.29.5",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string",
+        "description": "Copy the exact complete line returned by read_file. Include no quotation marks or explanation."
+      }
+    },
+    "required": [
+      "answer"
+    ],
+    "additionalProperties": false
+  },
+  "fixture": {
+    "path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/qwen-final-answer-05/work/input.txt",
+    "marker": "FORMAL_QWEN_FIXTURE_2026_12_08_R5",
+    "sha256": "e63ff8c9fa875cda6df2f58cf73720cc7ff5729e58cfd95692dc0511e59ee755"
+  },
+  "simple": {
+    "returncode": 0,
+    "elapsed_seconds": 6.19,
+    "events": [
+      {
+        "type": "system",
+        "subtype": "init",
+        "uuid": "56ae6558-d6bb-b398-8f5c-ae198dc3f40e",
+        "session_id": "56ae6558-d6bb-b398-8f5c-ae198dc3f40e",
+        "cwd": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/qwen-final-answer-05/work",
+        "tools": [
+          "read_file",
+          "structured_output"
+        ],
+        "mcp_servers": [],
+        "model": "qwen2.5-0.5b-instruct-q4-k-m",
+        "permission_mode": "yolo",
+        "slash_commands": [
+          "advisor",
+          "auth",
+          "bug",
+          "clear",
+          "compress",
+          "compress-fast",
+          "config",
+          "context",
+          "curator",
+          "diff",
+          "docs",
+          "doctor",
+          "effort",
+          "export",
+          "extensions",
+          "goal",
+          "hooks",
+          "import-config",
+          "init",
+          "insight",
+          "language",
+          "model",
+          "output-style",
+          "pr",
+          "stats",
+          "status",
+          "summary",
+          "tasks",
+          "update",
+          "workflows"
+        ],
+        "qwen_code_version": "0.29.5",
+        "agents": [
+          "general-purpose",
+          "Explore",
+          "statusline-setup",
+          "review-agent",
+          "claude-code",
+          "codex"
+        ]
+      },
+      {
+        "type": "stream_event",
+        "uuid": "569c395d-4c28-9225-e720-84aa96da5451",
+        "session_id": "56ae6558-d6bb-b398-8f5c-ae198dc3f40e",
+        "parent_tool_use_id": null,
+        "event": {
+          "type": "goal_state",
+          "goal_state": {
+            "v": 2,
+            "goal": null,
+            "activity": "idle"
+          }
+        }
+      },
+      {
+        "type": "assistant",
+        "uuid": "ae85e9d6-cadd-1929-fda7-70ff597e28f2",
+        "session_id": "56ae6558-d6bb-b398-8f5c-ae198dc3f40e",
+        "parent_tool_use_id": null,
+        "message": {
+          "id": "ae85e9d6-cadd-1929-fda7-70ff597e28f2",
+          "type": "message",
+          "role": "assistant",
+          "model": "qwen2.5-0.5b-instruct-q4-k-m",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "FPXeCKLXn3e4NHdJ2H60fZRzR9cpZsA1",
+              "name": "structured_output",
+              "input": {
+                "answer": "FORMAL_QWEN_OK"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "usage": {
+            "input_tokens": 1225,
+            "output_tokens": 25,
+            "cache_read_input_tokens": 3,
+            "total_tokens": 1250
+          }
+        }
+      },
+      {
+        "type": "user",
+        "uuid": "e7ddec97-232a-4baa-94b2-8ca35b45edad",
+        "session_id": "56ae6558-d6bb-b398-8f5c-ae198dc3f40e",
+        "parent_tool_use_id": null,
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "FPXeCKLXn3e4NHdJ2H60fZRzR9cpZsA1",
+              "is_error": false,
+              "content": "Structured output accepted."
+            }
+          ]
+        }
+      },
+      {
+        "type": "result",
+        "subtype": "success",
+        "uuid": "073334a1-7b69-f647-4484-bba0bd56ebbf",
+        "session_id": "56ae6558-d6bb-b398-8f5c-ae198dc3f40e",
+        "is_error": false,
+        "duration_ms": 1782,
+        "duration_api_ms": 1515,
+        "num_turns": 1,
+        "result": "{\"answer\": \"FORMAL_QWEN_OK\"}",
+        "usage": {
+          "input_tokens": 1225,
+          "output_tokens": 25,
+          "cache_read_input_tokens": 3,
+          "total_tokens": 1250
+        },
+        "permission_denials": [],
+        "structured_result": {
+          "answer": "FORMAL_QWEN_OK"
+        }
+      }
+    ],
+    "structured_answers": [
+      {
+        "answer": "FORMAL_QWEN_OK"
+      }
+    ],
+    "stderr": "Warning: running headless with --yolo / approval-mode=yolo and no sandbox. All tool calls (shell, write, edit) auto-execute at this process's privilege level. Configure tools.executionSandbox on Linux or a supported legacy sandbox via --sandbox / QWEN_SANDBOX, or set QWEN_CODE_SUPPRESS_YOLO_WARNING=1 to silence this notice.\n"
+  },
+  "tool": {
+    "returncode": 1,
+    "elapsed_seconds": 6.516,
+    "init_tools": [
+      "read_file",
+      "structured_output"
+    ],
+    "events": [
+      {
+        "type": "system",
+        "subtype": "init",
+        "uuid": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "session_id": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "cwd": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/qwen-final-answer-05/work",
+        "tools": [
+          "read_file",
+          "structured_output"
+        ],
+        "mcp_servers": [],
+        "model": "qwen2.5-0.5b-instruct-q4-k-m",
+        "permission_mode": "yolo",
+        "slash_commands": [
+          "advisor",
+          "auth",
+          "bug",
+          "clear",
+          "compress",
+          "compress-fast",
+          "config",
+          "context",
+          "curator",
+          "diff",
+          "docs",
+          "doctor",
+          "effort",
+          "export",
+          "extensions",
+          "goal",
+          "hooks",
+          "import-config",
+          "init",
+          "insight",
+          "language",
+          "model",
+          "output-style",
+          "pr",
+          "stats",
+          "status",
+          "summary",
+          "tasks",
+          "update",
+          "workflows"
+        ],
+        "qwen_code_version": "0.29.5",
+        "agents": [
+          "general-purpose",
+          "Explore",
+          "statusline-setup",
+          "review-agent",
+          "claude-code",
+          "codex"
+        ]
+      },
+      {
+        "type": "stream_event",
+        "uuid": "bd47997e-5ff5-6622-ed85-e3f609f0db12",
+        "session_id": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "parent_tool_use_id": null,
+        "event": {
+          "type": "goal_state",
+          "goal_state": {
+            "v": 2,
+            "goal": null,
+            "activity": "idle"
+          }
+        }
+      },
+      {
+        "type": "assistant",
+        "uuid": "21b0eb81-9c6f-0d63-76b4-f56b33930adf",
+        "session_id": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "parent_tool_use_id": null,
+        "message": {
+          "id": "21b0eb81-9c6f-0d63-76b4-f56b33930adf",
+          "type": "message",
+          "role": "assistant",
+          "model": "qwen2.5-0.5b-instruct-q4-k-m",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "17WpGg6Ryy3PptlrotFYlNo9VJPA0pDl",
+              "name": "read_file",
+              "input": {
+                "file_path": "/home/test-user/.local/state/omarchy/experiments/agent-closure-2026-12-08/qwen-final-answer-05/work/input.txt"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "usage": {
+            "input_tokens": 1277,
+            "output_tokens": 56,
+            "cache_read_input_tokens": 1209,
+            "total_tokens": 1333
+          }
+        }
+      },
+      {
+        "type": "user",
+        "uuid": "1796ce57-5d0e-7347-6a81-99d99cfdfca0",
+        "session_id": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "parent_tool_use_id": null,
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "17WpGg6Ryy3PptlrotFYlNo9VJPA0pDl",
+              "is_error": false,
+              "content": "FORMAL_QWEN_FIXTURE_2026_12_08_R5\n"
+            }
+          ]
+        }
+      },
+      {
+        "type": "assistant",
+        "uuid": "12e8ab6a-772c-bfb1-eda3-59d78227b369",
+        "session_id": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "parent_tool_use_id": null,
+        "message": {
+          "id": "12e8ab6a-772c-bfb1-eda3-59d78227b369",
+          "type": "message",
+          "role": "assistant",
+          "model": "qwen2.5-0.5b-instruct-q4-k-m",
+          "content": [
+            {
+              "type": "text",
+              "text": "FORMAL_QWEN_FIXTURE_2026_12_08_R5"
+            }
+          ],
+          "stop_reason": null,
+          "usage": {
+            "input_tokens": 1371,
+            "output_tokens": 21,
+            "cache_read_input_tokens": 1332,
+            "total_tokens": 1392
+          }
+        }
+      },
+      {
+        "type": "result",
+        "subtype": "error_during_execution",
+        "uuid": "84568625-98bc-86b8-8bb3-c884a0ed70e9",
+        "session_id": "826d3b48-635d-6f1a-6b18-35f9442faeb2",
+        "is_error": true,
+        "duration_ms": 2186,
+        "duration_api_ms": 1660,
+        "num_turns": 2,
+        "usage": {
+          "input_tokens": 2648,
+          "output_tokens": 77,
+          "cache_read_input_tokens": 2541,
+          "total_tokens": 2725
+        },
+        "permission_denials": [],
+        "error": {
+          "message": "Model produced plain text instead of calling the structured_output tool as required by --json-schema after 2 turn(s). Output preview (33 chars): \"FORMAL_QWEN_FIXTURE_2026_12_08_R5\"."
+        }
+      }
+    ],
+    "structured_answers": [],
+    "stderr": "Warning: running headless with --yolo / approval-mode=yolo and no sandbox. All tool calls (shell, write, edit) auto-execute at this process's privilege level. Configure tools.executionSandbox on Linux or a supported legacy sandbox via --sandbox / QWEN_SANDBOX, or set QWEN_CODE_SUPPRESS_YOLO_WARNING=1 to silence this notice.\n"
+  },
+  "request_metadata": [
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 5073,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "client_max_tokens": 32768,
+      "forwarded_max_tokens": 256,
+      "stream": true,
+      "message_count": 2,
+      "tool_names": [
+        "read_file",
+        "structured_output"
+      ],
+      "response_status": 200,
+      "response_bytes": 4862
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 5269,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "client_max_tokens": 32768,
+      "forwarded_max_tokens": 256,
+      "stream": true,
+      "message_count": 2,
+      "tool_names": [
+        "read_file",
+        "structured_output"
+      ],
+      "response_status": 200,
+      "response_bytes": 14283
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body_bytes": 5688,
+      "model": "qwen2.5-0.5b-instruct-q4-k-m",
+      "client_max_tokens": 32768,
+      "forwarded_max_tokens": 256,
+      "stream": true,
+      "message_count": 4,
+      "tool_names": [
+        "read_file",
+        "structured_output"
+      ],
+      "response_status": 200,
+      "response_bytes": 6333
+    }
+  ],
+  "checks": {
+    "source_hashes_match": true,
+    "formal_overlay_three_line_contract": true,
+    "formal_overlay_fields": true,
+    "qwen_version_0_29_5": true,
+    "schema_file_exact": true,
+    "simple_returncode_zero": true,
+    "simple_structured_answer_exact": true,
+    "tool_returncode_zero": false,
+    "only_read_file_tool_enabled": true,
+    "read_file_requested_for_fixture": true,
+    "tool_result_contains_fixture_marker": true,
+    "final_structured_answer_contains_fixture_marker": false,
+    "real_model_requests_succeeded": true,
+    "all_stream_json_lines_parse": true,
+    "formal_overlay_max_tokens_forwarded": true,
+    "all_checks_pass": false
+  }
+}

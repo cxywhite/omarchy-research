@@ -1,0 +1,983 @@
+{
+  "method": "Local immutable source comparison and isolated source-function fixtures; no upstream installers, kernel builds, system writes, VM actions or external model calls",
+  "core_comparisons": [
+    {
+      "component": "BORE",
+      "packaged_patch": "omarchy-packages/pkgbuilds/linux-omarchy/0110-bore-7.0.1.patch",
+      "upstream_patch": "bore/patches/testing/0001-linux7.3-rc2-bore-7.0.1.patch",
+      "core_file": "kernel/sched/bore.c",
+      "lines": 537,
+      "identical": true,
+      "sha256": "8c04c90217b3340a7125c6d46db71814cb5afb3e354ff002c4f85245d474d79b"
+    },
+    {
+      "component": "ADIOS",
+      "packaged_patch": "omarchy-packages/pkgbuilds/linux-omarchy/0150-adios-3.3.0r2.patch",
+      "upstream_patch": "adios/patches/stable/0001-linux7.3-rc1-ADIOS-3.3.0r3.patch",
+      "core_file": "block/adios.c",
+      "lines": 1986,
+      "identical": true,
+      "sha256": "25eb3ef2fd29bc34efc85d52948439e65a480a2ecc72c538e8b9d85e5deea6e8"
+    }
+  ],
+  "kernel_patch_checks": [
+    {
+      "patch": "0302-btrfs-zstd-decompress-direct-to-page.patch",
+      "baseline": "Linux v7.3.6",
+      "method": "Exact-context application in memory only; no kernel build or installation",
+      "all_hunks_match": true,
+      "hunks": [
+        {
+          "file": "fs/btrfs/zstd.c",
+          "matched_line": 589,
+          "old_lines": 10,
+          "new_lines": 48
+        },
+        {
+          "file": "fs/btrfs/zstd.c",
+          "matched_line": 638,
+          "old_lines": 7,
+          "new_lines": 6
+        },
+        {
+          "file": "fs/btrfs/zstd.c",
+          "matched_line": 661,
+          "old_lines": 15,
+          "new_lines": 26
+        },
+        {
+          "file": "fs/btrfs/zstd.c",
+          "matched_line": 691,
+          "old_lines": 14,
+          "new_lines": 9
+        }
+      ],
+      "files": [
+        {
+          "path": "fs/btrfs/zstd.c",
+          "added": 56,
+          "removed": 13,
+          "base_sha256": "a9ae792d12bfc1d180f38707ea8bbb62cb58e036e874353842d992e66edfc400",
+          "derived_sha256": "aaf2502a61b4e1d56e085d8a146f6cbe04530882b5e0a9ad63c68f3a54762425"
+        }
+      ]
+    },
+    {
+      "patch": "8204-mm-opportunistic-compaction.patch",
+      "baseline": "Linux v7.3.6",
+      "method": "Exact-context application in memory only; no kernel build or installation",
+      "all_hunks_match": true,
+      "hunks": [
+        {
+          "file": "include/linux/mmzone.h",
+          "matched_line": 1469,
+          "old_lines": 6,
+          "new_lines": 39
+        },
+        {
+          "file": "include/linux/mmzone.h",
+          "matched_line": 1566,
+          "old_lines": 6,
+          "new_lines": 13
+        },
+        {
+          "file": "include/linux/shrinker.h",
+          "matched_line": 37,
+          "old_lines": 6,
+          "new_lines": 26
+        },
+        {
+          "file": "mm/internal.h",
+          "matched_line": 1459,
+          "old_lines": 7,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 476,
+          "old_lines": 7,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 538,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 598,
+          "old_lines": 7,
+          "new_lines": 8
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 611,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 627,
+          "old_lines": 7,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 640,
+          "old_lines": 7,
+          "new_lines": 8
+        },
+        {
+          "file": "mm/shrinker.c",
+          "matched_line": 670,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 98,
+          "old_lines": 6,
+          "new_lines": 14
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 208,
+          "old_lines": 6,
+          "new_lines": 29
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 444,
+          "old_lines": 7,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 5136,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 5158,
+          "old_lines": 7,
+          "new_lines": 8
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 6226,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 6264,
+          "old_lines": 7,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7197,
+          "old_lines": 8,
+          "new_lines": 14
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7218,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7443,
+          "old_lines": 8,
+          "new_lines": 10
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7492,
+          "old_lines": 6,
+          "new_lines": 11
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7553,
+          "old_lines": 6,
+          "new_lines": 7
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7571,
+          "old_lines": 6,
+          "new_lines": 8
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7581,
+          "old_lines": 13,
+          "new_lines": 18
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7619,
+          "old_lines": 7,
+          "new_lines": 8
+        },
+        {
+          "file": "mm/vmscan.c",
+          "matched_line": 7658,
+          "old_lines": 6,
+          "new_lines": 28
+        }
+      ],
+      "files": [
+        {
+          "path": "include/linux/mmzone.h",
+          "added": 40,
+          "removed": 0,
+          "base_sha256": "6ee282eabbebef01043cfc02b9b5d654f65c03a75cade58a1c75b6892ed556dd",
+          "derived_sha256": "890b883bd4c42a7e9f24d9b5eaf2786af6f9f1cd4f112dae3bbf009f9c849915"
+        },
+        {
+          "path": "include/linux/shrinker.h",
+          "added": 20,
+          "removed": 0,
+          "base_sha256": "c6602b4cfe912798c5fda13c372e3c9005553a03406a86a5a733bde0247cc6f2",
+          "derived_sha256": "78ed46d03796733df0a7ab463b099cbe24094e6c5d669fd44388bcdbdf8a1647"
+        },
+        {
+          "path": "mm/internal.h",
+          "added": 1,
+          "removed": 1,
+          "base_sha256": "e3d3c3ff1e279452f018a191f80028d564d3f2795de1b01ca855c7d5a304bcca",
+          "derived_sha256": "3b478d9833799697fbea70b0d1b646a4d8321d1f387e1bd823e7f4a44cf3e5be"
+        },
+        {
+          "path": "mm/shrinker.c",
+          "added": 9,
+          "removed": 4,
+          "base_sha256": "523a645be3536e96798d6798ba630e8933762786e10a4cff68e9c6b5f2c6cf24",
+          "derived_sha256": "b47bbb41f0d69b4f605d33adf93b809b23b46e318dbd903c9454d007b27ccf5f"
+        },
+        {
+          "path": "mm/vmscan.c",
+          "added": 87,
+          "removed": 8,
+          "base_sha256": "d8e0048d7bffe60a6cc69a493f2d937208fc4dc0211f0fd11e18ada128747561",
+          "derived_sha256": "546e7cbed9afdb86bfdcc7bbf38c62e2fed18bc1f767f90435d52630fbec6902"
+        }
+      ]
+    },
+    {
+      "patch": "8230-mm-swap-in-lru-drain-for-synchronous-swap.patch",
+      "baseline": "Linux v7.3.6",
+      "method": "Exact-context application in memory only; no kernel build or installation",
+      "all_hunks_match": true,
+      "hunks": [
+        {
+          "file": "mm/memory.c",
+          "matched_line": 5075,
+          "old_lines": 6,
+          "new_lines": 16
+        }
+      ],
+      "files": [
+        {
+          "path": "mm/memory.c",
+          "added": 10,
+          "removed": 0,
+          "base_sha256": "77daf1ece7086d469ed6806f6503927c945054e2ca58484ceaabd43c56f219c7",
+          "derived_sha256": "e8ea669d8f5af8a4237546aa88f534dd6644e944c3039f4cee2320f44a6eaed6"
+        }
+      ]
+    }
+  ],
+  "omarchy_function_cases": [
+    {
+      "name": "ram-reserve-exact-boundary",
+      "source_function": "fits",
+      "inputs": [
+        {
+          "peak_ram_gib": 24,
+          "peak_gpu_gib": 16
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 16
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "ram-reserve-exceeded",
+      "source_function": "fits",
+      "inputs": [
+        {
+          "peak_ram_gib": 24.01,
+          "peak_gpu_gib": 16
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 16
+        }
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "gpu-capacity-exceeded",
+      "source_function": "fits",
+      "inputs": [
+        {
+          "peak_ram_gib": 20,
+          "peak_gpu_gib": 16.01
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 16
+        }
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "cpu-only-variant",
+      "source_function": "fits",
+      "inputs": [
+        {
+          "peak_ram_gib": 20,
+          "peak_gpu_gib": 0
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 0
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "configured-gpu-ceiling",
+      "source_function": "fits",
+      "inputs": [
+        {
+          "peak_ram_gib": 24,
+          "peak_gpu_gib": 24
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 16,
+          "max_memory_gib": 24
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "context-fallback-on-32-gib",
+      "source_function": "pick_variant",
+      "inputs": [
+        {
+          "variant": [
+            {
+              "ctx": 65536,
+              "peak_ram_gib": 40,
+              "peak_gpu_gib": 16
+            },
+            {
+              "ctx": 32768,
+              "peak_ram_gib": 20,
+              "peak_gpu_gib": 12
+            }
+          ]
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 16
+        }
+      ],
+      "expected": 32768,
+      "actual": 32768,
+      "passed": true
+    },
+    {
+      "name": "largest-context-on-64-gib",
+      "source_function": "pick_variant",
+      "inputs": [
+        {
+          "variant": [
+            {
+              "ctx": 65536,
+              "peak_ram_gib": 40,
+              "peak_gpu_gib": 16
+            },
+            {
+              "ctx": 32768,
+              "peak_ram_gib": 20,
+              "peak_gpu_gib": 12
+            }
+          ]
+        },
+        {
+          "ram_gib": 64
+        },
+        {
+          "memory_gib": 16
+        }
+      ],
+      "expected": 65536,
+      "actual": 65536,
+      "passed": true
+    },
+    {
+      "name": "explicit-context-too-large",
+      "source_function": "pick_variant",
+      "inputs": [
+        {
+          "variant": [
+            {
+              "ctx": 65536,
+              "peak_ram_gib": 40,
+              "peak_gpu_gib": 16
+            },
+            {
+              "ctx": 32768,
+              "peak_ram_gib": 20,
+              "peak_gpu_gib": 12
+            }
+          ]
+        },
+        {
+          "ram_gib": 32
+        },
+        {
+          "memory_gib": 16
+        },
+        65536
+      ],
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "name": "amd-unified-desktop-headroom",
+      "source_function": "gpu_memory_ceiling_gib",
+      "inputs": [
+        {
+          "vendor": "amd",
+          "unified": true,
+          "memory_gib": 32
+        },
+        64
+      ],
+      "expected": 56,
+      "actual": 56,
+      "passed": true
+    },
+    {
+      "name": "intel-unified-three-quarter-cap",
+      "source_function": "gpu_memory_ceiling_gib",
+      "inputs": [
+        {
+          "vendor": "intel",
+          "unified": true,
+          "memory_gib": 32
+        },
+        64
+      ],
+      "expected": 48,
+      "actual": 48.0,
+      "passed": true
+    },
+    {
+      "name": "discrete-vram-unchanged",
+      "source_function": "gpu_memory_ceiling_gib",
+      "inputs": [
+        {
+          "vendor": "nvidia",
+          "unified": false,
+          "memory_gib": 16
+        },
+        64
+      ],
+      "expected": 16,
+      "actual": 16,
+      "passed": true
+    },
+    {
+      "name": "start-does-not-double-count-reserve",
+      "source_function": "start_needs_gib",
+      "inputs": [
+        {
+          "peak_ram_gib": 42
+        }
+      ],
+      "expected": 42,
+      "actual": 42,
+      "passed": true
+    },
+    {
+      "name": "discrete-precedes-larger-integrated",
+      "source_function": "choose_gpu",
+      "inputs": [
+        {
+          "gpus": [
+            {
+              "family": "fixture-integrated",
+              "unified": true,
+              "memory_gib": 48
+            },
+            {
+              "family": "fixture-discrete",
+              "unified": false,
+              "memory_gib": 16
+            }
+          ]
+        }
+      ],
+      "expected": "fixture-discrete",
+      "actual": "fixture-discrete",
+      "passed": true
+    },
+    {
+      "name": "explicit-gpu-choice",
+      "source_function": "choose_gpu",
+      "inputs": [
+        {
+          "gpus": [
+            {
+              "family": "fixture-integrated",
+              "unified": true,
+              "memory_gib": 48
+            },
+            {
+              "family": "fixture-discrete",
+              "unified": false,
+              "memory_gib": 16
+            }
+          ]
+        },
+        "fixture-integrated"
+      ],
+      "expected": "fixture-integrated",
+      "actual": "fixture-integrated",
+      "passed": true
+    },
+    {
+      "name": "release-smallest-sufficient-model",
+      "source_function": "_pick_to_stop",
+      "inputs": [
+        {
+          "small": 8,
+          "medium": 12,
+          "large": 24
+        },
+        10
+      ],
+      "expected": [
+        "medium"
+      ],
+      "actual": [
+        "medium"
+      ],
+      "passed": true
+    },
+    {
+      "name": "release-largest-first-when-one-insufficient",
+      "source_function": "_pick_to_stop",
+      "inputs": [
+        {
+          "small": 8,
+          "medium": 12,
+          "large": 24
+        },
+        26
+      ],
+      "expected": [
+        "large",
+        "medium"
+      ],
+      "actual": [
+        "large",
+        "medium"
+      ],
+      "passed": true
+    },
+    {
+      "name": "release-none-when-total-insufficient",
+      "source_function": "_pick_to_stop",
+      "inputs": [
+        {
+          "small": 8,
+          "medium": 12,
+          "large": 24
+        },
+        50
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "agno_concurrency_cases": [
+    {
+      "name": "agno-background-limit-1",
+      "input": {
+        "limit": 1,
+        "jobs": 5,
+        "fail_one": false
+      },
+      "result": {
+        "active": 0,
+        "peak": 1,
+        "finished": 5,
+        "trace": [
+          [
+            "enter",
+            0,
+            1
+          ],
+          [
+            "leave",
+            0,
+            0
+          ],
+          [
+            "enter",
+            1,
+            1
+          ],
+          [
+            "leave",
+            1,
+            0
+          ],
+          [
+            "enter",
+            2,
+            1
+          ],
+          [
+            "leave",
+            2,
+            0
+          ],
+          [
+            "enter",
+            3,
+            1
+          ],
+          [
+            "leave",
+            3,
+            0
+          ],
+          [
+            "enter",
+            4,
+            1
+          ],
+          [
+            "leave",
+            4,
+            0
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "agno-background-limit-2",
+      "input": {
+        "limit": 2,
+        "jobs": 5,
+        "fail_one": false
+      },
+      "result": {
+        "active": 0,
+        "peak": 2,
+        "finished": 5,
+        "trace": [
+          [
+            "enter",
+            0,
+            1
+          ],
+          [
+            "enter",
+            1,
+            2
+          ],
+          [
+            "leave",
+            0,
+            1
+          ],
+          [
+            "leave",
+            1,
+            0
+          ],
+          [
+            "enter",
+            2,
+            1
+          ],
+          [
+            "enter",
+            3,
+            2
+          ],
+          [
+            "leave",
+            2,
+            1
+          ],
+          [
+            "leave",
+            3,
+            0
+          ],
+          [
+            "enter",
+            4,
+            1
+          ],
+          [
+            "leave",
+            4,
+            0
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "agno-background-limit-0",
+      "input": {
+        "limit": 0,
+        "jobs": 5,
+        "fail_one": false
+      },
+      "result": {
+        "active": 0,
+        "peak": 5,
+        "finished": 5,
+        "trace": [
+          [
+            "enter",
+            0,
+            1
+          ],
+          [
+            "enter",
+            1,
+            2
+          ],
+          [
+            "enter",
+            2,
+            3
+          ],
+          [
+            "enter",
+            3,
+            4
+          ],
+          [
+            "enter",
+            4,
+            5
+          ],
+          [
+            "leave",
+            0,
+            4
+          ],
+          [
+            "leave",
+            2,
+            3
+          ],
+          [
+            "leave",
+            4,
+            2
+          ],
+          [
+            "leave",
+            1,
+            1
+          ],
+          [
+            "leave",
+            3,
+            0
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "agno-background-limit-2-exception-release",
+      "input": {
+        "limit": 2,
+        "jobs": 5,
+        "fail_one": true
+      },
+      "result": {
+        "active": 0,
+        "peak": 2,
+        "finished": 5,
+        "trace": [
+          [
+            "enter",
+            0,
+            1
+          ],
+          [
+            "enter",
+            1,
+            2
+          ],
+          [
+            "leave",
+            0,
+            1
+          ],
+          [
+            "handled_fixture_error",
+            0
+          ],
+          [
+            "leave",
+            1,
+            0
+          ],
+          [
+            "enter",
+            2,
+            1
+          ],
+          [
+            "enter",
+            3,
+            2
+          ],
+          [
+            "leave",
+            2,
+            1
+          ],
+          [
+            "leave",
+            3,
+            0
+          ],
+          [
+            "enter",
+            4,
+            1
+          ],
+          [
+            "leave",
+            4,
+            0
+          ]
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "aios_scheduler_case": {
+    "name": "aios-rr-time-limit-forwarding",
+    "time_slice": 0.25,
+    "executor_received": [
+      {
+        "agent": "fixture-agent-a",
+        "time_limit": 0.25,
+        "status": "executing"
+      },
+      {
+        "agent": "fixture-agent-b",
+        "time_limit": 0.25,
+        "status": "executing"
+      }
+    ],
+    "events": [
+      "fixture-agent-a preparing batched LLM syscall.",
+      "fixture-agent-b preparing batched LLM syscall.",
+      "Executing batch of 2 LLM syscalls.",
+      "Completed batched LLM syscall for fixture-agent-a. Thread ID: fixture-agent-a\n",
+      "Completed batched LLM syscall for fixture-agent-b. Thread ID: fixture-agent-b\n"
+    ],
+    "passed": true
+  },
+  "dependency_name_search": {
+    "commit": "58a8c6aec092c4dd92fce019d941d0dc63794209",
+    "pattern": "whole-word aios|agno|cerebrum (case-insensitive)",
+    "exit_code": 1,
+    "matches": [],
+    "scope": "all tracked files in the immutable Omarchy commit"
+  },
+  "installed_vs_research_scripts": [
+    {
+      "file": "omarchy-agent",
+      "installed_sha256": "dcf2e705655ece2abc1ebfa53dcf77fcb732418a2fff3d81c78cf0914b9addbe",
+      "source_sha256": "8d379aa8589007cf1cc71fe7204bc842bab7cbc94783d0027bc71237d9210522",
+      "identical": false
+    },
+    {
+      "file": "omarchy-agent-crash",
+      "installed_sha256": "a2a100e49904a41958c32344e54eba1e63afbaa0b6fca24177cb26e64b8dfa20",
+      "source_sha256": "016e30db8f7c9af6d8aea80e69825ed761da5e3ab696ed22c184f79e26bad3e6",
+      "identical": false
+    },
+    {
+      "file": "omarchy-agent-prompt",
+      "installed_sha256": "bc49cec0c157fd2f9d820bc351273ba151032b233d54b787d59f8e75100c06e1",
+      "source_sha256": "3a929fda70a64b077bfe93f578a2ad91c6a4602aecaeae0d1f22ca65fa47c70a",
+      "identical": false
+    },
+    {
+      "file": "omarchy-default-agent",
+      "installed_sha256": "f3001a12767b168877e0093c024d5e1f03b8d37cbb26fafbd1004cff2c08179e",
+      "source_sha256": "5f4c49c5599ce3af0d1a79c1fc5599aa75a40b8431c7131ca8b81e7fdce8df1b",
+      "identical": false
+    },
+    {
+      "file": "omarchy-launch-tui",
+      "installed_sha256": "f53f3f4747be5e19df5fc1e2fb91786a93c839cec84449a0fc13489a795577c0",
+      "source_sha256": "2c92e6fd781f211804951cfb0b7262c5e81b79b3aeb66a790b30b5fe09b9a4cd",
+      "identical": false
+    },
+    {
+      "file": "omarchy-provision-user",
+      "installed_sha256": "995e33939c0aca98d7c3576d23f10cc0e38e56cc18f2008fbc8feede8a8c278e",
+      "source_sha256": "9eecd17e3b979e18729e6509a47e6f9f770f9586140f89fd2047880e067ec901",
+      "identical": false
+    }
+  ],
+  "functional_cases": 22,
+  "functional_passed": 22,
+  "patches_exactly_matched": 3
+}

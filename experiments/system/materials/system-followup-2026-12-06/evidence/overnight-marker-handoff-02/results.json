@@ -1,0 +1,323 @@
+{
+  "source": "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy\\bin\\omarchy-migrate",
+  "source_sha256": "984d83a28bbddbdaec56b3fd4677fe228d3948a1e782bee86abdf9a8f82f1857",
+  "adaptation": "Original runner sourced in a dedicated Bash after explicit PATH and command-resolution check; touch fails only synthetic B marker until fixture allow file appears. No real permission/storage fault.",
+  "cases": [
+    {
+      "id": "MH01",
+      "mode": "marker-fail-append",
+      "first": {
+        "args": [],
+        "exit_code": 73,
+        "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-B": "B-config\n"
+        },
+        "trace": [
+          "A",
+          "B"
+        ]
+      },
+      "pending": {
+        "args": [
+          "--pending"
+        ],
+        "exit_code": 0,
+        "stdout": "020-b.sh\n030-c.sh\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-B": "B-config\n"
+        },
+        "trace": [
+          "A",
+          "B"
+        ]
+      },
+      "second": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-B": "B-config\nB-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "B",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "MH02",
+      "mode": "marker-fail-idempotent",
+      "first": {
+        "args": [],
+        "exit_code": 73,
+        "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-B": "B-config\n"
+        },
+        "trace": [
+          "A",
+          "B"
+        ]
+      },
+      "pending": {
+        "args": [
+          "--pending"
+        ],
+        "exit_code": 0,
+        "stdout": "020-b.sh\n030-c.sh\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-B": "B-config\n"
+        },
+        "trace": [
+          "A",
+          "B"
+        ]
+      },
+      "second": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-B": "B-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "B",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "MH03",
+      "mode": "zero-without-config",
+      "first": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 020-b\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "pending": {
+        "args": [
+          "--pending"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "second": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "MH04",
+      "mode": "empty-marker",
+      "first": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "C"
+        ]
+      },
+      "pending": {
+        "args": [
+          "--pending"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "C"
+        ]
+      },
+      "second": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": "MH05",
+      "mode": "marker-text",
+      "first": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "\u001b[32m\nupdate.migration 010-a\u001b[0m\n\u001b[32m\nupdate.migration 030-c\u001b[0m\n",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "older-migration-content-hash-not-validated\n",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "C"
+        ]
+      },
+      "pending": {
+        "args": [
+          "--pending"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "older-migration-content-hash-not-validated\n",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "C"
+        ]
+      },
+      "second": {
+        "args": [],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "markers": {
+          "010-a.sh": "",
+          "020-b.sh": "older-migration-content-hash-not-validated\n",
+          "030-c.sh": ""
+        },
+        "configs": {
+          "config-A": "A-config\n",
+          "config-C": "C-config\n"
+        },
+        "trace": [
+          "A",
+          "C"
+        ]
+      }
+    }
+  ]
+}

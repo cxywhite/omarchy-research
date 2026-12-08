@@ -1,0 +1,143 @@
+{
+  "files": {
+    "scripts\\mm-request-extended.c": "e0ad3254fc01e1df4e4c48622c163fccfda7bcfa8eed33f41d848ef4e1909d6e",
+    "scripts\\mm-request-fixture.c": "194045cff5863a38a1ea778e3c6081303247bcc0ab2970785ddac050147a9b65",
+    "scripts\\oomd-decision-fixture.c": "9b618085eb3722f4db4dbf7e93784f6b10c80c4ece65a823291a6e455a0bc346",
+    "sources\\toolchain-and-systemd-downloads\\gfp_types.h": "339c352e8af1a32758dbee07745b5395bc35beee59d8e5e8f28639c2a9692edd",
+    "evidence\\compiled-fixtures-01\\mm-request-extended.exe": "9600574955503074eb8783700041339f8dedba6742e1ab1984e001b43f2f851e",
+    "evidence\\oomd-build-01\\oomd-decision-fixture.exe": "9f8da16a1bc1c2d634ef775befc97243de4adb91819037f8708c0a491c5f3806"
+  },
+  "compiler": "Zig 0.13.0 x86_64-windows-gnu -O1",
+  "selftest_exit": 73,
+  "mm_exit": 0,
+  "oomd_exit": 0,
+  "flag_bit_positions": {
+    "DMA": 0,
+    "HIGHMEM": 1,
+    "DMA32": 2,
+    "MOVABLE": 3,
+    "RECLAIMABLE": 4,
+    "HIGH": 5,
+    "IO": 6,
+    "FS": 7,
+    "ZERO": 8,
+    "UNUSED": 9,
+    "DIRECT_RECLAIM": 10,
+    "KSWAPD_RECLAIM": 11,
+    "WRITE": 12,
+    "NOWARN": 13,
+    "RETRY_MAYFAIL": 14,
+    "NOFAIL": 15,
+    "NORETRY": 16,
+    "MEMALLOC": 17,
+    "COMP": 18,
+    "NOMEMALLOC": 19,
+    "HARDWALL": 20,
+    "THISNODE": 21,
+    "ACCOUNT": 22,
+    "ZEROTAGS": 23
+  },
+  "mm_summaries": [
+    {
+      "case": "classification",
+      "mask": 1843402,
+      "required_bits": 8,
+      "result": "pass"
+    },
+    {
+      "case": "no-vote-sticky",
+      "order": 9,
+      "hint": 1
+    },
+    {
+      "case": "atomic-consume",
+      "consumed": 37,
+      "next": 16
+    },
+    {
+      "case": "forced-cas-conflict",
+      "request": 45,
+      "attempts": 1
+    },
+    {
+      "case": "cas-retry",
+      "request": 29,
+      "attempts": 2
+    },
+    {
+      "case": "split-handoff-interleaving",
+      "incoming_order": 5,
+      "old_pending_order": 0,
+      "new_pending_order": 5,
+      "new_pending_hint": 1
+    },
+    {
+      "case": "batch-reference-model",
+      "seed": 20261206,
+      "batches": 10000,
+      "flag_cases": 6144,
+      "changed_classifications": 2
+    }
+  ],
+  "oomd_cases": [
+    {
+      "case": "swap-trigger-0",
+      "ram_used": 8999,
+      "swap_used": 9001,
+      "trigger": 0
+    },
+    {
+      "case": "swap-trigger-1",
+      "ram_used": 9001,
+      "swap_used": 8999,
+      "trigger": 0
+    },
+    {
+      "case": "swap-trigger-2",
+      "ram_used": 9000,
+      "swap_used": 9000,
+      "trigger": 0
+    },
+    {
+      "case": "swap-trigger-3",
+      "ram_used": 9001,
+      "swap_used": 9001,
+      "trigger": 1
+    },
+    {
+      "case": "swap-candidate",
+      "threshold": 500,
+      "selected": "normal-high",
+      "avoid_candidate": "avoid-higher"
+    },
+    {
+      "case": "pressure-ranking",
+      "selected": "highest-pgscan",
+      "pgscan_delta": 50
+    },
+    {
+      "case": "pressure-trigger-0",
+      "above_seconds": 9,
+      "reclaim_ago_seconds": 0,
+      "candidate_search": 0
+    },
+    {
+      "case": "pressure-trigger-1",
+      "above_seconds": 10,
+      "reclaim_ago_seconds": 0,
+      "candidate_search": 1
+    },
+    {
+      "case": "pressure-trigger-2",
+      "above_seconds": 10,
+      "reclaim_ago_seconds": 31,
+      "candidate_search": 0
+    },
+    {
+      "case": "pressure-trigger-3",
+      "above_seconds": 10,
+      "reclaim_ago_seconds": 30,
+      "candidate_search": 1
+    }
+  ]
+}

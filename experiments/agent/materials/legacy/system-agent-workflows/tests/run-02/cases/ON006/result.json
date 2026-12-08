@@ -1,0 +1,46 @@
+{
+  "id": "ON006",
+  "label": "dsh prompt",
+  "script": "stock/omarchy-agent",
+  "input": [
+    "--agent",
+    "dsh",
+    "--prompt",
+    "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+  ],
+  "environment_overrides": {},
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "events": [
+    {
+      "kind": "clipboard",
+      "argv": [],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work",
+      "text": "读取 demo.log 并给出摘要\n保留 \"引号\" 和前导 - 的文字。"
+    },
+    {
+      "kind": "notification",
+      "argv": [
+        "-g",
+        "󰅇",
+        "agents.promptOnClipboard DeepSeek Harness",
+        "agents.promptOnClipboardBody"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work",
+      "delivered": true
+    },
+    {
+      "kind": "launch",
+      "argv": [
+        "--app-id=org.omarchy.agent",
+        "env",
+        "DSH_PERMISSION_MODE=danger-full-access",
+        "dsh",
+        "web"
+      ],
+      "cwd": "/workspace\\deliverables\\2026-12-03\\tmp\\system-agent-workflows\\tests\\run-02\\work"
+    }
+  ],
+  "passed": true
+}

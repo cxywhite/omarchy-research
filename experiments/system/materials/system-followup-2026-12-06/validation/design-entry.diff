@@ -1,0 +1,40 @@
+--- before/README.md
++++ after/README.md
+@@ -6,6 +6,7 @@
+ 
+ ## 方案入口
+ 
++- [执行结果、逐项证据与当前完整状态](../system-experiment-results/README.md)。
+ - [源码驱动的七项实验与Xe扩展](experiment-plan.md)：SX01—SX07的场景、方法与指标。
+ - [社区问题驱动的三组专项](community-grounded-plan.md)：G1—G3的原帖核对、控制变量和用例。
+ - [公开来源存档及哈希](references/source-manifest.json)。
+--- before/experiment-plan.md
++++ after/experiment-plan.md
+@@ -1,6 +1,6 @@
+ # Omarchy 系统增量补充实验设计
+ 
+-本文件是实验方案，尚未执行。目标是找到值得灵玑 OS 借鉴的系统策略和代码改动。测试对象为 CPU 调度、内存回收、进程资源归属、文件系统及升级恢复；使用后台服务和合成工作进程作为负载。
++本文件保留实验设计与验收条件；已执行项目、实际结果和运行环境见[执行结果](../system-experiment-results/README.md)。目标是找到值得灵玑 OS 借鉴的系统策略和代码改动。测试对象为 CPU 调度、内存回收、进程资源归属、文件系统及升级恢复；使用后台服务和合成工作进程作为负载。
+ 
+ ## 1 这轮需要补什么
+ 
+@@ -306,4 +306,4 @@
+ 
+ 统一底稿保存：编号、代码/配置哈希、输入、环境、对照条件、轮次、阶段时间、实际观测、逐项结果解释、原始证据路径。性能表另附CPU/内存/存储代价，结果表不预填“通过”或收益数字。
+ 
+-后续原始输入输出放在独立实验目录的 `evidence/`，脚本放 `scripts/`，分析放 `analysis/`；新结果完成后再补入现有报告和实验CSV。本轮只新增方案，原报告和实验记录保持原样。+后续原始输入输出放在独立实验目录的 `evidence/`，脚本放 `scripts/`，分析放 `analysis/`；新结果完成后再补入现有报告和实验CSV。本轮只新增方案，原报告和实验记录保持原样。
+--- before/community-grounded-plan.md
++++ after/community-grounded-plan.md
+@@ -1,6 +1,6 @@
+ # Omarchy 系统实验：以社区问题和本地源码为依据的修订方案
+ 
+-本轮只设计实验。研究目标是用可复核的结果，为灵玑 OS 选择系统优化方向。以下三组是社区问题驱动的专项，与源码驱动的系统实验共同组成研究范围；总体安排见[实验总纲](README.md)。不改动两份正式报告和已有实验结果。
++本文件保留社区问题驱动的实验设计，已执行内容见[结果与完整状态](../system-experiment-results/README.md)。研究目标是用可复核的结果，为灵玑 OS 选择系统优化方向。以下三组与源码驱动的系统实验共同组成研究范围；总体安排见[实验总纲](README.md)。两份正式报告和历史实验结果保留。
+ 
+ ## 1 选题依据与修订结论
+ 
+@@ -202,4 +202,4 @@
+ - L3：[快照配置脚本](../../../research-basecamp-omarchy-20261130/install/config/snapper.sh)，[模板](../../../research-basecamp-omarchy-20261130/default/snapper/root)，[时间线迁移](../../../research-basecamp-omarchy-20261130/migrations/1784809452.sh)，[早期源码核对](../../2026-12-04/community-reproduction/evidence-review.md)。
+ - L4：[事件处理源码](../../../research-basecamp-omarchy-20261130/bin/omarchy-crash-watch)，[已完成CW实验入口](../../2026-12-04/research-delivery/experiments/agent/README.md)。
+ 
+-历史版本、原帖报告版本、官方文档版本和本地固定源码各自保留身份；后续运行时建立一份实测版本清单，不把它们合写成“当前版本”。+历史版本、原帖报告版本、官方文档版本和本地固定源码各自保留身份；后续运行时建立一份实测版本清单，不把它们合写成“当前版本”。

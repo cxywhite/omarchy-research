@@ -1,0 +1,652 @@
+{
+  "started_utc": "2026-12-04T05:12:15.882850+00:00",
+  "arguments": {
+    "action": "run",
+    "label": "cs-omarchy-pressure-pilot-idle-01",
+    "machine": "omarchy",
+    "mode": "cpu",
+    "seconds": 5,
+    "count": 0,
+    "burst": false,
+    "weight": 100,
+    "nice": 0,
+    "kind": "probe",
+    "result_label": null,
+    "gate_policy": "pressure-v1",
+    "preflight_seconds": 30
+  },
+  "host_initial": {
+    "monotonic": 237174.609,
+    "idle_ticks": 29896713593750,
+    "total_ticks": 36880626562500,
+    "available_bytes": 827047936,
+    "total_bytes": 16905474048
+  },
+  "commands": [
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "list",
+        "runningvms"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "\"Omarchy-Resume-Comparison-20261204\" {bc1161d2-27fe-beae-fdd1-557b76e59441}\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "D:\\App\\VirtualBox\\VBoxManage.exe",
+        "showvminfo",
+        "Omarchy-Resume-Comparison-20261204",
+        "--machinereadable"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "name=\"Omarchy-Resume-Comparison-20261204\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"bc1161d2-27fe-beae-fdd1-557b76e59441\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Logs\"\r\nhardwareuuid=\"bc1161d2-27fe-beae-fdd1-557b76e59441\"\r\nmemory=6144\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T05:11:32.011000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"22b3e36e-b61b-5545-c6b7-2f30632cdd16\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"D:\\\\App\\\\VirtualBox\\\\VBoxGuestAdditions.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"c5150209-3aab-9dab-c83f-b71f9fc350c8\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\omarchy-policy-volume-v1.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"f691693e-9324-1462-0c71-7944f15c7343\"\r\n\"SATA-hot-pluggable-2-0\"=\"on\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"0800272246E5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"1\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22407,,2222\"\r\nForwarding(1)=\"probe3081,tcp,127.0.0.1,13181,,3081\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"bidirectional\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=2\r\nGuestAdditionsVersion=\"7.2.22 r175245\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796329381303\r\nGuestAdditionsFacility_VirtualBox System Service=50,1796329390039\r\nGuestAdditionsFacility_Seamless Mode=0,1796361087100\r\nGuestAdditionsFacility_Graphics Mode=50,1796361087101\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "argv": [
+        "ssh.exe",
+        "-F",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\known-hosts",
+        "-o",
+        "ConnectTimeout=8",
+        "-i",
+        "<workspace>\\experiments\\cross-system-lab-2026-12-04\\access\\arch-lab-ed25519",
+        "-p",
+        "22407",
+        "test-user@test-host",
+        "systemctl list-units 'crossbench-*' 'crossagent-*' 'cs-*' --type=service --state=running --no-legend --plain"
+      ],
+      "result": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "hardware": "name=\"Omarchy-Resume-Comparison-20261204\"\r\nencryption=\"disabled\"\r\ngroups=\"/\"\r\nplatformArchitecture=\"x86\"\r\nostype=\"Arch Linux (64-bit)\"\r\nUUID=\"bc1161d2-27fe-beae-fdd1-557b76e59441\"\r\nCfgFile=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204.vbox\"\r\nSnapFldr=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Snapshots\"\r\nLogFldr=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Logs\"\r\nhardwareuuid=\"bc1161d2-27fe-beae-fdd1-557b76e59441\"\r\nmemory=6144\r\npagefusion=\"off\"\r\nvram=256\r\ncpuexecutioncap=100\r\ncpu-profile=\"host\"\r\nchipset=\"piix3\"\r\nfirmware=\"BIOS\"\r\ncpus=6\r\nhpet=\"off\"\r\npae=\"off\"\r\nlongmode=\"on\"\r\ntriplefaultreset=\"off\"\r\napic=\"on\"\r\nx2apic=\"on\"\r\nnested-hw-virt=\"off\"\r\nhwvirtex=\"on\"\r\nnestedpaging=\"on\"\r\nlargepages=\"on\"\r\nvtxvpid=\"on\"\r\nvtxux=\"on\"\r\nvirtvmsavevmload=\"on\"\r\ncpuid-portability-level=0\r\nbootmenu=\"messageandmenu\"\r\nboot1=\"disk\"\r\nboot2=\"none\"\r\nboot3=\"none\"\r\nboot4=\"none\"\r\nacpi=\"on\"\r\nioapic=\"on\"\r\nbiosapic=\"apic\"\r\nbiossystemtimeoffset=0\r\nNvramFile=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204.nvram\"\r\nrtcuseutc=\"on\"\r\niommu=\"none\"\r\nparavirtprovider=\"kvm\"\r\neffparavirtprovider=\"kvm\"\r\nVMState=\"running\"\r\nVMStateChangeTime=\"2026-12-04T05:11:32.011000000\"\r\ngraphicscontroller=\"vboxsvga\"\r\nmonitorcount=1\r\naccelerate3d=\"on\"\r\nteleporterenabled=\"off\"\r\nteleporterport=0\r\nteleporteraddress=\"\"\r\nteleporterpassword=\"\"\r\ntracing-enabled=\"off\"\r\ntracing-allow-vm-access=\"off\"\r\ntracing-config=\"\"\r\nautostart-enabled=\"off\"\r\nautostart-delay=0\r\ndefaultfrontend=\"\"\r\nvmprocpriority=\"normal\"\r\nstoragecontrollername0=\"SATA\"\r\nstoragecontrollertype0=\"IntelAhci\"\r\nstoragecontrollerinstance0=\"0\"\r\nstoragecontrollermaxportcount0=\"30\"\r\nstoragecontrollerportcount0=\"3\"\r\nstoragecontrollerbootable0=\"on\"\r\n\"SATA-0-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204.vdi\"\r\n\"SATA-ImageUUID-0-0\"=\"22b3e36e-b61b-5545-c6b7-2f30632cdd16\"\r\n\"SATA-hot-pluggable-0-0\"=\"off\"\r\n\"SATA-nonrotational-0-0\"=\"off\"\r\n\"SATA-discard-0-0\"=\"off\"\r\n\"SATA-1-0\"=\"D:\\\\App\\\\VirtualBox\\\\VBoxGuestAdditions.iso\"\r\n\"SATA-ImageUUID-1-0\"=\"c5150209-3aab-9dab-c83f-b71f9fc350c8\"\r\n\"SATA-tempeject-1-0\"=\"off\"\r\n\"SATA-IsEjected-1-0\"=\"off\"\r\n\"SATA-hot-pluggable-1-0\"=\"off\"\r\n\"SATA-nonrotational-1-0\"=\"off\"\r\n\"SATA-discard-1-0\"=\"off\"\r\n\"SATA-2-0\"=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\omarchy-policy-volume-v1.vdi\"\r\n\"SATA-ImageUUID-2-0\"=\"f691693e-9324-1462-0c71-7944f15c7343\"\r\n\"SATA-hot-pluggable-2-0\"=\"on\"\r\n\"SATA-nonrotational-2-0\"=\"off\"\r\n\"SATA-discard-2-0\"=\"off\"\r\nnatnet1=\"nat\"\r\nmacaddress1=\"0800272246E5\"\r\ncableconnected1=\"on\"\r\nnic1=\"nat\"\r\nnictype1=\"82540EM\"\r\nnicspeed1=\"0\"\r\nmtu=\"0\"\r\nsockSnd=\"64\"\r\nsockRcv=\"64\"\r\ntcpWndSnd=\"64\"\r\ntcpWndRcv=\"64\"\r\nlocalhostReachable=\"1\"\r\nforwardBroadcast=\"0\"\r\nenableTFTP=\"0\"\r\nForwarding(0)=\"lab-ssh,tcp,127.0.0.1,22407,,2222\"\r\nForwarding(1)=\"probe3081,tcp,127.0.0.1,13181,,3081\"\r\nnic2=\"none\"\r\nnic3=\"none\"\r\nnic4=\"none\"\r\nnic5=\"none\"\r\nnic6=\"none\"\r\nnic7=\"none\"\r\nnic8=\"none\"\r\nhidpointing=\"ps2mouse\"\r\nhidkeyboard=\"ps2kbd\"\r\nuart1=\"off\"\r\nuart2=\"off\"\r\nuart3=\"off\"\r\nuart4=\"off\"\r\nlpt1=\"off\"\r\nlpt2=\"off\"\r\naudio=\"default\"\r\naudio_out=\"off\"\r\naudio_in=\"off\"\r\nclipboard=\"bidirectional\"\r\nclipboard_file_transfers=\"off\"\r\ndraganddrop=\"disabled\"\r\nSessionName=\"headless\"\r\nVideoMode=\"1024,768,32\"@0,0 1\r\nvrde=\"off\"\r\nusb=\"off\"\r\nehci=\"off\"\r\nxhci=\"off\"\r\nSharedFolderNameMachineMapping1=\"lab-assets\"\r\nSharedFolderPathMachineMapping1=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\guest-assets\"\r\nVRDEActiveConnection=\"off\"\r\nVRDEClients==0\r\nrecording_started=\"off\"\r\nrecording_enabled=\"off\"\r\nrecording_screens=1\r\n rec_screen0\r\nrec_screen_enabled=\"on\"\r\nrec_screen_id=0\r\nrec_screen_video_enabled=\"on\"\r\nrec_screen_audio_enabled=\"off\"\r\nrec_screen_dest=\"File\"\r\nrec_screen_dest_filename=\"<workspace>\\\\experiments\\\\cross-system-lab-2026-12-04\\\\machines\\\\Omarchy-Resume-Comparison-20261204\\\\Omarchy-Resume-Comparison-20261204-screen0.webm\"\r\nrec_screen_opts=\"ac_profile=med\"\r\nrec_screen_video_res_xy=\"1024x768\"\r\nrec_screen_video_rate_kbps=512\r\nrec_screen_video_fps=25\r\nGuestMemoryBalloon=0\r\nGuestOSType=\"Linux26_64\"\r\nGuestAdditionsRunLevel=2\r\nGuestAdditionsVersion=\"7.2.22 r175245\"\r\nGuestAdditionsFacility_VirtualBox Base Driver=50,1796329381303\r\nGuestAdditionsFacility_VirtualBox System Service=50,1796329390039\r\nGuestAdditionsFacility_Seamless Mode=0,1796361087100\r\nGuestAdditionsFacility_Graphics Mode=50,1796361087101\r\n",
+  "host_gate": {
+    "samples": [
+      {
+        "monotonic": 237176.093,
+        "idle_ticks": 29896892031250,
+        "total_ticks": 36880863281250,
+        "available_bytes": 827695104,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24328826880.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0,
+          "disk_transfer_seconds": 0.0,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237177.093,
+        "idle_ticks": 29897032500000,
+        "total_ticks": 36881024218750,
+        "available_bytes": 833097728,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 376.73428930575267,
+          "pages_output_s": 0.0,
+          "page_reads_s": 76.94573017650652,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24315895808.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.04646358401769219,
+          "disk_transfer_seconds": 0.0004228690909090909,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237178.093,
+        "idle_ticks": 29897176562500,
+        "total_ticks": 36881185781250,
+        "available_bytes": 834240512,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24304136192.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.004143929590265028,
+          "disk_transfer_seconds": 0.0008295,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237179.093,
+        "idle_ticks": 29897314375000,
+        "total_ticks": 36881344218750,
+        "available_bytes": 839659520,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24309727232.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.011382501728784009,
+          "disk_transfer_seconds": 0.0008764461538461539,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237180.093,
+        "idle_ticks": 29897456562500,
+        "total_ticks": 36881503906250,
+        "available_bytes": 840945664,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24308027392.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.004401260838012375,
+          "disk_transfer_seconds": 0.0022021,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237181.093,
+        "idle_ticks": 29897595312500,
+        "total_ticks": 36881662656250,
+        "available_bytes": 827318272,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24307949568.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0103777501037775,
+          "disk_transfer_seconds": 0.0007417857142857142,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237182.093,
+        "idle_ticks": 29897739531250,
+        "total_ticks": 36881822812500,
+        "available_bytes": 829886464,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24306356224.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.006036503628637607,
+          "disk_transfer_seconds": 0.00151015,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237183.109,
+        "idle_ticks": 29897875312500,
+        "total_ticks": 36881984218750,
+        "available_bytes": 833503232,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 31.974733565536514,
+          "pages_output_s": 0.0,
+          "page_reads_s": 1.9984208478460321,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24318349312.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.00941805898945711,
+          "disk_transfer_seconds": 0.000785375,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237184.109,
+        "idle_ticks": 29898017812500,
+        "total_ticks": 36882144218750,
+        "available_bytes": 830160896,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 65.93316355210723,
+          "pages_output_s": 0.0,
+          "page_reads_s": 5.993923959282476,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24298618880.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.010095198916556272,
+          "disk_transfer_seconds": 0.0006316,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237185.109,
+        "idle_ticks": 29898159687500,
+        "total_ticks": 36882304218750,
+        "available_bytes": 831868928,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 47.96861413577096,
+          "pages_output_s": 0.0,
+          "page_reads_s": 2.998038383485685,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24295124992.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.006980581494958991,
+          "disk_transfer_seconds": 0.0005373769230769231,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237186.109,
+        "idle_ticks": 29898297656250,
+        "total_ticks": 36882465000000,
+        "available_bytes": 836714496,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24276443136.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.01721820117333508,
+          "disk_transfer_seconds": 0.0017230599999999998,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237187.109,
+        "idle_ticks": 29898417968750,
+        "total_ticks": 36882627656250,
+        "available_bytes": 822370304,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 58.92614197365023,
+          "pages_output_s": 0.0,
+          "page_reads_s": 4.993740845224596,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24291913728.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.011591475002653095,
+          "disk_transfer_seconds": 0.00023673061224489797,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237188.109,
+        "idle_ticks": 29898541562500,
+        "total_ticks": 36882785625000,
+        "available_bytes": 833146880,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 15.988290176274896,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.999268136017181,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24290168832.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.010620259891550224,
+          "disk_transfer_seconds": 0.00014178133333333332,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237189.109,
+        "idle_ticks": 29898682968750,
+        "total_ticks": 36882946718750,
+        "available_bytes": 828444672,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 1.998354155517516,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.999177077758758,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24286330880.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0078025923649792835,
+          "disk_transfer_seconds": 0.001952375,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237190.109,
+        "idle_ticks": 29898823906250,
+        "total_ticks": 36883106250000,
+        "available_bytes": 832266240,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24272080896.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.004434887381002085,
+          "disk_transfer_seconds": 0.00088758,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237191.109,
+        "idle_ticks": 29898963906250,
+        "total_ticks": 36883266250000,
+        "available_bytes": 834306048,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24286785536.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.004188764260569363,
+          "disk_transfer_seconds": 0.0041908,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237192.109,
+        "idle_ticks": 29899100937500,
+        "total_ticks": 36883424843750,
+        "available_bytes": 829325312,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24287092736.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.011178639517376444,
+          "disk_transfer_seconds": 0.0009323416666666666,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237193.109,
+        "idle_ticks": 29899241250000,
+        "total_ticks": 36883585468750,
+        "available_bytes": 833138688,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 250.76839031470536,
+          "pages_output_s": 0.0,
+          "page_reads_s": 56.94740337823986,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24283791360.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.01591336096778816,
+          "disk_transfer_seconds": 0.00026991525423728814,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237194.109,
+        "idle_ticks": 29899376562500,
+        "total_ticks": 36883745781250,
+        "available_bytes": 825966592,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 1131.1649740161813,
+          "pages_output_s": 0.0,
+          "page_reads_s": 132.9018918234559,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24279465984.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.10678319673781343,
+          "disk_transfer_seconds": 0.0008285007751937985,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237195.109,
+        "idle_ticks": 29899512187500,
+        "total_ticks": 36883906406250,
+        "available_bytes": 829259776,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 100.90079433900588,
+          "pages_output_s": 0.0,
+          "page_reads_s": 13.98624872025824,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24286756864.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.015542544320559955,
+          "disk_transfer_seconds": 0.0007071,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237196.109,
+        "idle_ticks": 29899645937500,
+        "total_ticks": 36884067031250,
+        "available_bytes": 833253376,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 0.0,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.0,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24320536576.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.013004596105775885,
+          "disk_transfer_seconds": 0.00065071,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237197.109,
+        "idle_ticks": 29899776875000,
+        "total_ticks": 36884225312500,
+        "available_bytes": 825131008,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 15.986477039072648,
+          "pages_output_s": 0.0,
+          "page_reads_s": 0.9991548149420405,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24375234560.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.014528255341436381,
+          "disk_transfer_seconds": 0.00072703,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237198.109,
+        "idle_ticks": 29899900937500,
+        "total_ticks": 36884386406250,
+        "available_bytes": 783597568,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 30.968783466266007,
+          "pages_output_s": 0.0,
+          "page_reads_s": 2.996979045122517,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24415879168.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.010498904513826623,
+          "disk_transfer_seconds": 0.00035030333333333337,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237199.109,
+        "idle_ticks": 29899994843750,
+        "total_ticks": 36884546093750,
+        "available_bytes": 759791616,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 80.9432587755983,
+          "pages_output_s": 0.0,
+          "page_reads_s": 5.995796946340615,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24569802752.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.0102492510078167,
+          "disk_transfer_seconds": 0.00037985925925925927,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237200.109,
+        "idle_ticks": 29900106875000,
+        "total_ticks": 36884707656250,
+        "available_bytes": 745050112,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 221.82482493574827,
+          "pages_output_s": 0.0,
+          "page_reads_s": 26.978694924618033,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24594169856.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.028667652718647633,
+          "disk_transfer_seconds": 0.00018157848101265823,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237201.109,
+        "idle_ticks": 29900226718750,
+        "total_ticks": 36884867031250,
+        "available_bytes": 790286336,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 396.7292719448248,
+          "pages_output_s": 0.0,
+          "page_reads_s": 48.966585202257974,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24529440768.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.020539184827682685,
+          "disk_transfer_seconds": 0.00022102150537634408,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237202.125,
+        "idle_ticks": 29900353437500,
+        "total_ticks": 36885028281250,
+        "available_bytes": 791154688,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 31.9779224423458,
+          "pages_output_s": 0.0,
+          "page_reads_s": 1.9986201526466125,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24537833472.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.06098084547884104,
+          "disk_transfer_seconds": 0.00019494984025559105,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237203.125,
+        "idle_ticks": 29900477343750,
+        "total_ticks": 36885187031250,
+        "available_bytes": 771182592,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 31.955999783897553,
+          "pages_output_s": 0.0,
+          "page_reads_s": 1.997249986493597,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24534142976.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.011778612416544862,
+          "disk_transfer_seconds": 0.0005616666666666667,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237204.125,
+        "idle_ticks": 29900599375000,
+        "total_ticks": 36885347656250,
+        "available_bytes": 784216064,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 99.90620805188091,
+          "pages_output_s": 0.0,
+          "page_reads_s": 9.99062080518809,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24527351808.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.012072506174031043,
+          "disk_transfer_seconds": 0.00036615757575757577,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237205.125,
+        "idle_ticks": 29900717031250,
+        "total_ticks": 36885508281250,
+        "available_bytes": 759631872,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 1140.2918428194564,
+          "pages_output_s": 0.0,
+          "page_reads_s": 185.72178876043688,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24585256960.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.05079833933439612,
+          "disk_transfer_seconds": 0.00018239462365591397,
+          "page_size": 4096
+        }
+      },
+      {
+        "monotonic": 237206.125,
+        "idle_ticks": 29900823593750,
+        "total_ticks": 36885669218750,
+        "available_bytes": 727470080,
+        "total_bytes": 16905474048,
+        "pressure": {
+          "pages_input_s": 396.3981091111257,
+          "pages_output_s": 0.0,
+          "page_reads_s": 50.92267900420003,
+          "page_writes_s": 0.0,
+          "committed_bytes": 24675328000.0,
+          "commit_limit": 40527794176.0,
+          "disk_queue": 0.024330510670337348,
+          "disk_transfer_seconds": 0.0003205092105263158,
+          "page_size": 4096
+        }
+      }
+    ],
+    "cpu_percent": 18.19364067884778,
+    "minimum_available_gib": 0.6775093078613281
+  },
+  "status": "blocked",
+  "error": "AssertionError('Host pressure gate: available memory below 768 MiB')",
+  "host_final": {
+    "monotonic": 237206.125,
+    "idle_ticks": 29900823593750,
+    "total_ticks": 36885669218750,
+    "available_bytes": 727506944,
+    "total_bytes": 16905474048
+  }
+}

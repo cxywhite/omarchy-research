@@ -1,0 +1,157 @@
+{
+  "root": "/var/tmp/omarchy-night-snapshot-access-20261207-01",
+  "source_sha256": "051ddc00b56054f6764695b47b0aea3869c62e97f9ace42c0817e4dfd9c58b63",
+  "prefix_sha256": "e399a5845e7dd7a6248f9eaacef7f74c85fec15ee13926a9b54106ab43722bb8",
+  "adaptation": "Original selection prefix; real sudo grep only for five named new fixtures; snapper is synthetic CSV, no deletion backend.",
+  "cases": [
+    {
+      "id": "SA01",
+      "content": "TIMELINE_CREATE=\"no\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA01/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+      },
+      "readable_by_lab": false,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [
+        22,
+        23
+      ],
+      "expected": [
+        22,
+        23
+      ],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n22\n23\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA01/root.conf"
+        ],
+        [
+          "snapper",
+          "-c",
+          "root",
+          "--csvout",
+          "list",
+          "--columns",
+          "number,cleanup"
+        ]
+      ]
+    },
+    {
+      "id": "SA02",
+      "content": "TIMELINE_CREATE=\"yes\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA02/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "4bd3a03907d416871e6890e5b87ee193bfc59a1f5fd7ac29893760015475069c"
+      },
+      "readable_by_lab": false,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [],
+      "expected": [],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA02/root.conf"
+        ]
+      ]
+    },
+    {
+      "id": "SA03",
+      "content": "TIMELINE_CREATE=\"no\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA03/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "e5a0daa3422cb47b0e4fd3dd006a95ba22f61c2bde71cff2307965f2fc9e953c"
+      },
+      "readable_by_lab": false,
+      "deny_read": true,
+      "exit_code": 0,
+      "selected": [],
+      "expected": [],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA03/root.conf"
+        ]
+      ]
+    },
+    {
+      "id": "SA04",
+      "content": "TIMELINE_CREATE=\"no\"\n",
+      "root_only": false,
+      "creation": null,
+      "readable_by_lab": true,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [
+        22,
+        23
+      ],
+      "expected": [
+        22,
+        23
+      ],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n22\n23\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "snapper",
+          "-c",
+          "root",
+          "--csvout",
+          "list",
+          "--columns",
+          "number,cleanup"
+        ]
+      ]
+    },
+    {
+      "id": "SA05",
+      "content": "TIMELINE_CREATE = \"no\"\n",
+      "root_only": true,
+      "creation": {
+        "path": "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA05/root.conf",
+        "uid": 0,
+        "mode": 384,
+        "sha256": "29a3377934b05e5c941100e8f2665dad49a7bf10f559dc8250f2096c85ca0cae"
+      },
+      "readable_by_lab": false,
+      "deny_read": false,
+      "exit_code": 0,
+      "selected": [],
+      "expected": [],
+      "stdout": "Remove Snapper timeline snapshots leaked by earlier defaults\n",
+      "stderr": "",
+      "sudo_calls": [
+        [
+          "grep",
+          "-qFx",
+          "TIMELINE_CREATE=\"no\"",
+          "/var/tmp/omarchy-night-snapshot-access-20261207-01/SA05/root.conf"
+        ]
+      ]
+    }
+  ]
+}

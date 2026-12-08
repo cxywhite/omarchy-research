@@ -1,0 +1,97 @@
+{
+  "source_hashes": {
+    "omarchy_patch": {
+      "path": "deliverables\\2026-12-04\\system-comparison\\sources\\omarchy-packages\\pkgbuilds\\linux-omarchy\\0302-btrfs-zstd-decompress-direct-to-page.patch",
+      "sha256": "d8e64b9da3beab7c33832c019da50d0977b39dc32ec1f649a7c3bc93a2fdb9a5"
+    },
+    "upstream_patch": {
+      "path": "deliverables\\2026-12-04\\system-comparison\\sources\\patch-provenance\\btrfs-zstd-commit.patch",
+      "sha256": "a4bfae5f0d6cd49e3086cc97ecc5e286be1f0909c071e115c54bb5ce3afbc6d0"
+    },
+    "mail_patch": {
+      "path": "deliverables\\2026-12-04\\system-comparison\\sources\\patch-provenance\\btrfs-zstd-mail.txt",
+      "sha256": "67d60671672691425ab11bf1bc53b2382c0361e3aa85dda52af20d264945503e"
+    },
+    "linux_baseline": {
+      "path": "deliverables\\2026-12-04\\system-comparison\\sources\\linux-7.3.6\\fs\\btrfs\\zstd.c",
+      "sha256": "a9ae792d12bfc1d180f38707ea8bbb62cb58e036e874353842d992e66edfc400"
+    },
+    "arch_baseline": {
+      "path": "experiments\\storage-attribution-2026-12-07\\sources\\arch-zstd.c",
+      "sha256": "a9ae792d12bfc1d180f38707ea8bbb62cb58e036e874353842d992e66edfc400"
+    }
+  },
+  "arch_equals_linux_baseline": true,
+  "omarchy_changed_lines_equal_upstream_and_mail": true,
+  "hunks": 4,
+  "added": 56,
+  "removed": 13,
+  "exact_patch_matched_old_lines": [
+    589,
+    600,
+    624,
+    643
+  ],
+  "derived_sha256": "aaf2502a61b4e1d56e085d8a146f6cbe04530882b5e0a9ad63c68f3a54762425",
+  "original_runtime_record_sha256": "6f96e5f3a0ee9f19571f7790557793bb886d7ce12fd80ea31ca81a0c43e69a78",
+  "library": "1.6.0",
+  "successful_cases": 40,
+  "negative_cases": 8,
+  "representative": [
+    {
+      "layout": "full",
+      "old_copy": 131072,
+      "new_copy": 0,
+      "direct_scratch": 0,
+      "calls": [
+        48,
+        48
+      ],
+      "decoded_bytes": 131072
+    },
+    {
+      "layout": "prefix",
+      "old_copy": 16384,
+      "new_copy": 0,
+      "direct_scratch": 8192,
+      "calls": [
+        22,
+        22
+      ],
+      "decoded_bytes": 24576
+    },
+    {
+      "layout": "holes",
+      "old_copy": 12288,
+      "new_copy": 0,
+      "direct_scratch": 57344,
+      "calls": [
+        33,
+        33
+      ],
+      "decoded_bytes": 69632
+    },
+    {
+      "layout": "last-byte",
+      "old_copy": 1,
+      "new_copy": 0,
+      "direct_scratch": 131071,
+      "calls": [
+        48,
+        49
+      ],
+      "decoded_bytes": 131072
+    },
+    {
+      "layout": "unaligned",
+      "old_copy": 5119,
+      "new_copy": 0,
+      "direct_scratch": 7169,
+      "calls": [
+        19,
+        21
+      ],
+      "decoded_bytes": 12288
+    }
+  ]
+}
